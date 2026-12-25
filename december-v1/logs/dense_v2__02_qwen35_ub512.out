@@ -1,0 +1,6 @@
+
+=== arm=qwen35_ub512 port=8100 args=-fa on -np 1 -b 2048 -ub 512
+  [qwen35_ub512] prose rep0 decode=40.88 tok/s prefill=207.9 tok/s prompt_n=60 pred_n=128 chars=581 vram=6161.0 temp=60.0
+  [qwen35_ub512] long3k rep0 decode=40.45 tok/s prefill=1842.9 tok/s prompt_n=4827 pred_n=8 chars=39 vram=6169.0 temp=64.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\dense_v2__02_qwen35_ub512.json

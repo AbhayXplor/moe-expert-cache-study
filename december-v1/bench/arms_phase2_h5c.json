@@ -1,0 +1,154 @@
+{
+  "g26_mtp4_c5120": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 16384,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "5120",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "-md",
+      "models/gemma4_26b/mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "4"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "warmup_tokens": 320
+  },
+  "g26_mtp4_c4864": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 16384,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "4864",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "-md",
+      "models/gemma4_26b/mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "4"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "warmup_tokens": 320
+  },
+  "g26_mtp4_c4864_nmax5": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 16384,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "4864",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "-md",
+      "models/gemma4_26b/mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "5"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "warmup_tokens": 320
+  },
+  "g26_mtp4_c5120_s095": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 16384,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "5120",
+      "--moe-cache-cpu-share",
+      "0.95",
+      "-md",
+      "models/gemma4_26b/mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "4"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "warmup_tokens": 320
+  }
+}

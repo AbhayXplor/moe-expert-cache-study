@@ -1,0 +1,22 @@
+
+=== arm=qwen4_base_t12 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU
+  [qwen4_base_t12] prose rep0 decode=13.18 tok/s prefill=29.4 tok/s prompt_n=71 pred_n=64 chars=268 vram=3698.0 temp=55.0
+  [qwen4_base_t12] long3k rep0 decode=14.21 tok/s prefill=297.5 tok/s prompt_n=4838 pred_n=15 chars=84 vram=3726.0 temp=60.0
+
+=== arm=qwen4_ncmoe30_t12 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 --n-cpu-moe 34
+  [qwen4_ncmoe30_t12] prose rep0 decode=12.85 tok/s prefill=24.5 tok/s prompt_n=71 pred_n=64 chars=268 vram=6125.0 temp=57.0
+  [qwen4_ncmoe30_t12] long3k rep0 decode=15.88 tok/s prefill=343.5 tok/s prompt_n=4838 pred_n=15 chars=84 vram=6183.0 temp=60.0
+
+=== arm=qwen4_ncmoe30_mtp port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 --n-cpu-moe 34 --spec-type draft-mtp --spec-draft-n-max 2
+  [qwen4_ncmoe30_mtp] prose rep0 decode=12.2 tok/s prefill=24.3 tok/s prompt_n=71 pred_n=64 chars=269 vram=6789.0 temp=57.0
+  [qwen4_ncmoe30_mtp] long3k rep0 decode=17.77 tok/s prefill=342.0 tok/s prompt_n=4838 pred_n=15 chars=84 vram=6841.0 temp=62.0
+
+=== arm=qwen4_cache_share_mtp port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU --moe-cache-mib 2304 --moe-cache-cpu-share 0.85 --spec-type draft-mtp --spec-draft-n-max 2 -ctk q8_0 -ctv q8_0
+  [qwen4_cache_share_mtp] prose rep0 decode=21.16 tok/s prefill=39.9 tok/s prompt_n=71 pred_n=64 chars=258 vram=5805.0 temp=58.0
+  [qwen4_cache_share_mtp] long3k rep0 decode=20.17 tok/s prefill=349.7 tok/s prompt_n=4838 pred_n=15 chars=84 vram=5869.0 temp=61.0
+
+=== arm=qwen4_mtp_t12 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU --spec-type draft-mtp --spec-draft-n-max 2
+  [qwen4_mtp_t12] prose rep0 decode=11.28 tok/s prefill=20.4 tok/s prompt_n=71 pred_n=64 chars=269 vram=3861.0 temp=57.0
+  [qwen4_mtp_t12] long3k rep0 decode=17.38 tok/s prefill=285.5 tok/s prompt_n=4838 pred_n=15 chars=84 vram=3915.0 temp=60.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\smoke_qwen4_v2.json

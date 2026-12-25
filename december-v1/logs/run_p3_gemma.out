@@ -1,0 +1,31 @@
+
+### [1/7] arm=g26_ref attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase3_gemma.json --sequence g26_ref --tag p3_gemma__00_g26_ref --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26_ref -> [('prose', 73.3), ('code', 81.2), ('long3k', 60.1)]
+
+### [2/7] arm=g26_unsloth attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase3_gemma.json --sequence g26_unsloth --tag p3_gemma__01_g26_unsloth --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26_unsloth -> [('prose', 77.9), ('code', 83.3), ('long3k', 52.3)]
+
+### [3/7] arm=g26_ub1024 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase3_gemma.json --sequence g26_ub1024 --tag p3_gemma__02_g26_ub1024 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26_ub1024 -> [('prose', 73.0), ('code', 75.2), ('long3k', 57.3)]
+
+### [4/7] arm=g26_unsloth_ub1024 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase3_gemma.json --sequence g26_unsloth_ub1024 --tag p3_gemma__03_g26_unsloth_ub1024 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26_unsloth_ub1024 -> [('prose', 72.4), ('code', 71.7), ('long3k', 49.9)]
+
+### [5/7] arm=g26_c5120 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase3_gemma.json --sequence g26_c5120 --tag p3_gemma__04_g26_c5120 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26_c5120 -> [('prose', 74.5), ('code', 74.8), ('long3k', 56.5)]
+
+### [6/7] arm=g26_c5376 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase3_gemma.json --sequence g26_c5376 --tag p3_gemma__05_g26_c5376 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26_c5376 -> [('prose', 77.2), ('code', 79.1), ('long3k', 56.9)]
+
+### [7/7] arm=g26_ref attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase3_gemma.json --sequence g26_ref --tag p3_gemma__06_g26_ref --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26_ref -> [('prose', 71.1), ('code', 74.6), ('long3k', 59.3)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\p3_gemma_merged.json
+G_EXIT=0

@@ -1,0 +1,39 @@
+[23:45:12] split trunk
+64 tensors
+128 tensors
+192 tensors
+256 tensors
+320 tensors
+448 tensors
+512 tensors
+576 tensors
+640 tensors
+704 tensors
+768 tensors
+832 tensors
+896 tensors
+wrote C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/trunk.gguf: 1021 tensors, trunk 40 (+1 MTP left out), 320 splits
+[23:58:39] iq_pack
+tokenizer/: vocab 248320, merges 247587, pre qwen4, specials {'tokenizer.ggml.eos_token_id': 248046, 'tokenizer.ggml.padding_token_id': 248044}
+index.txt: 901 tensors, 231 served natively, 0 in extra.bin, arena 1.74 GiB
+conversions.json: 321 tensors converted to the engine's form (80 exact, 241 rounded; max |err| 0.0156)
+narrowed to F16 by the loader: blk.1.ple_conv1d.weight (bf16->f16 round-to-nearest-even (--compat-bf16), index kind 3)
+compat-bf16: 241 tensors, 0.63 GiB; expert and PLE table bytes unchanged
+[23:59:23] profile
+wrote C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/expert-profile.bin: 10240 ranked pairs (0 from the base, 0 from the traces, 10240 filled in)
+[23:59:23] done
+/c/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata:
+total 15G
+-rw-r--r-- 1 abhay 197611 81K Dec 24 23:59 expert-profile.bin
+drwxr-xr-x 1 abhay 197611   0 Dec 24 23:59 pack
+-rw-r--r-- 1 abhay 197611 15G Dec 24 23:58 trunk.gguf
+
+/c/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/pack:
+total 1.8G
+-rw-r--r-- 1 abhay 197611  27K Dec 24 23:59 compat-bf16.json
+-rw-r--r-- 1 abhay 197611 107K Dec 24 23:59 conversions.json
+-rw-r--r-- 1 abhay 197611 1.8G Dec 24 23:59 dense.bin
+-rw-r--r-- 1 abhay 197611  78K Dec 24 23:59 index.txt
+-rw-r--r-- 1 abhay 197611 2.6K Dec 24 23:59 native_experts.txt
+drwxr-xr-x 1 abhay 197611    0 Dec 24 23:59 tokenizer
+PREP_RC=0

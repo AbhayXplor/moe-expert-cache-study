@@ -1,0 +1,7 @@
+
+=== arm=q4_cache3072_s090_mtp1 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 1
+  [q4_cache3072_s090_mtp1] warmup 320 tok decode=25.67 tok/s
+  [q4_cache3072_s090_mtp1] prose rep0 decode=22.28 tok/s prefill=37.7 tok/s prompt_n=71 pred_n=128 chars=467 vram=6569.0 temp=60.0
+  [q4_cache3072_s090_mtp1] long3k rep0 decode=16.19 tok/s prefill=328.9 tok/s prompt_n=4838 pred_n=15 chars=84 vram=6633.0 temp=63.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_clean__03_q4_cache3072_s090_mtp1.json

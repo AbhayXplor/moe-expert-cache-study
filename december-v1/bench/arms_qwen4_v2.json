@@ -1,0 +1,48 @@
+{
+  "qwen4_base_t12": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}}
+  },
+  "qwen4_base_t8": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}}
+  },
+  "qwen4_ncmoe30_t12": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "--n-cpu-moe", "34"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}}
+  },
+  "qwen4_ncmoe30_mtp": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "--n-cpu-moe", "34", "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}}
+  },
+  "qwen4_cache_share_mtp": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU",
+             "--moe-cache-mib", "2304", "--moe-cache-cpu-share", "0.85",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2",
+             "-ctk", "q8_0", "-ctv", "q8_0"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}}
+  },
+  "qwen4_mtp_t12": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}}
+  }
+}

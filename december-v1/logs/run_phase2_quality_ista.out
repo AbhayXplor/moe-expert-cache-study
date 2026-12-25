@@ -1,0 +1,16 @@
+
+=== quality model=ista_qwen4_llamacpp: waiting for clean GPU window
+=== quality model=ista_qwen4_llamacpp
+  math_train: PASS (401 chars)
+  logic_boxes: FAIL (417 chars)
+  code_topk: PASS (256 chars)
+  code_intervals: PASS (452 chars)
+  json_format: PASS (459 chars)
+  instruction_exact: PASS (16 chars)
+  needle: PASS (14 chars)
+  bat_ball: PASS (5 chars)
+  tcp_ip: PASS (215 chars)
+  tool_call: PASS (48 chars)
+
+wrote bench/runs/phase2_quality_ista_llamacpp.json
+Q_EXIT=0

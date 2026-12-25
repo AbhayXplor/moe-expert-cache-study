@@ -1,0 +1,38 @@
+
+=== strata arm=df2_s2 port=8200 config=phase2/strata/config_ista_df2_s2.json vram_before=0.0
+  [df2_s2] warmup 320 tok decode=54.2 tok/s
+  [df2_s2] rep0 prose decode=53.8 tok/s prefill=156.0 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=76/130 chars=408 vram=6487.0 ram=40.09
+  [df2_s2] rep0 code decode=52.8 tok/s prefill=142.6 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=86/130 chars=493 vram=6487.0 ram=40.08
+  [df2_s2] rep0 long3k decode=26.4 tok/s prefill=1583.1 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/9 chars=39 vram=6515.0 ram=40.11
+
+=== strata arm=df2_s2_p8192 port=8200 config=phase2/strata/config_ista_df2_s2_p8192.json vram_before=0.0
+  [df2_s2_p8192] warmup 320 tok decode=56.8 tok/s
+  [df2_s2_p8192] rep0 prose decode=63.2 tok/s prefill=167.4 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=77/114 chars=415 vram=6491.0 ram=40.21
+  [df2_s2_p8192] rep0 code decode=51.1 tok/s prefill=164.9 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=84/144 chars=481 vram=6491.0 ram=40.22
+  [df2_s2_p8192] rep0 long3k decode=23.5 tok/s prefill=1825.5 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/8 chars=39 vram=6523.0 ram=40.27
+
+=== strata arm=df2_s2_evict port=8200 config=phase2/strata/config_ista_df2_s2_evict.json vram_before=0.0
+  [df2_s2_evict] warmup 320 tok decode=55.0 tok/s
+  [df2_s2_evict] rep0 prose decode=62.5 tok/s prefill=163.1 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=77/112 chars=430 vram=6487.0 ram=40.19
+  [df2_s2_evict] rep0 code decode=59.1 tok/s prefill=130.1 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=91/127 chars=469 vram=6487.0 ram=40.23
+  [df2_s2_evict] rep0 long3k decode=24.9 tok/s prefill=1594.5 tok/s prompt_n=4838 cache_n=0 pred_n=18 draft=9/28 chars=94 vram=6515.0 ram=40.26
+
+=== strata arm=df2_s2_conf05 port=8200 config=phase2/strata/config_ista_df2_s2_conf05.json vram_before=0.0
+  [df2_s2_conf05] warmup 320 tok decode=47.4 tok/s
+  [df2_s2_conf05] rep0 prose decode=44.0 tok/s prefill=159.7 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=52/64 chars=358 vram=6383.0 ram=40.16
+  [df2_s2_conf05] rep0 code decode=42.4 tok/s prefill=145.6 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=57/68 chars=496 vram=6383.0 ram=40.17
+  [df2_s2_conf05] rep0 long3k decode=34.6 tok/s prefill=1619.5 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=3/4 chars=39 vram=6411.0 ram=40.16
+
+=== strata arm=df2_s2_conf07 port=8200 config=phase2/strata/config_ista_df2_s2_conf07.json vram_before=0.0
+  [df2_s2_conf07] warmup 320 tok decode=42.1 tok/s
+  [df2_s2_conf07] rep0 prose decode=43.6 tok/s prefill=154.6 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=47/56 chars=319 vram=6383.0 ram=40.1
+  [df2_s2_conf07] rep0 code decode=42.4 tok/s prefill=148.0 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=56/61 chars=478 vram=6383.0 ram=40.09
+  [df2_s2_conf07] rep0 long3k decode=23.5 tok/s prefill=1589.5 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/5 chars=39 vram=6411.0 ram=40.13
+
+=== strata arm=df2_s2_conf08 port=8200 config=phase2/strata/config_ista_df2_s2_conf08.json vram_before=0.0
+  [df2_s2_conf08] warmup 320 tok decode=43.8 tok/s
+  [df2_s2_conf08] rep0 prose decode=41.8 tok/s prefill=157.5 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=44/47 chars=442 vram=6383.0 ram=39.63
+  [df2_s2_conf08] rep0 code decode=41.0 tok/s prefill=144.4 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=55/63 chars=493 vram=6383.0 ram=39.61
+  [df2_s2_conf08] rep0 long3k decode=27.5 tok/s prefill=1591.5 tok/s prompt_n=4838 cache_n=0 pred_n=15 draft=7/9 chars=84 vram=6411.0 ram=39.67
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_strata_tune.json

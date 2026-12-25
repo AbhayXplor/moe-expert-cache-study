@@ -1,0 +1,6 @@
+
+=== arm=bonsai_mtp3_16k port=8100 args=-fa on -np 1 -b 512 -ub 128 -t 10 -ctk q8_0 -ctv q8_0 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0.1
+  [bonsai_mtp3_16k] prose rep0 decode=54.52 tok/s prefill=92.6 tok/s prompt_n=60 pred_n=128 chars=573 vram=7209.0 temp=57.0
+  [bonsai_mtp3_16k] long3k rep0 decode=63.25 tok/s prefill=544.3 tok/s prompt_n=4827 pred_n=8 chars=39 vram=7323.0 temp=63.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\bonsai__03_bonsai_mtp3_16k.json

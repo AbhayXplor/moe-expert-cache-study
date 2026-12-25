@@ -1,0 +1,478 @@
+{
+  "schema": "prism-mtp-backend-settings/v1",
+  "model": "Bonsai 2.5 Ternary 27B with MTP draft head (v2)",
+  "backend": "cuda",
+  "source": {
+    "repo": "prism-ml/Ternary-Bonsai-2.5-27B-gguf-mtp",
+    "revision": "538feafac9 (main, same card as tag v2)",
+    "document": "README.md",
+    "head_version": "v2",
+    "note": "Private, unreleased model. Settings and numbers are copied from the card; do not redistribute."
+  },
+  "file": {
+    "name": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "size_bytes": 6232818944,
+    "sha256": "e0fc5f3d47b9c926d52677d303b19df356a2376614b3e1cb9973865fc04ca431"
+  },
+  "why_this_file": "PTQ1_0 (about 1.75 bits per weight) is the fastest packing on CUDA; needs the PrismML llama.cpp fork.",
+  "profiles": [
+    {
+      "id": "cuda-datacenter-and-blackwell",
+      "devices": [
+        "NVIDIA B200",
+        "H200",
+        "H100",
+        "A100",
+        "RTX PRO 6000",
+        "RTX 5090"
+      ],
+      "released_build": {
+        "build": "prism-b12128-d7b2896 (PrismML fork release)",
+        "cuda_toolkit": "12.4; Blackwell GPUs (B200, RTX PRO 6000, RTX 5090) need the release built with CUDA 12.8",
+        "draft": {
+          "spec_type": "draft-mtp",
+          "n_min": 0,
+          "n_max": 3,
+          "p_min": 0.1,
+          "args": [
+            "--spec-type",
+            "draft-mtp",
+            "--spec-draft-n-min",
+            "0",
+            "--spec-draft-n-max",
+            "3",
+            "--spec-draft-p-min",
+            "0.1"
+          ]
+        },
+        "draft_note": "cut-off 0 ties",
+        "env": {},
+        "server_args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-c",
+          "16384",
+          "-np",
+          "1"
+        ],
+        "command": "llama-server -m Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf -ngl 99 -fa on -c 16384 -np 1 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0.1",
+        "measured_2026_11_24": {
+          "H200": {
+            "generation_tok_s": {
+              "mtp_off": 193.8,
+              "mtp_on": 285.7,
+              "ratio": 1.47
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 2870,
+              "mtp_on": 2514
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 2708,
+              "mtp_on": 2061
+            }
+          },
+          "H100 SXM": {
+            "generation_tok_s": {
+              "mtp_off": 186.1,
+              "mtp_on": 284.7,
+              "ratio": 1.53
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 2946,
+              "mtp_on": 2583
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 2786,
+              "mtp_on": 1741
+            },
+            "note": "2K MTP-on start-up requests slower (1,603, 1,741, 2,204; settled 0.79x of off)"
+          },
+          "B200": {
+            "generation_tok_s": {
+              "mtp_off": 191.0,
+              "mtp_on": 300.2,
+              "ratio": 1.57
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 3168,
+              "mtp_on": 2955
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 3095,
+              "mtp_on": 2661
+            }
+          },
+          "A100": {
+            "generation_tok_s": {
+              "mtp_off": 105.3,
+              "mtp_on": 171.9,
+              "ratio": 1.63
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 1375,
+              "mtp_on": 1278
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 1343,
+              "mtp_on": 1214
+            }
+          },
+          "RTX PRO 6000": {
+            "generation_tok_s": {
+              "mtp_off": 157.3,
+              "mtp_on": 276.7,
+              "ratio": 1.76
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 3911,
+              "mtp_on": 3765
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 3770,
+              "mtp_on": 3298
+            }
+          },
+          "RTX 5090": {
+            "generation_tok_s": {
+              "mtp_off": 174.2,
+              "mtp_on": 305.1,
+              "ratio": 1.75
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 4220,
+              "mtp_on": 3673
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 3856,
+              "mtp_on": 3018
+            }
+          }
+        }
+      },
+      "testing_build": {
+        "status": "not released",
+        "build": "base d12ca13bb + CUDA kernels in testing (measured: 40fc5cf85)",
+        "build_flags": [
+          "-DGGML_CUDA=ON",
+          "-DGGML_CUDA_CCCL_VERSION=v3.4.3"
+        ],
+        "build_flag_note": "Without the CCCL v3.4.3 pin no draft is ever accepted.",
+        "cuda_toolkit": "12.4 (H100, H200, A100); 12.8 (B200, RTX PRO 6000, RTX 5090)",
+        "draft": {
+          "spec_type": "draft-mtp",
+          "n_min": 0,
+          "n_max": 3,
+          "p_min": 0.1,
+          "args": [
+            "--spec-type",
+            "draft-mtp",
+            "--spec-draft-n-min",
+            "0",
+            "--spec-draft-n-max",
+            "3",
+            "--spec-draft-p-min",
+            "0.1"
+          ]
+        },
+        "env_by_device": {
+          "H100": {
+            "LLAMA_MTP_PREFILL_LEAN": "1",
+            "GGML_CUDA_PTQ1_J128": "1",
+            "GGML_CUDA_GDN_L8P": "1",
+            "GGML_CUDA_FWHT_MMQ": "1",
+            "GGML_CUDA_FWHT_MMQ_GLU": "1",
+            "GGML_CUDA_ARN_PRE": "1"
+          },
+          "H200": {
+            "LLAMA_MTP_PREFILL_LEAN": "1",
+            "GGML_CUDA_PTQ1_J128": "1",
+            "GGML_CUDA_GDN_L8P": "1",
+            "GGML_CUDA_FWHT_MMQ": "1",
+            "GGML_CUDA_FWHT_MMQ_GLU": "1",
+            "GGML_CUDA_ARN_PRE": "1"
+          },
+          "B200": {
+            "LLAMA_MTP_PREFILL_LEAN": "1",
+            "GGML_CUDA_GDN_L8P": "1",
+            "GGML_CUDA_FWHT_MMQ": "1",
+            "GGML_CUDA_FWHT_MMQ_GLU": "1",
+            "GGML_CUDA_ARN_PRE": "1"
+          },
+          "A100": {
+            "LLAMA_MTP_PREFILL_LEAN": "1",
+            "GGML_CUDA_GDN_L8P": "1",
+            "GGML_CUDA_FWHT_MMQ": "1",
+            "GGML_CUDA_FWHT_MMQ_GLU": "1",
+            "GGML_CUDA_ARN_PRE": "1"
+          },
+          "RTX PRO 6000": {
+            "LLAMA_MTP_PREFILL_LEAN": "1",
+            "GGML_CUDA_GDN_L8P": "1",
+            "GGML_CUDA_FWHT_MMQ": "1",
+            "GGML_CUDA_FWHT_MMQ_GLU": "1",
+            "GGML_CUDA_ARN_PRE": "1"
+          },
+          "RTX 5090": {
+            "LLAMA_MTP_PREFILL_LEAN": "1",
+            "GGML_CUDA_GDN_L8P": "1",
+            "GGML_CUDA_FWHT_MMQ": "1",
+            "GGML_CUDA_FWHT_MMQ_GLU": "1",
+            "GGML_CUDA_ARN_PRE": "1"
+          }
+        },
+        "env_note": "GGML_CUDA_PTQ1_J128 only on H100/H200. H100 numbers were measured with GGML_CUDA_PTQ1_RPW=1 and GGML_CUDA_PTQ1_NFQ=1 also on (each under 2%).",
+        "server_args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-c",
+          "16384",
+          "-np",
+          "1",
+          "--no-warmup",
+          "--cache-ram",
+          "0"
+        ],
+        "kv_cache": "f16",
+        "measured_2026_11_23": {
+          "H200": {
+            "generation_tok_s": {
+              "mtp_off": 193.7,
+              "mtp_on": 295.5,
+              "mtp_on_with_kernels": 306.1
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 2475,
+              "mtp_on": 2252,
+              "mtp_on_with_kernels": 3362
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 2877,
+              "mtp_on": 2561,
+              "mtp_on_with_kernels": 3624
+            }
+          },
+          "H100 SXM": {
+            "generation_tok_s": {
+              "mtp_off": 184.4,
+              "mtp_on": 281.6,
+              "mtp_on_with_kernels": 291.1
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 2746,
+              "mtp_on": 2151,
+              "mtp_on_with_kernels": 3196
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 2899,
+              "mtp_on": 2513,
+              "mtp_on_with_kernels": 3521
+            }
+          },
+          "B200": {
+            "generation_tok_s": {
+              "mtp_off": 191.2,
+              "mtp_on": 296.5,
+              "mtp_on_with_kernels": 308.6
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 3076,
+              "mtp_on": 2620,
+              "mtp_on_with_kernels": 3493
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 3163,
+              "mtp_on": 2939,
+              "mtp_on_with_kernels": 3636
+            }
+          },
+          "A100": {
+            "generation_tok_s": {
+              "mtp_off": 105.3,
+              "mtp_on": 171.1,
+              "mtp_on_with_kernels": 175.1
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 1342,
+              "mtp_on": 1201,
+              "mtp_on_with_kernels": 1435
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 1374,
+              "mtp_on": 1277,
+              "mtp_on_with_kernels": 1483
+            }
+          },
+          "RTX PRO 6000": {
+            "generation_tok_s": {
+              "mtp_off": 157.6,
+              "mtp_on": 277.2,
+              "mtp_on_with_kernels": 283.1
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 3930,
+              "mtp_on": 3358,
+              "mtp_on_with_kernels": 4445
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 4113,
+              "mtp_on": 3767,
+              "mtp_on_with_kernels": 4774
+            }
+          },
+          "RTX 5090": {
+            "generation_tok_s": {
+              "mtp_off": 174.0,
+              "mtp_on": 305.1,
+              "mtp_on_with_kernels": 312.1
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 3854,
+              "mtp_on": 2998,
+              "mtp_on_with_kernels": 4173
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 4165,
+              "mtp_on": 3662,
+              "mtp_on_with_kernels": 4579
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cuda-consumer-rtx4090",
+      "devices": [
+        "NVIDIA RTX 4090",
+        "similar consumer GPUs"
+      ],
+      "released_build": {
+        "build": "prism-b12128-d7b2896",
+        "cuda_toolkit": "12.4",
+        "draft": {
+          "spec_type": "draft-mtp",
+          "n_min": 0,
+          "n_max": 3,
+          "p_min": 0,
+          "args": [
+            "--spec-type",
+            "draft-mtp",
+            "--spec-draft-n-min",
+            "0",
+            "--spec-draft-n-max",
+            "3",
+            "--spec-draft-p-min",
+            "0"
+          ]
+        },
+        "draft_note": "no cut-off; a fourth draft was slower on every GPU checked",
+        "env": {},
+        "server_args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-c",
+          "16384",
+          "-np",
+          "1"
+        ],
+        "command": "llama-server -m Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf -ngl 99 -fa on -c 16384 -np 1 --spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0",
+        "measured_2026_11_24": {
+          "RTX 4090": {
+            "generation_tok_s": {
+              "mtp_off": 113.3,
+              "mtp_on": 214.6,
+              "ratio": 1.89
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 3370,
+              "mtp_on": 2947
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 3137,
+              "mtp_on": 2468
+            },
+            "note": "drafting varies up to about 7% between cloud hosts"
+          }
+        }
+      },
+      "testing_build": {
+        "status": "not released",
+        "build": "base d12ca13bb + CUDA kernels in testing (measured: 40fc5cf85)",
+        "build_flags": [
+          "-DGGML_CUDA=ON",
+          "-DGGML_CUDA_CCCL_VERSION=v3.4.3"
+        ],
+        "build_flag_note": "Without the CCCL v3.4.3 pin no draft is ever accepted.",
+        "cuda_toolkit": "12.4",
+        "draft": {
+          "spec_type": "draft-mtp",
+          "n_min": 0,
+          "n_max": 3,
+          "p_min": 0,
+          "args": [
+            "--spec-type",
+            "draft-mtp",
+            "--spec-draft-n-min",
+            "0",
+            "--spec-draft-n-max",
+            "3",
+            "--spec-draft-p-min",
+            "0"
+          ]
+        },
+        "env": {
+          "LLAMA_MTP_PREFILL_LEAN": "1",
+          "GGML_CUDA_GDN_L8P": "1",
+          "GGML_CUDA_FWHT_MMQ": "1",
+          "GGML_CUDA_FWHT_MMQ_GLU": "1"
+        },
+        "env_note": "No fused add-and-norm (GGML_CUDA_ARN_PRE) on the RTX 4090. Measured with GGML_CUDA_PTQ1_NFQ=1 also on (under 2%).",
+        "server_args": [
+          "-ngl",
+          "99",
+          "-fa",
+          "on",
+          "-c",
+          "16384",
+          "-np",
+          "1",
+          "--no-warmup",
+          "--cache-ram",
+          "0"
+        ],
+        "kv_cache": "f16",
+        "measured_2026_11_23": {
+          "RTX 4090": {
+            "generation_tok_s": {
+              "mtp_off": 111.5,
+              "mtp_on": 204.5,
+              "mtp_on_with_kernels": 204.2
+            },
+            "prefill_2k_tok_s": {
+              "mtp_off": 2808,
+              "mtp_on": 2166,
+              "mtp_on_with_kernels": 3014
+            },
+            "prefill_8k_tok_s": {
+              "mtp_off": 3252,
+              "mtp_on": 2774,
+              "mtp_on_with_kernels": 3530
+            }
+          }
+        }
+      }
+    }
+  ],
+  "lossless_check": "Tested on H200 (CUDA), prism-b12128-d7b2896, 57 held-out prompts, at 3 drafts cut-off 0.1 and 4 drafts cut-off 0.6: KL vs perfect-draft floor 5.17e-5 vs 5.18e-5; sampling tests pass. Not yet fully checked at cut-off 0 (RTX 4090 setting).",
+  "notes": [
+    "Turn MTP off (drop the drafting flags) for long prompts with short answers: prefill is slower with MTP on in released builds.",
+    "On GPU pods the card's runs pinned client and server to the GPU's NUMA node.",
+    "Measurement: llama-server, 36 internal prompts in 7 workload groups, answers up to 512 tokens, greedy, one request at a time; generation = answer tokens / decode time (tok/s); prefill = timings.prompt_per_second on an 8,192-token prompt (2,048 in the *_2k fields); medians of 3 rounds unless noted"
+  ]
+}

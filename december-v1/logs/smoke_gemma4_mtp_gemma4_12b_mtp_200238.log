@@ -1,0 +1,23 @@
+0.00.159.138 I srv  llama_server: initializing ...
+0.00.159.148 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.159.327 I srv  init_listene: The UI is disabled
+0.00.159.331 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.159.423 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.168.872 I srv    load_model: loading model 'C:\Users\abhay\Downloads\llm-inference\work\models\gemma-4-12B-it-qat-UD-Q4_K_XL.gguf'
+0.01.410.327 E gguf_init_from_file: failed to open GGUF file 'models/mtp-gemma-4-12B-it.gguf' (No such file or directory)
+0.01.410.390 E llama_model_load: error loading model: llama_model_loader: failed to load model from models/mtp-gemma-4-12B-it.gguf
+0.01.410.394 E llama_model_load_from_file_impl: failed to load model
+0.01.502.661 W operator(): failed to measure the memory of the extra model, fitting without it: failed to load model
+0.01.502.730 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.01.909.557 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.909.623 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.968.691 W load: '</s>' is a normal token here, removing it from EOG list
+0.05.000.865 I cmn          init: llama threadpool init, n_threads = 10
+0.05.087.442 I common_speculative_init_result: loading draft model 'models/mtp-gemma-4-12B-it.gguf'
+0.05.087.579 E gguf_init_from_file: failed to open GGUF file 'models/mtp-gemma-4-12B-it.gguf' (No such file or directory)
+0.05.087.606 E llama_model_load: error loading model: llama_model_loader: failed to load model from models/mtp-gemma-4-12B-it.gguf
+0.05.087.607 E llama_model_load_from_file_impl: failed to load model
+0.05.087.608 E common_speculative_init_result: failed to load draft model, 'models/mtp-gemma-4-12B-it.gguf'
+0.05.087.610 E srv    load_model: failed to load draft model, 'models/mtp-gemma-4-12B-it.gguf'
+0.05.087.642 I srv    operator(): operator(): cleaning up before exit...
+0.05.148.873 E srv  server_run_i: exiting due to model loading error

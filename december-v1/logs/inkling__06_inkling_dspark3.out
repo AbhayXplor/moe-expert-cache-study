@@ -1,0 +1,7 @@
+
+=== arm=inkling_dspark3 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 10 -cmoe -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 -md C:\Users\abhay\Downloads\llm-inference\work\models\dspark-Inkling-2-Mini-Q8_0.gguf --spec-type draft-dspark --spec-draft-n-max 3 -ngld 99
+  [inkling_dspark3] warmup 320 tok decode=23.16 tok/s
+  [inkling_dspark3] prose rep0 decode=24.37 tok/s prefill=22.8 tok/s prompt_n=61 pred_n=128 chars=0 vram=7681.0 temp=68.0
+  [inkling_dspark3] long3k rep0 decode=33.38 tok/s prefill=159.2 tok/s prompt_n=5129 pred_n=128 chars=17 vram=7739.0 temp=66.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\inkling__06_inkling_dspark3.json

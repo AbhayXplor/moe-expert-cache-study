@@ -1,0 +1,2 @@
+
+=== arm=q4_pin_c3072_s090_mtp2_t8 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -lm none -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2

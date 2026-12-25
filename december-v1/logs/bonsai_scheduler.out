@@ -1,0 +1,22 @@
+
+### [1/5] arm=bonsai_base_16k attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_bonsai.json --sequence bonsai_base_16k --tag bonsai__00_bonsai_base_16k --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: bonsai_base_16k -> [('prose', 33.7), ('long3k', 32.4)]
+
+### [2/5] arm=bonsai_mtp3_16k attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_bonsai.json --sequence bonsai_mtp3_16k --tag bonsai__01_bonsai_mtp3_16k --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: bonsai_mtp3_16k -> [('prose', 54.8), ('long3k', 52.8)]
+
+### [3/5] arm=bonsai_base_16k attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_bonsai.json --sequence bonsai_base_16k --tag bonsai__02_bonsai_base_16k --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: bonsai_base_16k -> [('prose', 33.4), ('long3k', 32.2)]
+
+### [4/5] arm=bonsai_mtp3_16k attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_bonsai.json --sequence bonsai_mtp3_16k --tag bonsai__03_bonsai_mtp3_16k --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: bonsai_mtp3_16k -> [('prose', 54.5), ('long3k', 63.3)]
+
+### [5/5] arm=bonsai_mtp3_32k attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_bonsai.json --sequence bonsai_mtp3_32k --tag bonsai__04_bonsai_mtp3_32k --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: bonsai_mtp3_32k -> [('prose', 54.8), ('long3k', 68.2)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\bonsai_merged.json

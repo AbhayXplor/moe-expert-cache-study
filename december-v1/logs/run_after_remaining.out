@@ -1,0 +1,7 @@
+22:49:13 main chain finished; starting qwen4_extras
+22:56:47 qwen4_extras done rc=0
+22:56:47 starting qwen4 long-context / TTFT run
+22:58:12 qwen4_long done rc=0
+22:58:12 starting qwen4 quality rerun
+22:59:13 quality_qwen4 done rc=0
+22:59:13 ALL AFTER DONE

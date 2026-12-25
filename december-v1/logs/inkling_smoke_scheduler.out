@@ -1,0 +1,6 @@
+
+### [1/1] arm=inkling_base attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_base --tag inkling_smoke__00_inkling_base --prompts prose,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: inkling_base -> [('prose', 23.2), ('long3k', 23.1)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\inkling_smoke_merged.json

@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Scripts\hf.exe\__main__.py", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\huggingface_hub\cli\hf.py", line 114, in main
+    app()
+    ~~~^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\main.py", line 1154, in __call__
+    raise e
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\main.py", line 1137, in __call__
+    return get_command(self)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\core.py", line 807, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\core.py", line 1193, in main
+    return _main(
+        self,
+    ...<6 lines>...
+        **extra,
+    )
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\core.py", line 182, in _main
+    with self.make_context(prog_name, args, **extra) as ctx:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\core.py", line 714, in make_context
+    self.parse_args(ctx, args)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\core.py", line 1077, in parse_args
+    rest = super().parse_args(ctx, args)
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\core.py", line 725, in parse_args
+    _, args = param.handle_parse_result(ctx, opts, args)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\core.py", line 1071, in handle_parse_result
+    value = self.process_value(ctx, value)
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\core.py", line 991, in process_value
+    value = self.type_cast_value(ctx, value)
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\core.py", line 983, in type_cast_value
+    return convert(value)
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\core.py", line 958, in convert
+    return self.type(value, param=self, ctx=ctx)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\types.py", line 67, in __call__
+    return self.convert(value, param, ctx)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\types.py", line 435, in convert
+    normalized = self.str_to_bool(value)
+  File "C:\Users\abhay\AppData\Local\Programs\Python\Python313\Lib\site-packages\typer\_click\types.py", line 430, in str_to_bool
+    return BoolParamType.bool_states.get(value.strip().lower())
+                                         ^^^^^^^^^^^
+AttributeError: 'Sentinel' object has no attribute 'strip'
+HF_DL_DONE_RC=1

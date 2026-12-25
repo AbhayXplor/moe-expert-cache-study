@@ -1,0 +1,7 @@
+
+=== arm=new_cache3072_s0 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.0
+  [new_cache3072_s0] warmup 320 tok decode=20.72 tok/s
+  [new_cache3072_s0] prose rep0 decode=20.69 tok/s prefill=35.0 tok/s prompt_n=60 pred_n=128 chars=613 vram=5959.0 temp=58.0
+  [new_cache3072_s0] long3k rep0 decode=14.7 tok/s prefill=253.4 tok/s prompt_n=4827 pred_n=8 chars=39 vram=5967.0 temp=58.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen36__03_new_cache3072_s0.json

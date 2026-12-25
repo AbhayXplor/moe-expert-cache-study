@@ -1,0 +1,18 @@
+
+### [1/4] arm=q4_ref attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2.json --sequence q4_ref --tag phase2_h2_share_hybrid__00_q4_ref --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ref -> [('prose', 47.2), ('long3k', 44.0)]
+
+### [2/4] arm=q4_s095 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2.json --sequence q4_s095 --tag phase2_h2_share_hybrid__01_q4_s095 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_s095 -> [('prose', 49.8), ('long3k', 40.3)]
+
+### [3/4] arm=q4_hybrid_ncmoe38_c2816 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2.json --sequence q4_hybrid_ncmoe38_c2816 --tag phase2_h2_share_hybrid__02_q4_hybrid_ncmoe38_c2816 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_hybrid_ncmoe38_c2816 -> [('prose', 57.7), ('long3k', 38.2)]
+
+### [4/4] arm=q4_ref attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2.json --sequence q4_ref --tag phase2_h2_share_hybrid__03_q4_ref --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ref -> [('prose', 42.8), ('long3k', 35.8)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h2_share_hybrid_merged.json

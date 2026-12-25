@@ -1,0 +1,68 @@
+{
+  "old_base": {
+    "server": "runtime/b11537/llama-server.exe",
+    "model": "models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU", "-ctk", "q8_0", "-ctv", "q8_0"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "old_cache2048": {
+    "server": "runtime/b11537/llama-server.exe",
+    "model": "models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "2048"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}},
+    "warmup_tokens": 320
+  },
+  "new_base": {
+    "server": "runtime/b13689/llama-server.exe",
+    "model": "models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU", "-ctk", "q8_0", "-ctv", "q8_0"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "new_cache3072_s0": {
+    "server": "runtime/b13689/llama-server.exe",
+    "model": "models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.0"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}},
+    "warmup_tokens": 320
+  },
+  "new_cache3072_s085": {
+    "server": "runtime/b13689/llama-server.exe",
+    "model": "models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.85"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}},
+    "warmup_tokens": 320
+  },
+  "new_cache4096_s085": {
+    "server": "runtime/b13689/llama-server.exe",
+    "model": "models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "-ot", "exps=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "4096", "--moe-cache-cpu-share", "0.85"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}},
+    "warmup_tokens": 320
+  },
+  "new_cache3072_s085_t10": {
+    "server": "runtime/b13689/llama-server.exe",
+    "model": "models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "10",
+             "-ot", "exps=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.85"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}},
+    "warmup_tokens": 320
+  }
+}

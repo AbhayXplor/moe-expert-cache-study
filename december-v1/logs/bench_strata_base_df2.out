@@ -1,0 +1,14 @@
+
+=== strata arm=base port=8200 config=phase2/strata/config_ista_base.json vram_before=0.0
+  [base] warmup 320 tok decode=42.3 tok/s
+  [base] rep0 prose decode=40.5 tok/s prefill=165.0 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=1/5 chars=418 vram=6451.0 ram=41.86
+  [base] rep0 long3k decode=32.3 tok/s prefill=1646.1 tok/s prompt_n=4838 cache_n=0 pred_n=15 draft=3/4 chars=84 vram=6479.0 ram=41.95
+  [base] TTFT long3k=2.886s
+
+=== strata arm=dflash2 port=8200 config=phase2/strata/config_ista_dflash2.json vram_before=0.0
+  [dflash2] warmup 320 tok decode=55.5 tok/s
+  [dflash2] rep0 prose decode=53.7 tok/s prefill=162.0 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=70/118 chars=416 vram=6487.0 ram=41.56
+  [dflash2] rep0 long3k decode=38.7 tok/s prefill=1632.2 tok/s prompt_n=4838 cache_n=0 pred_n=15 draft=10/14 chars=84 vram=6515.0 ram=41.61
+  [dflash2] TTFT long3k=2.999s
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_strata_base_df2.json

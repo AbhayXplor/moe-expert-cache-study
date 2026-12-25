@@ -1,0 +1,7 @@
+
+=== arm=u_fit_auto2 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ctk q8_0 -ctv q8_0 --moe-cache-mib auto --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2
+  [u_fit_auto2] warmup 320 tok decode=57.18 tok/s
+  [u_fit_auto2] prose rep0 decode=56.43 tok/s prefill=56.9 tok/s prompt_n=71 pred_n=128 chars=362 vram=6471.0 temp=62.0
+  [u_fit_auto2] long3k rep0 decode=40.35 tok/s prefill=811.6 tok/s prompt_n=4838 pred_n=15 chars=84 vram=6793.0 temp=64.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h4c_unsloth_fit__00_u_fit_auto2.json

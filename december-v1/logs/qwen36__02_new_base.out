@@ -1,0 +1,6 @@
+
+=== arm=new_base port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU -ctk q8_0 -ctv q8_0
+  [new_base] prose rep0 decode=33.08 tok/s prefill=24.0 tok/s prompt_n=60 pred_n=128 chars=630 vram=2878.0 temp=57.0
+  [new_base] long3k rep0 decode=34.17 tok/s prefill=231.4 tok/s prompt_n=4827 pred_n=8 chars=39 vram=2884.0 temp=57.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen36__02_new_base.json

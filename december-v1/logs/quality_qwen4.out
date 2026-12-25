@@ -1,0 +1,15 @@
+
+=== quality model=qwen4_35b: waiting for clean GPU window
+=== quality model=qwen4_35b
+  math_train: PASS (183 chars)
+  logic_boxes: FAIL (450 chars)
+  code_topk: PASS (227 chars)
+  code_intervals: PASS (435 chars)
+  json_format: PASS (457 chars)
+  instruction_exact: PASS (16 chars)
+  needle: PASS (14 chars)
+  bat_ball: PASS (5 chars)
+  tcp_ip: PASS (332 chars)
+  tool_call: PASS (0 chars)
+
+wrote bench/runs/quality_qwen4.json

@@ -1,0 +1,30 @@
+
+### [1/7] arm=q4_t8_s000 attempt=1: waiting for clean GPU window
+  unloading idle Ollama model llama3.2:1b
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_auto.json --sequence q4_t8_s000 --tag qwen4_auto__00_q4_t8_s000 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_t8_s000 -> [('prose', 31.4), ('long3k', 22.5)]
+
+### [2/7] arm=q4_t8_s050 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_auto.json --sequence q4_t8_s050 --tag qwen4_auto__01_q4_t8_s050 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_t8_s050 -> [('prose', 42.0), ('long3k', 29.8)]
+
+### [3/7] arm=q4_t8_s075 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_auto.json --sequence q4_t8_s075 --tag qwen4_auto__02_q4_t8_s075 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_t8_s075 -> [('prose', 41.7), ('long3k', 37.8)]
+
+### [4/7] arm=q4_t8_s090 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_auto.json --sequence q4_t8_s090 --tag qwen4_auto__03_q4_t8_s090 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_t8_s090 -> [('prose', 45.4), ('long3k', 19.6)]
+
+### [5/7] arm=q4_t8_s095 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_auto.json --sequence q4_t8_s095 --tag qwen4_auto__04_q4_t8_s095 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  contaminated/failed result for q4_t8_s095
+
+=== arm=q4_t8_s095 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.95 --spec-type draft-mtp --spec-draft-n-max 2
+  !! RAM 55.1 GB > ceiling 55 -- killing
+  !! external Ollama runner detected -- aborting arm
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_auto__04_q4_t8_s095.json
+
+
+### [5/7] arm=q4_t8_s095 attempt=2: waiting for clean GPU window

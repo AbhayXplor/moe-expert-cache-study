@@ -1,0 +1,6 @@
+
+=== arm=gptoss_cpu port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU
+  [gptoss_cpu] prose rep0 decode=20.37 tok/s prefill=32.5 tok/s prompt_n=113 pred_n=128 chars=334 vram=2383.0 temp=52.0
+  [gptoss_cpu] long3k rep0 decode=20.94 tok/s prefill=373.8 tok/s prompt_n=4881 pred_n=26 chars=45 vram=2389.0 temp=57.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\gptoss__00_gptoss_cpu.json

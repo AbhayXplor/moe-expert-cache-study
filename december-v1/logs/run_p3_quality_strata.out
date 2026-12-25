@@ -1,0 +1,14 @@
+strata quality load_s=21.67 port=8400
+warmup wall=0.71s
+  math_train: PASS (423 chars, 2.21s)
+  logic_boxes: FAIL (441 chars, 1.69s)
+  code_topk: PASS (256 chars, 1.13s)
+  code_intervals: PASS (452 chars, 1.55s)
+  json_format: PASS (459 chars, 2.06s)
+  instruction_exact: PASS (16 chars, 0.38s)
+  needle: PASS (14 chars, 1.44s)
+  bat_ball: PASS (5 chars, 0.51s)
+  tcp_ip: PASS (446 chars, 1.49s)
+  tool_call: PASS (48 chars, 1.11s)
+score=9/10 wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\p3_quality_strata_final.json
+SQ_EXIT=0

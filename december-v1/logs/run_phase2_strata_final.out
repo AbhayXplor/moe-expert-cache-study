@@ -1,0 +1,10 @@
+
+=== strata arm=df2_s2_p8192 port=8200 config=phase2/strata/config_ista_df2_s2_p8192.json vram_before=0.0
+  [df2_s2_p8192] warmup 320 tok decode=67.6 tok/s
+  [df2_s2_p8192] rep0 prose decode=88.7 tok/s prefill=144.4 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=79/121 chars=351 vram=6491.0 ram=42.73
+  [df2_s2_p8192] rep0 code decode=69.9 tok/s prefill=154.7 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=88/136 chars=488 vram=6491.0 ram=42.6
+  [df2_s2_p8192] rep0 long3k decode=47.6 tok/s prefill=1706.0 tok/s prompt_n=4838 cache_n=0 pred_n=15 draft=10/11 chars=84 vram=6523.0 ram=42.65
+  [df2_s2_p8192] rep0 long8k decode=50.7 tok/s prefill=2265.5 tok/s prompt_n=12838 cache_n=0 pred_n=15 draft=9/12 chars=84 vram=6533.0 ram=42.64
+  [df2_s2_p8192] TTFT long3k=2.64s
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_strata_final.json

@@ -1,0 +1,6 @@
+
+=== arm=gemma4_base port=8100 args=-fa on -np 1 -b 2048 -ub 512
+  [gemma4_base] prose rep0 decode=31.78 tok/s prefill=365.8 tok/s prompt_n=62 pred_n=128 chars=523 vram=7613.0 temp=60.0
+  [gemma4_base] long3k rep0 decode=30.06 tok/s prefill=1122.9 tok/s prompt_n=4829 pred_n=8 chars=39 vram=7619.0 temp=65.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\dense_v2__09_gemma4_base.json

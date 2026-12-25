@@ -24,3 +24,21 @@ experiments/logs/
 .freebuff/
 .vscode/
 .idea/
+
+# December V1: model weights, runtimes, archives and caches are never committed
+*.gguf
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+*.tar.gz
+*.bin
+models/
+runtime/
+_december_tmp/
+
+# Keep the curated December V1 research logs (they are evidence); *.log above still ignores
+# other logs.
+!december-v1/logs/
+!december-v1/logs/**

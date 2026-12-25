@@ -1,0 +1,22 @@
+
+### [1/5] arm=u_base attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4_unsloth.json --sequence u_base --tag phase2_h4_unsloth__00_u_base --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: u_base -> [('prose', 53.3), ('long3k', 36.4)]
+
+### [2/5] arm=q4_b13689 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4_unsloth.json --sequence q4_b13689 --tag phase2_h4_unsloth__01_q4_b13689 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_b13689 -> [('prose', 55.1), ('long3k', 43.5)]
+
+### [3/5] arm=u_auto attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4_unsloth.json --sequence u_auto --tag phase2_h4_unsloth__02_u_auto --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: u_auto -> [('prose', 21.3), ('long3k', 25.2)]
+
+### [4/5] arm=u_opt attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4_unsloth.json --sequence u_opt --tag phase2_h4_unsloth__03_u_opt --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: u_opt -> [('prose', 24.0), ('long3k', 28.4)]
+
+### [5/5] arm=q4_b13689 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4_unsloth.json --sequence q4_b13689 --tag phase2_h4_unsloth__04_q4_b13689 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_b13689 -> [('prose', 50.3), ('long3k', 41.3)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h4_unsloth_merged.json

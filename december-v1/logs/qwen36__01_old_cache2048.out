@@ -1,0 +1,7 @@
+
+=== arm=old_cache2048 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 2048
+  [old_cache2048] warmup 320 tok decode=16.78 tok/s
+  [old_cache2048] prose rep0 decode=16.35 tok/s prefill=36.4 tok/s prompt_n=60 pred_n=128 chars=608 vram=4986.0 temp=58.0
+  [old_cache2048] long3k rep0 decode=12.05 tok/s prefill=230.8 tok/s prompt_n=4827 pred_n=8 chars=39 vram=4994.0 temp=59.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen36__01_old_cache2048.json

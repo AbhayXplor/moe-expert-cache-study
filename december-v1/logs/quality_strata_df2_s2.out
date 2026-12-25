@@ -1,0 +1,13 @@
+strata quality load_s=21.08 port=8400
+warmup wall=0.75s
+  math_train: PASS (426 chars, 2.93s)
+  logic_boxes: FAIL (428 chars, 2.12s)
+  code_topk: PASS (250 chars, 1.74s)
+  code_intervals: PASS (415 chars, 2.05s)
+  json_format: PASS (459 chars, 3.35s)
+  instruction_exact: PASS (16 chars, 0.81s)
+  needle: PASS (14 chars, 1.6s)
+  bat_ball: PASS (5 chars, 0.95s)
+  tcp_ip: PASS (446 chars, 2.89s)
+  tool_call: PASS (48 chars, 1.65s)
+score=9/10 wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_quality_strata_df2_s2.json

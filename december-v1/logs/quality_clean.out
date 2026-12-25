@@ -1,0 +1,74 @@
+
+=== quality model=gemma4_12b: waiting for clean GPU window
+  unloading idle Ollama model qwen2.5:0.5b
+  unloading idle Ollama model qwen3:0.6b
+  unloading idle Ollama model llama3.2:1b
+  unloading idle Ollama model llama3.2:1b
+  unloading idle Ollama model qwen2.5:3b
+  unloading idle Ollama model llama3.2:1b
+=== quality model=gemma4_12b
+  math_train: FAIL (52 chars)
+  logic_boxes: PASS (56 chars)
+  code_topk: PASS (342 chars)
+  code_intervals: PASS (881 chars)
+  json_format: PASS (480 chars)
+  instruction_exact: PASS (16 chars)
+  needle: PASS (14 chars)
+  bat_ball: PASS (1 chars)
+  tcp_ip: PASS (199 chars)
+  tool_call: PASS (0 chars)
+
+=== quality model=qwen35_9b: waiting for clean GPU window
+=== quality model=qwen35_9b
+  math_train: FAIL (51 chars)
+  logic_boxes: FAIL (56 chars)
+  code_topk: FAIL (172 chars)
+  code_intervals: PASS (468 chars)
+  json_format: PASS (399 chars)
+  instruction_exact: PASS (16 chars)
+  needle: PASS (14 chars)
+  bat_ball: PASS (1 chars)
+  tcp_ip: PASS (215 chars)
+  tool_call: PASS (0 chars)
+
+=== quality model=bonsai_27b: waiting for clean GPU window
+=== quality model=bonsai_27b
+  math_train: FAIL (41 chars)
+  logic_boxes: PASS (56 chars)
+  code_topk: PASS (235 chars)
+  code_intervals: PASS (473 chars)
+  json_format: PASS (674 chars)
+  instruction_exact: PASS (16 chars)
+  needle: PASS (14 chars)
+  bat_ball: PASS (1 chars)
+  tcp_ip: PASS (122 chars)
+  tool_call: PASS (0 chars)
+
+=== quality model=gptoss_20b: waiting for clean GPU window
+=== quality model=gptoss_20b
+  math_train: PASS (45 chars)
+  logic_boxes: PASS (60 chars)
+  code_topk: PASS (227 chars)
+  code_intervals: PASS (567 chars)
+  json_format: PASS (403 chars)
+  instruction_exact: PASS (16 chars)
+  needle: PASS (14 chars)
+  bat_ball: PASS (1 chars)
+  tcp_ip: PASS (397 chars)
+  tool_call: PASS (0 chars)
+
+=== quality model=qwen4_35b: waiting for clean GPU window
+  unloading idle Ollama model llama3.2:1b
+=== quality model=qwen4_35b
+  math_train: FAIL (0 chars)
+  logic_boxes: FAIL (0 chars)
+  code_topk: FAIL (0 chars)
+  code_intervals: FAIL (0 chars)
+  json_format: FAIL (0 chars)
+  instruction_exact: FAIL (0 chars)
+  needle: FAIL (0 chars)
+  bat_ball: FAIL (0 chars)
+  tcp_ip: FAIL (0 chars)
+  tool_call: FAIL (0 chars)
+
+wrote bench/runs/quality_clean.json

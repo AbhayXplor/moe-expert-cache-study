@@ -1,0 +1,10 @@
+{
+  "strata_final": {
+    "config": "final_configs/config_strata_final_p8192.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  }
+}

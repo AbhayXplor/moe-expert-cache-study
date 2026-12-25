@@ -1,0 +1,7 @@
+
+=== arm=q4_n3 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 3
+  [q4_n3] warmup 320 tok decode=48.55 tok/s
+  [q4_n3] prose rep0 decode=51.63 tok/s prefill=52.4 tok/s prompt_n=71 pred_n=128 chars=403 vram=6651.0 temp=63.0
+  [q4_n3] long3k rep0 decode=48.75 tok/s prefill=371.5 tok/s prompt_n=4838 pred_n=15 chars=84 vram=6665.0 temp=62.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h8_mtp__02_q4_n3.json

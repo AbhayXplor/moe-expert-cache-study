@@ -1,0 +1,158 @@
+{
+  "g26u_c4864": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 16384,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "4864",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "-md",
+      "models/gemma4_26b/mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "4"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "warmup_tokens": 320,
+    "server": "runtime/unsloth_b13656/llama-server.exe"
+  },
+  "g26u_c5632": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 16384,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "5632",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "-md",
+      "models/gemma4_26b/mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "4"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "warmup_tokens": 320,
+    "server": "runtime/unsloth_b13656/llama-server.exe"
+  },
+  "g26u_c6144": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 16384,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "6144",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "-md",
+      "models/gemma4_26b/mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "4"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "warmup_tokens": 320,
+    "server": "runtime/unsloth_b13656/llama-server.exe"
+  },
+  "g26u_c6656": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 16384,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "6656",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "-md",
+      "models/gemma4_26b/mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "4"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "warmup_tokens": 320,
+    "server": "runtime/unsloth_b13656/llama-server.exe"
+  }
+}

@@ -1,0 +1,8 @@
+
+=== arm=g26_mtp4_c5120 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 5120 --moe-cache-cpu-share 0.90 -md C:\Users\abhay\Downloads\llm-inference\work\models\gemma4_26b\mtp-gemma-4-26B-A4B-it-Q4_0.gguf --spec-type draft-mtp --spec-draft-n-max 4
+  [g26_mtp4_c5120] warmup 320 tok decode=73.38 tok/s
+  [g26_mtp4_c5120] prose rep0 decode=74.21 tok/s prefill=69.3 tok/s prompt_n=62 pred_n=128 chars=552 vram=7633.0 temp=60.0
+  [g26_mtp4_c5120] code rep0 decode=69.41 tok/s prefill=66.5 tok/s prompt_n=68 pred_n=128 chars=470 vram=7633.0 temp=61.0
+  [g26_mtp4_c5120] long3k rep0 decode=50.6 tok/s prefill=488.8 tok/s prompt_n=4829 pred_n=8 chars=39 vram=7643.0 temp=60.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h5c_gemma_tune__00_g26_mtp4_c5120.json

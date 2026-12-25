@@ -1,0 +1,6 @@
+
+=== arm=gptoss_cpu_q8kv_eagle3 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU -ctk q8_0 -ctv q8_0 -md C:\Users\abhay\Downloads\llm-inference\work\models\eagle3-gpt-oss-20b-Q8_0.gguf --spec-type draft-eagle3 --spec-draft-n-max 4
+  [gptoss_cpu_q8kv_eagle3] prose rep0 decode=14.28 tok/s prefill=37.0 tok/s prompt_n=113 pred_n=128 chars=0 vram=2942.0 temp=57.0
+  [gptoss_cpu_q8kv_eagle3] long3k rep0 decode=11.48 tok/s prefill=347.2 tok/s prompt_n=4881 pred_n=26 chars=45 vram=2960.0 temp=60.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\gptoss__05_gptoss_cpu_q8kv_eagle3.json

@@ -1,0 +1,56 @@
+
+### [1/8] arm=inkling_base attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_base --tag inkling__00_inkling_base --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: inkling_base -> [('prose', 27.7), ('long3k', 24.8)]
+
+### [2/8] arm=inkling_s000 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_s000 --tag inkling__01_inkling_s000 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: inkling_s000 -> [('prose', 11.8), ('long3k', 10.6)]
+
+### [3/8] arm=inkling_cache2304 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_cache2304 --tag inkling__02_inkling_cache2304 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: inkling_cache2304 -> [('prose', 25.4), ('long3k', 22.5)]
+
+### [4/8] arm=inkling_cache4096 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_cache4096 --tag inkling__03_inkling_cache4096 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: inkling_cache4096 -> [('prose', 25.0), ('long3k', 22.5)]
+
+### [5/8] arm=inkling_t8 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_t8 --tag inkling__04_inkling_t8 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: inkling_t8 -> [('prose', 23.1), ('long3k', 25.0)]
+
+### [6/8] arm=inkling_dspark2 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_dspark2 --tag inkling__05_inkling_dspark2 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: inkling_dspark2 -> [('prose', 29.5), ('long3k', 33.9)]
+
+### [7/8] arm=inkling_dspark3 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_dspark3 --tag inkling__06_inkling_dspark3 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: inkling_dspark3 -> [('prose', 24.4), ('long3k', 33.4)]
+
+### [8/8] arm=inkling_base attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_base --tag inkling__07_inkling_base --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  contaminated/failed result for inkling_base
+
+=== arm=inkling_base port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 10 -cmoe -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90
+  [inkling_base] warmup 320 tok decode=10.77 tok/s
+  !! external Ollama runner detected -- aborting arm
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\inkling__07_inkling_base.json
+
+
+### [8/8] arm=inkling_base attempt=2: waiting for clean GPU window
+  unloading idle Ollama model qwen2.5:1.5b
+  unloading idle Ollama model qwen2.5:1.5b
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_base --tag inkling__07_inkling_base --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  contaminated/failed result for inkling_base
+
+=== arm=inkling_base port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 10 -cmoe -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90
+  [inkling_base] warmup 320 tok decode=11.28 tok/s
+  !! external Ollama runner detected -- aborting arm
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\inkling__07_inkling_base.json
+
+
+### [8/8] arm=inkling_base attempt=3: waiting for clean GPU window
+  unloading idle Ollama model qwen2.5:1.5b
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_inkling.json --sequence inkling_base --tag inkling__07_inkling_base --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe

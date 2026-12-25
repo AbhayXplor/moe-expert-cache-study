@@ -1,0 +1,7 @@
+
+=== arm=u_opt port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib auto --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2
+  [u_opt] warmup 320 tok decode=20.44 tok/s
+  [u_opt] prose rep0 decode=24.02 tok/s prefill=39.5 tok/s prompt_n=71 pred_n=128 chars=418 vram=3835.0 temp=56.0
+  [u_opt] long3k rep0 decode=28.36 tok/s prefill=327.3 tok/s prompt_n=4838 pred_n=15 chars=84 vram=3881.0 temp=60.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h4_unsloth__03_u_opt.json

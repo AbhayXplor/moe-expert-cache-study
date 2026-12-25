@@ -1,0 +1,7 @@
+
+=== arm=inkling_t8 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -cmoe -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90
+  [inkling_t8] warmup 320 tok decode=26.06 tok/s
+  [inkling_t8] prose rep0 decode=23.07 tok/s prefill=21.6 tok/s prompt_n=61 pred_n=128 chars=0 vram=6201.0 temp=63.0
+  [inkling_t8] long3k rep0 decode=24.96 tok/s prefill=160.1 tok/s prompt_n=5129 pred_n=116 chars=84 vram=6235.0 temp=65.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\inkling__04_inkling_t8.json

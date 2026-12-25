@@ -1,0 +1,6 @@
+
+=== strata arm=base port=8200 config=phase2/strata/config_ista_base.json vram_before=1.0
+  [base] warmup 320 tok decode=46.4 tok/s
+  [base] rep0 prose decode=41.9 tok/s prefill=155.5 tok/s prompt_n=71 cache_n=0 pred_n=32 draft=0/0 chars=138 vram=6451.0 ram=41.79
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_strata_smoke2.json

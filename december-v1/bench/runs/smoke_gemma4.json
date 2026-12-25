@@ -1,0 +1,140 @@
+{
+  "tag": "smoke_gemma4",
+  "started": "2026-12-24 20:02:16",
+  "host": "Abhay",
+  "server": {
+    "path": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+    "size": 10240,
+    "mtime": 1798117674,
+    "head_sha256": "da6030048199e330adbf4201945d6049"
+  },
+  "build": "",
+  "ram_before_gb": 30.32,
+  "ram_total_gb": 63.71,
+  "gpu_before": {
+    "vram_used_mib": 0.0,
+    "vram_total_mib": 8188.0,
+    "temp_c": 50.0,
+    "power_w": 1.48,
+    "gpu_util": 0.0,
+    "sm_mhz": 210.0
+  },
+  "prompts": [
+    "prose",
+    "code"
+  ],
+  "max_tokens": 96,
+  "sequence": [
+    "gemma4_12b_base"
+  ],
+  "arms": {
+    "gemma4_12b_base": [
+      {
+        "arm": "gemma4_12b_base",
+        "model": {
+          "path": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+          "size": 6716356800,
+          "mtime": 1798128106,
+          "head_sha256": "8e00680eccdbaa864701de89509d9f02"
+        },
+        "cmd": [
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+          "--model",
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8100",
+          "--no-webui",
+          "--offline",
+          "--jinja",
+          "-ngl",
+          "999",
+          "--metrics",
+          "-fa",
+          "on",
+          "-np",
+          "1",
+          "-b",
+          "2048",
+          "-ub",
+          "512",
+          "-c",
+          "32768"
+        ],
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\smoke_gemma4_gemma4_12b_base_200216.log",
+        "generations": [
+          {
+            "rep": 0,
+            "prompt": "prose",
+            "wall_s": 3.054,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 62,
+              "prompt_ms": 137.326,
+              "prompt_per_token_ms": 2.214935483870968,
+              "prompt_per_second": 451.48041885731766,
+              "predicted_n": 96,
+              "predicted_ms": 2885.438,
+              "predicted_per_token_ms": 30.37303157894737,
+              "predicted_per_second": 32.92394430239014
+            },
+            "content_chars": 417,
+            "reasoning_chars": 0,
+            "out_hash": "b0877d8c6bc88ca2",
+            "peak_vram_mib": 7613.0,
+            "peak_ram_gb": 37.4,
+            "max_temp_c": 59.0,
+            "avg_power_w": 52.1,
+            "max_power_w": 59.99,
+            "gpu_util_avg": 82.0,
+            "sm_mhz_avg": 1872.0
+          },
+          {
+            "rep": 0,
+            "prompt": "code",
+            "wall_s": 3.081,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 140.727,
+              "prompt_per_token_ms": 2.069514705882353,
+              "prompt_per_second": 483.2050708108608,
+              "predicted_n": 96,
+              "predicted_ms": 2894.704,
+              "predicted_per_token_ms": 30.470568421052633,
+              "predicted_per_second": 32.81855415959628
+            },
+            "content_chars": 382,
+            "reasoning_chars": 0,
+            "out_hash": "9731af808c7b3f2a",
+            "peak_vram_mib": 7613.0,
+            "peak_ram_gb": 37.62,
+            "max_temp_c": 60.0,
+            "avg_power_w": 59.4,
+            "max_power_w": 60.15,
+            "gpu_util_avg": 96.2,
+            "sm_mhz_avg": 1872.0
+          }
+        ],
+        "load_s": 4.66,
+        "gpu_after_load": {
+          "vram_used_mib": 7611.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 53.0,
+          "power_w": 21.77,
+          "gpu_util": 41.0,
+          "sm_mhz": 2490.0
+        },
+        "watchdog_tripped": false,
+        "watchdog_peak_ram_gb": 37.57
+      }
+    ]
+  },
+  "finished": "2026-12-24 20:02:31"
+}

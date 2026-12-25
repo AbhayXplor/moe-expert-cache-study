@@ -1,0 +1,4 @@
+=== START dense_v2 22:09:46 ===
+=== END dense_v2 rc=1 22:11:24 ===
+scripts/run_remaining.sh: line 18: 128: command not found
+=== START bonsai 22:11:24 ===

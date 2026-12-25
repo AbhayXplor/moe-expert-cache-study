@@ -1,0 +1,39 @@
+{
+  "bonsai_base": {
+    "server": "runtime/bonsai/llama-server.exe",
+    "model": "models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "10"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "bonsai_mtp": {
+    "server": "runtime/bonsai/llama-server.exe",
+    "model": "models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "10",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "3"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "gptoss_cpu": {
+    "model": "models/gpt-oss-20b-MXFP4.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512",
+             "-ot", "exps=CPU"],
+    "extra_body": {"chat_template_kwargs": {"reasoning_effort": "low"}}
+  },
+  "gptoss_ncmoe12": {
+    "model": "models/gpt-oss-20b-MXFP4.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512",
+             "--n-cpu-moe", "12"],
+    "extra_body": {"chat_template_kwargs": {"reasoning_effort": "low"}}
+  },
+  "gptoss_eagle3": {
+    "model": "models/gpt-oss-20b-MXFP4.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512",
+             "-ot", "exps=CPU", "-md", "models/eagle3-gpt-oss-20b-Q8_0.gguf",
+             "--spec-type", "draft-eagle3", "--spec-draft-n-max", "4"],
+    "extra_body": {"chat_template_kwargs": {"reasoning_effort": "low"}}
+  }
+}

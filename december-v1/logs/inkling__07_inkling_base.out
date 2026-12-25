@@ -1,0 +1,2 @@
+
+=== arm=inkling_base port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 10 -cmoe -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90

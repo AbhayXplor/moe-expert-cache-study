@@ -1,0 +1,6 @@
+
+=== arm=gemma4_base_q8kv port=8100 args=-fa on -np 1 -b 2048 -ub 512 -ctk q8_0 -ctv q8_0
+  [gemma4_base_q8kv] prose rep0 decode=30.87 tok/s prefill=337.3 tok/s prompt_n=62 pred_n=128 chars=523 vram=7225.0 temp=61.0
+  [gemma4_base_q8kv] long3k rep0 decode=29.92 tok/s prefill=1161.8 tok/s prompt_n=4829 pred_n=8 chars=39 vram=7233.0 temp=65.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\dense_v2__08_gemma4_base_q8kv.json

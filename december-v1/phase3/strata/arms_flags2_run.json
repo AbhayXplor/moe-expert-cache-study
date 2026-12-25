@@ -1,0 +1,50 @@
+{
+  "p3_base": {
+    "config": "phase3/strata/config_p3_base.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_l3pf": {
+    "config": "phase3/strata/config_p3_l3pf.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_routprior": {
+    "config": "phase3/strata/config_p3_routprior.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_adaptfetch25": {
+    "config": "phase3/strata/config_p3_adaptfetch25.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_headalias0": {
+    "config": "phase3/strata/config_p3_headalias0.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_cpuiqexact": {
+    "config": "phase3/strata/config_p3_cpuiqexact.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  }
+}

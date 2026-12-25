@@ -1,0 +1,51 @@
+
+=== strata arm=p3_base port=8200 config=phase3/strata/config_p3_base.json vram_before=0.0
+  [p3_base] warmup 320 tok decode=85.3 tok/s
+  [p3_base] rep0 prose decode=98.6 tok/s prefill=188.2 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=79/126 chars=339 vram=6495.0 ram=40.84
+  [p3_base] rep0 code decode=90.7 tok/s prefill=150.3 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=90/135 chars=495 vram=6495.0 ram=40.83
+  [p3_base] rep0 long3k decode=41.7 tok/s prefill=1795.8 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/8 chars=39 vram=6527.0 ram=40.87
+  [p3_base] TTFT long3k=2.639s
+
+=== strata arm=p3_l3pf port=8200 config=phase3/strata/config_p3_l3pf.json vram_before=0.0
+  [p3_l3pf] warmup 320 tok decode=53.1 tok/s
+  [p3_l3pf] rep0 prose decode=56.9 tok/s prefill=119.4 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=79/128 chars=373 vram=6495.0 ram=40.84
+  [p3_l3pf] rep0 code decode=47.8 tok/s prefill=84.2 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=85/143 chars=493 vram=6495.0 ram=40.84
+  [p3_l3pf] rep0 long3k decode=25.4 tok/s prefill=1708.6 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/10 chars=39 vram=6527.0 ram=40.92
+  [p3_l3pf] TTFT long3k=2.816s
+
+=== strata arm=p3_routprior port=8200 config=phase3/strata/config_p3_routprior.json vram_before=0.0
+  [p3_routprior] warmup 320 tok decode=76.9 tok/s
+  [p3_routprior] rep0 prose decode=91.2 tok/s prefill=160.8 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=77/128 chars=351 vram=6471.0 ram=40.75
+  [p3_routprior] rep0 code decode=86.3 tok/s prefill=181.5 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=88/123 chars=483 vram=6471.0 ram=40.74
+  [p3_routprior] rep0 long3k decode=65.9 tok/s prefill=1816.7 tok/s prompt_n=4838 cache_n=0 pred_n=15 draft=10/12 chars=84 vram=6503.0 ram=40.79
+  [p3_routprior] TTFT long3k=2.677s
+
+=== strata arm=p3_adaptfetch25 port=8200 config=phase3/strata/config_p3_adaptfetch25.json vram_before=0.0
+  [p3_adaptfetch25] warmup 320 tok decode=85.0 tok/s
+  [p3_adaptfetch25] rep0 prose decode=95.2 tok/s prefill=188.1 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=80/126 chars=351 vram=6495.0 ram=40.8
+  [p3_adaptfetch25] rep0 code decode=89.6 tok/s prefill=173.6 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=91/142 chars=504 vram=6495.0 ram=40.81
+  [p3_adaptfetch25] rep0 long3k decode=59.7 tok/s prefill=1840.9 tok/s prompt_n=4838 cache_n=0 pred_n=15 draft=10/15 chars=84 vram=6527.0 ram=40.83
+  [p3_adaptfetch25] TTFT long3k=2.621s
+
+=== strata arm=p3_headalias0 port=8200 config=phase3/strata/config_p3_headalias0.json vram_before=0.0
+  [p3_headalias0] warmup 320 tok decode=88.3 tok/s
+  [p3_headalias0] rep0 prose decode=91.3 tok/s prefill=55.9 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=77/128 chars=403 vram=6989.0 ram=40.6
+  [p3_headalias0] rep0 code decode=85.7 tok/s prefill=62.2 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=86/140 chars=493 vram=7011.0 ram=40.6
+  [p3_headalias0] rep0 long3k decode=41.2 tok/s prefill=1296.2 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/8 chars=39 vram=7011.0 ram=40.63
+  [p3_headalias0] TTFT long3k=3.744s
+
+=== strata arm=p3_cpuiqexact port=8200 config=phase3/strata/config_p3_cpuiqexact.json vram_before=0.0
+  [p3_cpuiqexact] warmup 320 tok decode=88.7 tok/s
+  [p3_cpuiqexact] rep0 prose decode=95.6 tok/s prefill=174.6 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=77/127 chars=407 vram=6495.0 ram=40.77
+  [p3_cpuiqexact] rep0 code decode=87.2 tok/s prefill=140.5 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=86/143 chars=487 vram=6495.0 ram=40.81
+  [p3_cpuiqexact] rep0 long3k decode=48.2 tok/s prefill=1831.4 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/8 chars=39 vram=6527.0 ram=40.84
+  [p3_cpuiqexact] TTFT long3k=2.65s
+
+=== strata arm=p3_base port=8200 config=phase3/strata/config_p3_base.json vram_before=0.0
+  [p3_base] warmup 320 tok decode=81.7 tok/s
+  [p3_base] rep0 prose decode=91.2 tok/s prefill=186.7 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=77/125 chars=386 vram=6495.0 ram=40.78
+  [p3_base] rep0 code decode=98.1 tok/s prefill=188.7 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=89/134 chars=505 vram=6495.0 ram=40.76
+  [p3_base] rep0 long3k decode=47.9 tok/s prefill=1846.2 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/8 chars=39 vram=6527.0 ram=40.81
+  [p3_base] TTFT long3k=2.65s
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\p3_strata_flags2.json

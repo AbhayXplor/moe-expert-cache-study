@@ -1,0 +1,19 @@
+
+### [1/4] arm=g26u_c4864 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_p3_gemma_unsloth.json --sequence g26u_c4864 --tag p3_gemma_unsloth__00_g26u_c4864 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26u_c4864 -> [('prose', 78.0), ('code', 83.7), ('long3k', 56.0)]
+
+### [2/4] arm=g26u_c5632 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_p3_gemma_unsloth.json --sequence g26u_c5632 --tag p3_gemma_unsloth__01_g26u_c5632 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26u_c5632 -> [('prose', 77.5), ('code', 79.0), ('long3k', 55.2)]
+
+### [3/4] arm=g26u_c6144 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_p3_gemma_unsloth.json --sequence g26u_c6144 --tag p3_gemma_unsloth__02_g26u_c6144 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26u_c6144 -> [('prose', 72.0), ('code', 75.2), ('long3k', 52.4)]
+
+### [4/4] arm=g26u_c6656 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_p3_gemma_unsloth.json --sequence g26u_c6656 --tag p3_gemma_unsloth__03_g26u_c6656 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26u_c6656 -> [('prose', 68.5), ('code', 76.0), ('long3k', 52.9)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\p3_gemma_unsloth_merged.json
+GU_EXIT=0

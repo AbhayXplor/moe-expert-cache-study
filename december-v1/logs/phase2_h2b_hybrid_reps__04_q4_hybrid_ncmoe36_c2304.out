@@ -1,0 +1,7 @@
+
+=== arm=q4_hybrid_ncmoe36_c2304 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot per_layer_token_embd=CPU --n-cpu-moe 36 -ctk q8_0 -ctv q8_0 --moe-cache-mib 2304 --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2
+  [q4_hybrid_ncmoe36_c2304] warmup 320 tok decode=40.37 tok/s
+  [q4_hybrid_ncmoe36_c2304] prose rep0 decode=43.86 tok/s prefill=57.7 tok/s prompt_n=71 pred_n=128 chars=410 vram=7921.0 temp=63.0
+  [q4_hybrid_ncmoe36_c2304] long3k rep0 decode=43.16 tok/s prefill=273.1 tok/s prompt_n=4838 pred_n=15 chars=84 vram=7921.0 temp=61.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h2b_hybrid_reps__04_q4_hybrid_ncmoe36_c2304.json

@@ -1,0 +1,7 @@
+
+=== arm=q4_dflash2_n4 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 -md C:\Users\abhay\Downloads\llm-inference\work\models\dflash-Qwen4-35B-A3B-Q4_K_M.gguf --spec-type draft-dflash2 --spec-draft-n-max 4
+  [q4_dflash2_n4] warmup 320 tok decode=34.99 tok/s
+  [q4_dflash2_n4] prose rep0 decode=32.68 tok/s prefill=50.2 tok/s prompt_n=71 pred_n=128 chars=421 vram=6963.0 temp=62.0
+  [q4_dflash2_n4] long3k rep0 decode=33.61 tok/s prefill=383.1 tok/s prompt_n=4838 pred_n=15 chars=84 vram=6977.0 temp=62.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_extras__05_q4_dflash2_n4.json

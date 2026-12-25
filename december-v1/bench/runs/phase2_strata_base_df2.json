@@ -1,0 +1,346 @@
+{
+  "tag": "phase2_strata_base_df2",
+  "started": "2026-12-25 00:02:39",
+  "engine": "strata",
+  "prompts": [
+    "prose",
+    "long3k"
+  ],
+  "max_tokens": 128,
+  "sequence": [
+    "base",
+    "dflash2"
+  ],
+  "arms": {
+    "base": [
+      {
+        "arm": "base",
+        "config": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\phase2/strata/config_ista_base.json",
+        "config_json": {
+          "exe": "C:/Users/abhay/Downloads/llm-inference/work/runtime/strata_q4lite/strata.exe",
+          "args": [
+            "--pack",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/pack",
+            "--native",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/trunk.gguf",
+            "--native-dense-gguf",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/trunk.gguf",
+            "--ple-gguf",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+            "--ple-io",
+            "direct",
+            "--expert-profile",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/expert-profile.bin",
+            "--expert-cache",
+            "auto",
+            "--prefill",
+            "4096",
+            "--spec",
+            "2",
+            "--max-context",
+            "32768",
+            "--kv",
+            "int8",
+            "--kv-resident",
+            "20480",
+            "--pool-workers",
+            "6",
+            "--prompt-cache",
+            "0",
+            "--conversation-cache-mib",
+            "0"
+          ],
+          "arch": "qwen4exp_q4_lite",
+          "model_name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS",
+          "tokenizer": "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/pack/tokenizer",
+          "cwd": "C:/Users/abhay/Downloads/llm-inference/work/runtime/strata_q4lite",
+          "env": {
+            "STRATA_NO_ARENA_THP": "1"
+          },
+          "drafting": "off",
+          "mtp": false,
+          "effort": "off",
+          "reasoning_effort": "off",
+          "backend": "cuda",
+          "host": "127.0.0.1",
+          "port": 8080,
+          "model": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS",
+          "log": "C:/Users/abhay/Downloads/llm-inference/work/logs/strata_engine_base.log"
+        },
+        "cmd": [
+          "C:\\Users\\abhay\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "serve\\server.py",
+          "--engine",
+          "strata",
+          "--config",
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\phase2/strata/config_ista_base.json",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8200",
+          "--no-api-key"
+        ],
+        "extra_body": {
+          "reasoning_effort": "off"
+        },
+        "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\phase2_strata_base_df2_base_000240.strata.log",
+        "generations": [
+          {
+            "rep": 0,
+            "prompt": "prose",
+            "wall_s": 3.615,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 71,
+              "prompt_ms": 430.3,
+              "prompt_per_token_ms": 6.061,
+              "prompt_per_second": 165.0,
+              "predicted_n": 128,
+              "predicted_ms": 3163.0,
+              "predicted_per_token_ms": 24.711,
+              "predicted_per_second": 40.5,
+              "draft_n": 5,
+              "draft_n_accepted": 1
+            },
+            "content_chars": 418,
+            "reasoning_chars": 0,
+            "out_hash": "789c3a52de9d4c53",
+            "peak_vram_mib": 6451.0,
+            "peak_ram_gb": 41.86,
+            "max_temp_c": 62.0,
+            "avg_power_w": 46.6,
+            "max_power_w": 53.11,
+            "gpu_util_avg": 78.7,
+            "sm_mhz_avg": 2490.0,
+            "cpu_busy_avg": 61.2,
+            "cpu_busy_max": 76.2
+          },
+          {
+            "rep": 0,
+            "prompt": "long3k",
+            "wall_s": 3.434,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 4838,
+              "prompt_ms": 2939.0,
+              "prompt_per_token_ms": 0.607,
+              "prompt_per_second": 1646.1,
+              "predicted_n": 15,
+              "predicted_ms": 464.2,
+              "predicted_per_token_ms": 30.947,
+              "predicted_per_second": 32.3,
+              "draft_n": 4,
+              "draft_n_accepted": 3
+            },
+            "content_chars": 84,
+            "reasoning_chars": 0,
+            "out_hash": "7fe0a0eb0b330e46",
+            "peak_vram_mib": 6479.0,
+            "peak_ram_gb": 41.95,
+            "max_temp_c": 63.0,
+            "avg_power_w": 47.6,
+            "max_power_w": 58.58,
+            "gpu_util_avg": 79.8,
+            "sm_mhz_avg": 2402.5,
+            "cpu_busy_avg": 58.9,
+            "cpu_busy_max": 82.2
+          }
+        ],
+        "gpu_idle_before": {
+          "vram_used_mib": 0.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 47.0,
+          "power_w": 1.78,
+          "gpu_util": 0.0,
+          "sm_mhz": 210.0
+        },
+        "vram_idle_ok": true,
+        "load_ok": true,
+        "load_s": 21.11,
+        "gpu_after_load": {
+          "vram_used_mib": 6451.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 50.0,
+          "power_w": 21.34,
+          "gpu_util": 0.0,
+          "sm_mhz": 2490.0
+        },
+        "warmup_tokens": 320,
+        "warmup_decode_tps": 42.3,
+        "ttft_long3k": {
+          "ttft_s": 2.8861835999414325,
+          "chunks": 14,
+          "wall_s": 3.2548068000469357
+        },
+        "watchdog_tripped": false,
+        "watchdog_peak_ram_gb": 42.85,
+        "log_tail": "[strata] Qwen4-35B-A3B: The engine keeps 8 GiB of RAM free for the system and your programs (STRATA_RAM_KEEP_GIB in this model's environment changes it, 0 turns it off)\nloading the model (the first start takes a minute or two) ...\n[strata] starting the engine: reading the model's weights ...\n[strata] loading the experts into RAM (about 15 GB) and locking part of them for the GPU.\n         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.\n         Please wait and don't close this window; the server says when it is ready.\n[strata] experts loaded: 11.28 GiB at 1.66 GiB/s (16 s so far)\n[strata] filling the GPU's expert cache (2799 experts, 3.08 GiB of VRAM) ...\n[strata] almost ready ...\n[strata] thinking level: none (reasoning_effort in the config; a request, or the Chat settings shared with other apps, can set its own)\n[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)\nready: http://127.0.0.1:8200/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 32768 tokens)\n       open http://127.0.0.1:8200/ in a browser to chat; close this window to stop the model\n[strata] done: 4 tokens in 1 s (31.3 tok/s) (stop, cancel=False), expert cache 43.0% hit [request cbe93720ff36, 2026-12-25 00:03:02]\n[strata] answering: 13 of max 320 tokens, 27.8 tok/s, 1 s\n[strata] answering: 56 of max 320 tokens, 37.4 tok/s, 2 s\n[strata] answering: 98 of max 320 tokens, 39.2 tok/s, 3 s\n[strata] answering: 147 of max 320 tokens, 41.7 tok/s, 4 s\n[strata] answering: 193 of max 320 tokens, 42.6 tok/s, 5 s\n[strata] answering: 235 of max 320 tokens, 42.5 tok/s, 6 s\n[strata] answering: 279 of max 320 tokens, 42.7 tok/s, 7 s\n[strata] done: 320 tokens in 8 s (42.3 tok/s) (length, cancel=False), expert cache 87.3% hit (+5.2% of the routed experts over PCIe) [request 9ee08ac67a89, 2026-12-25 00:03:10]\n[strata] answering: 21 of max 128 tokens, 39.3 tok/s, 1 s\n[strata] answering: 64 of max 128 tokens, 41.5 tok/s, 2 s\n[strata] answering: 102 of max 128 tokens, 39.8 tok/s, 3 s\n[strata] done: 128 tokens in 4 s (40.5 tok/s) (length, cancel=False), expert cache 90.0% hit (+4.8% of the routed experts over PCIe) [request 484d33a5833e, 2026-12-25 00:03:14]\n[strata] reading the prompt: 4,096 of 4,838 tokens, 2 s so far\n[strata] answering: 3 of max 128 tokens, 12.0 tok/s, 3 s\n[strata] done: 15 tokens in 3 s (32.3 tok/s) (stop, cancel=False), expert cache 77.5% hit (+15.4% of the routed experts over PCIe) [request 8b8261b55fbd, 2026-12-25 00:03:18]\n[strata] reading the prompt: 4,096 of 4,838 tokens, 2 s so far\n[strata] answering: 5 of max 16 tokens, 20.0 tok/s, 3 s\n[strata] done: 15 tokens in 3 s (36.2 tok/s) (stop, cancel=False), expert cache 86.6% hit (+7.3% of the routed experts over PCIe) [request 348c4814c868, 2026-12-25 00:03:22]\n"
+      }
+    ],
+    "dflash2": [
+      {
+        "arm": "dflash2",
+        "config": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\phase2/strata/config_ista_dflash2.json",
+        "config_json": {
+          "exe": "C:/Users/abhay/Downloads/llm-inference/work/runtime/strata_q4lite/strata.exe",
+          "args": [
+            "--pack",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/pack",
+            "--native",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/trunk.gguf",
+            "--native-dense-gguf",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/trunk.gguf",
+            "--ple-gguf",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+            "--ple-io",
+            "direct",
+            "--expert-profile",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/expert-profile.bin",
+            "--expert-cache",
+            "auto",
+            "--prefill",
+            "4096",
+            "--spec",
+            "6",
+            "--max-context",
+            "32768",
+            "--kv",
+            "int8",
+            "--kv-resident",
+            "20480",
+            "--pool-workers",
+            "6",
+            "--prompt-cache",
+            "0",
+            "--conversation-cache-mib",
+            "0"
+          ],
+          "arch": "qwen4exp_q4_lite",
+          "model_name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS",
+          "tokenizer": "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/pack/tokenizer",
+          "cwd": "C:/Users/abhay/Downloads/llm-inference/work/runtime/strata_q4lite",
+          "env": {
+            "STRATA_NO_ARENA_THP": "1"
+          },
+          "drafting": "dflash2",
+          "effort": "off",
+          "reasoning_effort": "off",
+          "backend": "cuda",
+          "log": "C:/Users/abhay/Downloads/llm-inference/work/logs/strata_engine_dflash2.log",
+          "host": "127.0.0.1",
+          "port": 8080,
+          "model": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS"
+        },
+        "cmd": [
+          "C:\\Users\\abhay\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "serve\\server.py",
+          "--engine",
+          "strata",
+          "--config",
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\phase2/strata/config_ista_dflash2.json",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8200",
+          "--no-api-key"
+        ],
+        "extra_body": {
+          "reasoning_effort": "off"
+        },
+        "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\phase2_strata_base_df2_dflash2_000324.strata.log",
+        "generations": [
+          {
+            "rep": 0,
+            "prompt": "prose",
+            "wall_s": 2.851,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 71,
+              "prompt_ms": 438.4,
+              "prompt_per_token_ms": 6.175,
+              "prompt_per_second": 162.0,
+              "predicted_n": 128,
+              "predicted_ms": 2382.9,
+              "predicted_per_token_ms": 18.616,
+              "predicted_per_second": 53.7,
+              "draft_n": 118,
+              "draft_n_accepted": 70
+            },
+            "content_chars": 416,
+            "reasoning_chars": 0,
+            "out_hash": "92fe277c133b122e",
+            "peak_vram_mib": 6487.0,
+            "peak_ram_gb": 41.56,
+            "max_temp_c": 63.0,
+            "avg_power_w": 45.8,
+            "max_power_w": 53.27,
+            "gpu_util_avg": 82.4,
+            "sm_mhz_avg": 2484.0,
+            "cpu_busy_avg": 68.0,
+            "cpu_busy_max": 72.7
+          },
+          {
+            "rep": 0,
+            "prompt": "long3k",
+            "wall_s": 3.362,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 4838,
+              "prompt_ms": 2964.1,
+              "prompt_per_token_ms": 0.613,
+              "prompt_per_second": 1632.2,
+              "predicted_n": 15,
+              "predicted_ms": 387.6,
+              "predicted_per_token_ms": 25.84,
+              "predicted_per_second": 38.7,
+              "draft_n": 14,
+              "draft_n_accepted": 10
+            },
+            "content_chars": 84,
+            "reasoning_chars": 0,
+            "out_hash": "7fe0a0eb0b330e46",
+            "peak_vram_mib": 6515.0,
+            "peak_ram_gb": 41.61,
+            "max_temp_c": 65.0,
+            "avg_power_w": 48.5,
+            "max_power_w": 57.28,
+            "gpu_util_avg": 75.8,
+            "sm_mhz_avg": 2298.0,
+            "cpu_busy_avg": 73.2,
+            "cpu_busy_max": 100.0
+          }
+        ],
+        "gpu_idle_before": {
+          "vram_used_mib": 0.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 56.0,
+          "power_w": 17.67,
+          "gpu_util": 0.0,
+          "sm_mhz": 525.0
+        },
+        "vram_idle_ok": true,
+        "load_ok": true,
+        "load_s": 21.08,
+        "gpu_after_load": {
+          "vram_used_mib": 6487.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 57.0,
+          "power_w": 27.5,
+          "gpu_util": 60.0,
+          "sm_mhz": 2490.0
+        },
+        "warmup_tokens": 320,
+        "warmup_decode_tps": 55.5,
+        "ttft_long3k": {
+          "ttft_s": 2.9985156999900937,
+          "chunks": 14,
+          "wall_s": 3.314425399992615
+        },
+        "watchdog_tripped": false,
+        "watchdog_peak_ram_gb": 42.01,
+        "log_tail": "[strata] Qwen4-35B-A3B: The engine keeps 8 GiB of RAM free for the system and your programs (STRATA_RAM_KEEP_GIB in this model's environment changes it, 0 turns it off)\nloading the model (the first start takes a minute or two) ...\n[strata] drafting: DFlash2 alone (--draft dflash2, --draft-conf 0.35)\n[strata] drafting: draft vocabulary: draft_vocab.bin (the default)\n[strata] starting the engine: reading the model's weights ...\n[strata] loading the experts into RAM (about 15 GB) and locking part of them for the GPU.\n         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.\n         Please wait and don't close this window; the server says when it is ready.\n[strata] experts loaded: 11.28 GiB at 1.63 GiB/s (17 s so far)\n[strata] filling the GPU's expert cache (2287 experts, 2.52 GiB of VRAM) ...\n[strata] almost ready ...\n[strata] thinking level: none (reasoning_effort in the config; a request, or the Chat settings shared with other apps, can set its own)\n[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)\nready: http://127.0.0.1:8200/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 32768 tokens)\n       open http://127.0.0.1:8200/ in a browser to chat; close this window to stop the model\n[strata] done: 3 tokens in 0 s (22.1 tok/s) (stop, cancel=False), expert cache 57.0% hit (+4.4% of the routed experts over PCIe) [request fadb349cf591, 2026-12-25 00:03:46]\n[strata] answering: 22 of max 320 tokens, 46.8 tok/s, 1 s\n[strata] answering: 73 of max 320 tokens, 49.0 tok/s, 2 s\n[strata] answering: 143 of max 320 tokens, 56.9 tok/s, 3 s\n[strata] answering: 202 of max 320 tokens, 57.3 tok/s, 4 s\n[strata] answering: 252 of max 320 tokens, 55.5 tok/s, 5 s\n[strata] answering: 308 of max 320 tokens, 55.5 tok/s, 6 s\n[strata] done: 320 tokens in 6 s (55.5 tok/s) (length, cancel=False), expert cache 83.2% hit (+7.2% of the routed experts over PCIe) [request 64a06fa265e8, 2026-12-25 00:03:52]\n[strata] answering: 31 of max 128 tokens, 58.0 tok/s, 1 s\n[strata] answering: 83 of max 128 tokens, 52.8 tok/s, 2 s\n[strata] done: 128 tokens in 3 s (53.7 tok/s) (length, cancel=False), expert cache 87.5% hit (+7.1% of the routed experts over PCIe) [request 6f58c8d99318, 2026-12-25 00:03:55]\n[strata] reading the prompt: 4,096 of 4,838 tokens, 2 s so far\n[strata] answering: 2 of max 128 tokens, 8.0 tok/s, 3 s\n[strata] done: 15 tokens in 3 s (38.7 tok/s) (stop, cancel=False), expert cache 74.6% hit (+17.2% of the routed experts over PCIe) [request f0f9fd69b8d6, 2026-12-25 00:03:59]\n[strata] reading the prompt: 4,096 of 4,838 tokens, 2 s so far\n[strata] answering: 4 of max 16 tokens, 16.0 tok/s, 3 s\n[strata] done: 15 tokens in 3 s (40.5 tok/s) (stop, cancel=False), expert cache 81.4% hit (+12.1% of the routed experts over PCIe) [request 17a256458fa2, 2026-12-25 00:04:03]\n"
+      }
+    ]
+  },
+  "finished": "2026-12-25 00:04:04"
+}

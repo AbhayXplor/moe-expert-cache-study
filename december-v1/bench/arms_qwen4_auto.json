@@ -1,0 +1,72 @@
+{
+  "q4_t8_s000": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.0",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}},
+    "warmup_tokens": 320
+  },
+  "q4_t8_s050": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.5",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}},
+    "warmup_tokens": 320
+  },
+  "q4_t8_s075": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.75",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}},
+    "warmup_tokens": 320
+  },
+  "q4_t8_s090": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.90",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}},
+    "warmup_tokens": 320
+  },
+  "q4_t8_s095": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.95",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}},
+    "warmup_tokens": 320
+  },
+  "q4_t8_c2304_s085": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "2304", "--moe-cache-cpu-share", "0.85",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}},
+    "warmup_tokens": 320
+  },
+  "q4_t8_c3584_s090": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU,per_layer_token_embd=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3584", "--moe-cache-cpu-share", "0.90",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false, "reasoning_effort": "off"}},
+    "warmup_tokens": 320
+  }
+}

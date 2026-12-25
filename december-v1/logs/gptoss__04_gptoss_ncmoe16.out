@@ -1,0 +1,6 @@
+
+=== arm=gptoss_ncmoe16 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 --n-cpu-moe 16
+  [gptoss_ncmoe16] prose rep0 decode=29.45 tok/s prefill=51.3 tok/s prompt_n=113 pred_n=128 chars=337 vram=5626.0 temp=59.0
+  [gptoss_ncmoe16] long3k rep0 decode=28.09 tok/s prefill=470.5 tok/s prompt_n=4881 pred_n=26 chars=45 vram=5632.0 temp=63.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\gptoss__04_gptoss_ncmoe16.json

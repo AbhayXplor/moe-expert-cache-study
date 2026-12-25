@@ -1,0 +1,15 @@
+
+=== arm=q4_base_cpu port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0
+  [q4_base_cpu] prose rep0 decode=25.3 tok/s prefill=31.6 tok/s prompt_n=71 pred_n=128 chars=442 vram=3265.0 temp=55.0
+  [q4_base_cpu] long3k rep0 decode=26.48 tok/s prefill=340.9 tok/s prompt_n=4838 pred_n=15 chars=84 vram=3323.0 temp=59.0
+
+=== arm=q4_cache2304_s085_mtp2 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 2304 --moe-cache-cpu-share 0.85 --spec-type draft-mtp --spec-draft-n-max 2
+  [q4_cache2304_s085_mtp2] warmup 320 tok decode=46.63 tok/s
+  [q4_cache2304_s085_mtp2] prose rep0 decode=45.07 tok/s prefill=47.8 tok/s prompt_n=71 pred_n=128 chars=436 vram=5885.0 temp=64.0
+  [q4_cache2304_s085_mtp2] long3k rep0 decode=38.69 tok/s prefill=369.7 tok/s prompt_n=4838 pred_n=15 chars=84 vram=5899.0 temp=63.0
+
+=== arm=q4_cache3072_s090_mtp2 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2
+  [q4_cache3072_s090_mtp2] warmup 320 tok decode=43.02 tok/s
+  !! RAM 52.4 GB > ceiling 52 -- killing
+  [q4_cache3072_s090_mtp2] prose rep0 decode=None tok/s prefill=None tok/s prompt_n=None pred_n=None chars=0 vram=7914.0 temp=64.0
+  [q4_cache3072_s090_mtp2] long3k rep0 decode=None tok/s prefill=None tok/s prompt_n=None pred_n=None chars=0 vram=4239.0 temp=64.0

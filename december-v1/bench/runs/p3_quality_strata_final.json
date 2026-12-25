@@ -1,0 +1,272 @@
+{
+  "tag": "p3_quality_strata_final",
+  "started": "2026-12-25 11:56:05",
+  "engine": "strata",
+  "config": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\final_configs/config_strata_final_p8192.json",
+  "engine_exe": {
+    "path": "C:/Users/abhay/Downloads/llm-inference/work/runtime/strata_q4lite_0194/strata.exe",
+    "size": 726637056,
+    "mtime": 0,
+    "head_sha256": "32bb63a266c5aef20ce5f0320fdf9bfd"
+  },
+  "tests": {
+    "math_train": {
+      "pass": true,
+      "content": "**They meet at 9:45, 100 km from station A.**\n\n**Reasoning:** By 09:15, Train A has covered 80 \u00d7 \u00bc = 20 km, leaving 180 km between them. They approach at 80 + 100 = 180 km/h, so they meet 180/180 = 1 hour after 09:15, i.e., at 10:15. Wait \u2014 let me recheck.\n\nActually: 180 km \u00f7 180 km/h = 1 hour after 09:15 \u2192 **10:15**. Train A has traveled 1\u00bc hours \u00d7 80 = **100 km** from A.\n\n**They meet at 10:15, 100 km from station A.**",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 2.210174199892208,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 101,
+        "prompt_ms": 422.5,
+        "prompt_per_token_ms": 4.183,
+        "prompt_per_second": 239.1,
+        "predicted_n": 196,
+        "predicted_ms": 1784.8,
+        "predicted_per_token_ms": 9.106,
+        "predicted_per_second": 109.8,
+        "draft_n": 190,
+        "draft_n_accepted": 144
+      }
+    },
+    "logic_boxes": {
+      "pass": false,
+      "content": "**Apples box:** Oranges\n**Oranges box:** Mixed\n**Mixed box:** Apples\n\n**Reasoning:** Since the box labeled \"Mixed\" is wrong, it can't contain mixed fruit \u2014 it must be all apples or all oranges. You drew an apple, so it's the **Apples** box. Now the box labeled \"Oranges\" can't contain oranges (wrong label) and can't contain apples (that's the Mixed box), so it must be **Mixed**. The remaining box labeled \"Apples\" must contain **Oranges**.",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 1.6860076000448316,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 87,
+        "prompt_ms": 430.9,
+        "prompt_per_token_ms": 4.953,
+        "prompt_per_second": 201.9,
+        "predicted_n": 117,
+        "predicted_ms": 1250.6,
+        "predicted_per_token_ms": 10.689,
+        "predicted_per_second": 93.6,
+        "draft_n": 120,
+        "draft_n_accepted": 77
+      }
+    },
+    "code_topk": {
+      "pass": true,
+      "content": "```python\nfrom collections import Counter\n\ndef top_k_frequent(words: list[str], k: int) -> list[str]:\n    counter = Counter(words)\n    sorted_words = sorted(counter.items(), key=lambda x: (-x[1], x[0]))\n    return [word for word, _ in sorted_words[:k]]\n```",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 1.1308452999219298,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 77,
+        "prompt_ms": 426.6,
+        "prompt_per_token_ms": 5.54,
+        "prompt_per_second": 180.5,
+        "predicted_n": 73,
+        "predicted_ms": 680.9,
+        "predicted_per_token_ms": 9.327,
+        "predicted_per_second": 107.2,
+        "draft_n": 71,
+        "draft_n_accepted": 57
+      }
+    },
+    "code_intervals": {
+      "pass": true,
+      "content": "```python\ndef merge_intervals(intervals: list[tuple[int,int]]) -> list[tuple[int,int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = [sorted_intervals[0]]\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n```",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 1.5512640001252294,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 89,
+        "prompt_ms": 404.5,
+        "prompt_per_token_ms": 4.545,
+        "prompt_per_second": 220.0,
+        "predicted_n": 133,
+        "predicted_ms": 1125.1,
+        "predicted_per_token_ms": 8.459,
+        "predicted_per_second": 118.2,
+        "draft_n": 142,
+        "draft_n_accepted": 101
+      }
+    },
+    "json_format": {
+      "pass": true,
+      "content": "[{\"id\":1,\"name\":\"Alpha Service\",\"status\":\"ok\",\"score\":92},{\"id\":2,\"name\":\"Beta Worker\",\"status\":\"warn\",\"score\":67},{\"id\":3,\"name\":\"Gamma Cache\",\"status\":\"ok\",\"score\":88},{\"id\":4,\"name\":\"Delta Queue\",\"status\":\"fail\",\"score\":23},{\"id\":5,\"name\":\"Epsilon Gateway\",\"status\":\"ok\",\"score\":95},{\"id\":6,\"name\":\"Zeta Scheduler\",\"status\":\"warn\",\"score\":54},{\"id\":7,\"name\":\"Eta Logger\",\"status\":\"ok\",\"score\":79},{\"id\":8,\"name\":\"Theta Monitor\",\"status\":\"fail\",\"score\":12}]",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 2.055573199875653,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 86,
+        "prompt_ms": 426.2,
+        "prompt_per_token_ms": 4.956,
+        "prompt_per_second": 201.8,
+        "predicted_n": 149,
+        "predicted_ms": 1604.8,
+        "predicted_per_token_ms": 10.77,
+        "predicted_per_second": 92.8,
+        "draft_n": 173,
+        "draft_n_accepted": 100
+      }
+    },
+    "instruction_exact": {
+      "pass": true,
+      "content": "ALPHA\nBETA\nGAMMA",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 0.37523410003632307,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 271.0,
+        "prompt_per_token_ms": 6.302,
+        "prompt_per_second": 158.7,
+        "predicted_n": 10,
+        "predicted_ms": 89.2,
+        "predicted_per_token_ms": 8.92,
+        "predicted_per_second": 112.1,
+        "draft_n": 10,
+        "draft_n_accepted": 7
+      }
+    },
+    "needle": {
+      "pass": true,
+      "content": "BLUE-FALCON-47",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 1.4431858998723328,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 1831,
+        "prompt_ms": 1318.1,
+        "prompt_per_token_ms": 0.72,
+        "prompt_per_second": 1389.1,
+        "predicted_n": 8,
+        "predicted_ms": 120.1,
+        "predicted_per_token_ms": 15.012,
+        "predicted_per_second": 66.6,
+        "draft_n": 9,
+        "draft_n_accepted": 5
+      }
+    },
+    "bat_ball": {
+      "pass": true,
+      "content": "**5**",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 0.5073969000950456,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 65,
+        "prompt_ms": 448.7,
+        "prompt_per_token_ms": 6.903,
+        "prompt_per_second": 144.9,
+        "predicted_n": 4,
+        "predicted_ms": 55.5,
+        "predicted_per_token_ms": 13.875,
+        "predicted_per_second": 72.1,
+        "draft_n": 5,
+        "draft_n_accepted": 2
+      }
+    },
+    "tcp_ip": {
+      "pass": true,
+      "content": "## Four Layers of the TCP/IP Model\n\n| Layer | Example Protocol |\n|-------|-----------------|\n| **Application** | HTTP |\n| **Transport** | TCP |\n| **Internet (Network)** | IP |\n| **Link (Network Access)** | Ethernet |\n\nEach layer serves a distinct function: Application handles data between programs, Transport ensures reliable delivery, Internet handles routing/addressing, and Link manages physical transmission between directly connected nodes.",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": null,
+      "wall_s": 1.4900746999774128,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 282.6,
+        "prompt_per_token_ms": 6.572,
+        "prompt_per_second": 152.2,
+        "predicted_n": 95,
+        "predicted_ms": 1193.1,
+        "predicted_per_token_ms": 12.559,
+        "predicted_per_second": 79.6,
+        "draft_n": 101,
+        "draft_n_accepted": 61
+      }
+    },
+    "tool_call": {
+      "pass": true,
+      "content": "I'll check the current weather in Paris for you.",
+      "error": null,
+      "reasoning_chars": 0,
+      "tool_calls": [
+        {
+          "id": "call_9afe2aad8e5b4fcb9012743e",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\":\"Paris\"}"
+          }
+        }
+      ],
+      "wall_s": 1.1050200001336634,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 190,
+        "prompt_ms": 526.4,
+        "prompt_per_token_ms": 2.771,
+        "prompt_per_second": 360.9,
+        "predicted_n": 37,
+        "predicted_ms": 575.3,
+        "predicted_per_token_ms": 15.549,
+        "predicted_per_second": 64.3,
+        "draft_n": 59,
+        "draft_n_accepted": 21
+      }
+    }
+  },
+  "cmd": [
+    "C:\\Users\\abhay\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "serve\\server.py",
+    "--engine",
+    "strata",
+    "--config",
+    "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\final_configs/config_strata_final_p8192.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8400",
+    "--no-api-key"
+  ],
+  "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\p3_quality_strata_final.strata.log",
+  "load_ok": true,
+  "load_s": 21.67,
+  "warmup": {
+    "wall_s": 0.7058270000852644,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 204,
+      "prompt_ms": 588.3,
+      "prompt_per_token_ms": 2.884,
+      "prompt_per_second": 346.8,
+      "predicted_n": 2,
+      "predicted_ms": 85.1,
+      "predicted_per_token_ms": 42.55,
+      "predicted_per_second": 23.5,
+      "draft_n": 4,
+      "draft_n_accepted": 0
+    }
+  },
+  "score": "9/10",
+  "passed": 9,
+  "contaminated": false,
+  "watchdog_tripped": false,
+  "watchdog_peak_ram_gb": 41.29,
+  "log_tail": "ta] answering: 52 of max 600 tokens, 91.0 tok/s, 1 s\n[strata] done: 117 tokens in 2 s (93.6 tok/s) (stop, cancel=False), expert cache 75.9% hit (+3.5% of the routed experts over PCIe) [request 7896b2c4735f, 2026-12-25 11:56:33]\n[strata] answering: 59 of max 600 tokens, 102.5 tok/s, 1 s\n[strata] done: 73 tokens in 1 s (107.2 tok/s) (stop, cancel=False), expert cache 60.7% hit (+8.2% of the routed experts over PCIe) [request de74765924bc, 2026-12-25 11:56:34]\n[strata] answering: 60 of max 600 tokens, 99.4 tok/s, 1 s\n[strata] done: 133 tokens in 2 s (118.2 tok/s) (stop, cancel=False), expert cache 79.2% hit (+3.0% of the routed experts over PCIe) [request a5a22260f3b2, 2026-12-25 11:56:36]\n[strata] answering: 45 of max 600 tokens, 75.2 tok/s, 1 s\n[strata] done: 149 tokens in 2 s (92.8 tok/s) (stop, cancel=False), expert cache 75.0% hit (+3.6% of the routed experts over PCIe) [request d9355e95fefc, 2026-12-25 11:56:38]\n[strata] done: 10 tokens in 0 s (112.1 tok/s) (stop, cancel=False), expert cache 77.1% hit (+3.2% of the routed experts over PCIe) [request e7a2aaab6637, 2026-12-25 11:56:39]\n[strata] reading the prompt: 1,830 of 1,831 tokens, 1 s so far\n[strata] done: 8 tokens in 1 s (66.6 tok/s) (stop, cancel=False), expert cache 73.4% hit (+3.7% of the routed experts over PCIe) [request ef2631e6df56, 2026-12-25 11:56:40]\n[strata] done: 4 tokens in 1 s (72.1 tok/s) (stop, cancel=False), expert cache 70.7% hit (+4.4% of the routed experts over PCIe) [request d5dc928de4e0, 2026-12-25 11:56:41]\n[strata] answering: 64 of max 600 tokens, 89.4 tok/s, 1 s\n[strata] done: 95 tokens in 1 s (79.6 tok/s) (stop, cancel=False), expert cache 67.5% hit (+4.7% of the routed experts over PCIe) [request 73961453e754, 2026-12-25 11:56:42]\n[strata] writing a tool call: get_weather: 27 of max 600 tokens, 55.2 tok/s, 1 s\n[strata] done: 37 tokens in 1 s (64.3 tok/s) (stop, cancel=False), expert cache 68.8% hit (+5.2% of the routed experts over PCIe) [request aa77f8ae0784, 2026-12-25 11:56:43]\n",
+  "finished": "2026-12-25 11:56:45"
+}

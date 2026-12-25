@@ -1,0 +1,7 @@
+
+=== arm=inkling_cache4096 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 10 -cmoe -ctk q8_0 -ctv q8_0 --moe-cache-mib 4096 --moe-cache-cpu-share 0.90
+  [inkling_cache4096] warmup 320 tok decode=29.19 tok/s
+  [inkling_cache4096] prose rep0 decode=25.02 tok/s prefill=23.5 tok/s prompt_n=61 pred_n=128 chars=0 vram=7227.0 temp=65.0
+  [inkling_cache4096] long3k rep0 decode=22.48 tok/s prefill=171.9 tok/s prompt_n=5129 pred_n=128 chars=17 vram=7237.0 temp=64.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\inkling__03_inkling_cache4096.json

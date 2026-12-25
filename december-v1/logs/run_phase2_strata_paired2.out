@@ -1,0 +1,30 @@
+
+=== strata arm=df2_s2_p8192 port=8200 config=phase2/strata/config_ista_df2_s2_p8192.json vram_before=0.0
+  [df2_s2_p8192] warmup 320 tok decode=63.7 tok/s
+  [df2_s2_p8192] rep0 prose decode=79.4 tok/s prefill=151.5 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=80/129 chars=358 vram=6491.0 ram=42.73
+  [df2_s2_p8192] rep0 code decode=70.4 tok/s prefill=119.3 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=86/136 chars=492 vram=6491.0 ram=42.65
+  [df2_s2_p8192] rep0 long3k decode=50.7 tok/s prefill=1724.9 tok/s prompt_n=4838 cache_n=0 pred_n=19 draft=11/21 chars=103 vram=6523.0 ram=42.68
+  [df2_s2_p8192] TTFT long3k=2.633s
+
+=== strata arm=df2_s2 port=8200 config=phase2/strata/config_ista_df2_s2.json vram_before=0.0
+  [df2_s2] warmup 320 tok decode=94.2 tok/s
+  [df2_s2] rep0 prose decode=91.7 tok/s prefill=174.9 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=78/133 chars=349 vram=6487.0 ram=42.51
+  [df2_s2] rep0 code decode=90.3 tok/s prefill=116.1 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=89/141 chars=475 vram=6487.0 ram=42.54
+  [df2_s2] rep0 long3k decode=47.7 tok/s prefill=1578.5 tok/s prompt_n=4838 cache_n=0 pred_n=8 draft=4/8 chars=39 vram=6515.0 ram=42.7
+  [df2_s2] TTFT long3k=2.902s
+
+=== strata arm=df2_s2_p8192 port=8200 config=phase2/strata/config_ista_df2_s2_p8192.json vram_before=0.0
+  [df2_s2_p8192] warmup 320 tok decode=78.5 tok/s
+  [df2_s2_p8192] rep0 prose decode=85.5 tok/s prefill=156.0 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=71/125 chars=427 vram=6491.0 ram=42.69
+  [df2_s2_p8192] rep0 code decode=96.4 tok/s prefill=113.8 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=88/129 chars=500 vram=6491.0 ram=42.7
+  [df2_s2_p8192] rep0 long3k decode=55.2 tok/s prefill=1706.2 tok/s prompt_n=4838 cache_n=0 pred_n=15 draft=9/20 chars=84 vram=6523.0 ram=42.74
+  [df2_s2_p8192] TTFT long3k=2.625s
+
+=== strata arm=df2_s2 port=8200 config=phase2/strata/config_ista_df2_s2.json vram_before=0.0
+  [df2_s2] warmup 320 tok decode=87.6 tok/s
+  [df2_s2] rep0 prose decode=102.6 tok/s prefill=185.9 tok/s prompt_n=71 cache_n=0 pred_n=128 draft=81/116 chars=331 vram=6487.0 ram=42.62
+  [df2_s2] rep0 code decode=91.5 tok/s prefill=115.6 tok/s prompt_n=76 cache_n=0 pred_n=128 draft=86/133 chars=493 vram=6487.0 ram=42.62
+  [df2_s2] rep0 long3k decode=67.6 tok/s prefill=1606.0 tok/s prompt_n=4838 cache_n=0 pred_n=15 draft=10/13 chars=84 vram=6515.0 ram=42.71
+  [df2_s2] TTFT long3k=3.028s
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_strata_paired2.json

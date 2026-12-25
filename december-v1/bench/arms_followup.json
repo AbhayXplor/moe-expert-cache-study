@@ -1,0 +1,43 @@
+{
+  "gptoss_ncmoe10": {
+    "model": "models/gpt-oss-20b-MXFP4.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "--n-cpu-moe", "10"],
+    "extra_body": {"chat_template_kwargs": {"reasoning_effort": "low"}}
+  },
+  "gptoss_ncmoe12_eagle3_n2": {
+    "model": "models/gpt-oss-20b-MXFP4.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "--n-cpu-moe", "12", "-md", "models/eagle3-gpt-oss-20b-Q8_0.gguf",
+             "--spec-type", "draft-eagle3", "--spec-draft-n-max", "2"],
+    "extra_body": {"chat_template_kwargs": {"reasoning_effort": "low"}}
+  },
+  "gptoss_ncmoe12_eagle3_n1": {
+    "model": "models/gpt-oss-20b-MXFP4.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "12",
+             "--n-cpu-moe", "12", "-md", "models/eagle3-gpt-oss-20b-Q8_0.gguf",
+             "--spec-type", "draft-eagle3", "--spec-draft-n-max", "1"],
+    "extra_body": {"chat_template_kwargs": {"reasoning_effort": "low"}}
+  },
+  "bonsai_mtp3_nopmin": {
+    "server": "runtime/bonsai/llama-server.exe",
+    "model": "models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "ctx": 16384,
+    "args": ["-fa", "on", "-np", "1", "-b", "512", "-ub", "128", "-t", "10",
+             "-ctk", "q8_0", "-ctv", "q8_0",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "3"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "bonsai_mtp4_nopmin": {
+    "server": "runtime/bonsai/llama-server.exe",
+    "model": "models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "ctx": 16384,
+    "args": ["-fa", "on", "-np", "1", "-b", "512", "-ub", "128", "-t", "10",
+             "-ctk", "q8_0", "-ctv", "q8_0",
+             "--spec-type", "draft-mtp", "--spec-draft-n-max", "4"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  }
+}

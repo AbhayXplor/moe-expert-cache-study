@@ -1,0 +1,46 @@
+
+### [1/11] arm=qwen35_ub512 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence qwen35_ub512 --tag dense_v2__00_qwen35_ub512 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: qwen35_ub512 -> [('prose', 40.5), ('long3k', 40.4)]
+
+### [2/11] arm=qwen35_ub4096 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence qwen35_ub4096 --tag dense_v2__01_qwen35_ub4096 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: qwen35_ub4096 -> [('prose', 41.3), ('long3k', 41.2)]
+
+### [3/11] arm=qwen35_ub512 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence qwen35_ub512 --tag dense_v2__02_qwen35_ub512 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: qwen35_ub512 -> [('prose', 40.9), ('long3k', 40.4)]
+
+### [4/11] arm=qwen35_ub4096 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence qwen35_ub4096 --tag dense_v2__03_qwen35_ub4096 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: qwen35_ub4096 -> [('prose', 41.3), ('long3k', 40.8)]
+
+### [5/11] arm=gemma4_base attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence gemma4_base --tag dense_v2__04_gemma4_base --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gemma4_base -> [('prose', 31.5), ('long3k', 30.0)]
+
+### [6/11] arm=gemma4_mtp4 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence gemma4_mtp4 --tag dense_v2__05_gemma4_mtp4 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gemma4_mtp4 -> [('prose', 69.2), ('long3k', 69.4)]
+
+### [7/11] arm=gemma4_mtp6 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence gemma4_mtp6 --tag dense_v2__06_gemma4_mtp6 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gemma4_mtp6 -> [('prose', 64.7), ('long3k', 116.1)]
+
+### [8/11] arm=gemma4_mtp4_q8kv attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence gemma4_mtp4_q8kv --tag dense_v2__07_gemma4_mtp4_q8kv --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gemma4_mtp4_q8kv -> [('prose', 67.4), ('long3k', 67.1)]
+
+### [9/11] arm=gemma4_base_q8kv attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence gemma4_base_q8kv --tag dense_v2__08_gemma4_base_q8kv --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gemma4_base_q8kv -> [('prose', 30.9), ('long3k', 29.9)]
+
+### [10/11] arm=gemma4_base attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence gemma4_base --tag dense_v2__09_gemma4_base --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gemma4_base -> [('prose', 31.8), ('long3k', 30.1)]
+
+### [11/11] arm=gemma4_mtp4 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_dense_v2.json --sequence gemma4_mtp4 --tag dense_v2__10_gemma4_mtp4 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gemma4_mtp4 -> [('prose', 69.4), ('long3k', 71.4)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\dense_v2_merged.json

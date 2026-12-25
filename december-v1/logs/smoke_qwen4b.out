@@ -1,0 +1,6 @@
+
+=== arm=qwen4_cpu port=8100 args=-fa on -np 1 -b 2048 -ub 512 -ot exps=CPU,per_layer_token_embd=CPU
+  [qwen4_cpu] prose rep0 decode=13.6 tok/s prefill=21.3 tok/s prompt_n=71 pred_n=64 chars=268 vram=3698.0 temp=55.0
+  [qwen4_cpu] code rep0 decode=13.82 tok/s prefill=29.2 tok/s prompt_n=76 pred_n=64 chars=249 vram=3720.0 temp=56.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\smoke_qwen4b.json

@@ -1,0 +1,23 @@
+
+### [1/5] arm=q4_n2 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h8.json --sequence q4_n2 --tag phase2_h8_mtp__00_q4_n2 --prompts prose,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: q4_n2 -> [('prose', 57.6), ('long3k', 46.9)]
+
+### [2/5] arm=q4_n1 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h8.json --sequence q4_n1 --tag phase2_h8_mtp__01_q4_n1 --prompts prose,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: q4_n1 -> [('prose', 46.7), ('long3k', 42.6)]
+
+### [3/5] arm=q4_n3 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h8.json --sequence q4_n3 --tag phase2_h8_mtp__02_q4_n3 --prompts prose,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: q4_n3 -> [('prose', 51.6), ('long3k', 48.7)]
+
+### [4/5] arm=q4_n4 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h8.json --sequence q4_n4 --tag phase2_h8_mtp__03_q4_n4 --prompts prose,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: q4_n4 -> [('prose', 48.4), ('long3k', 39.6)]
+
+### [5/5] arm=q4_n2 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h8.json --sequence q4_n2 --tag phase2_h8_mtp__04_q4_n2 --prompts prose,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: q4_n2 -> [('prose', 56.0), ('long3k', 40.1)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h8_mtp_merged.json
+H8_EXIT=0

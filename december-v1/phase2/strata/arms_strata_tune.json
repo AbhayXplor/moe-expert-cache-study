@@ -1,0 +1,50 @@
+{
+  "df2_s2_p8192": {
+    "config": "phase2/strata/config_ista_df2_s2_p8192.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "df2_s2_evict": {
+    "config": "phase2/strata/config_ista_df2_s2_evict.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "df2_s2_conf05": {
+    "config": "phase2/strata/config_ista_df2_s2_conf05.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "df2_s2_conf07": {
+    "config": "phase2/strata/config_ista_df2_s2_conf07.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "df2_s2_conf08": {
+    "config": "phase2/strata/config_ista_df2_s2_conf08.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "df2_s2": {
+    "config": "phase2/strata/config_ista_df2_s2.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  }
+}

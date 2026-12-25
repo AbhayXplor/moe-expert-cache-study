@@ -1,0 +1,209 @@
+{
+  "tag": "p3_gemma_unsloth__02_g26u_c6144",
+  "started": "2026-12-25 11:40:02",
+  "host": "Abhay",
+  "server": {
+    "path": "C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe",
+    "size": 10240,
+    "mtime": 1798117674,
+    "head_sha256": "da6030048199e330adbf4201945d6049"
+  },
+  "build": "",
+  "ram_before_gb": 25.3,
+  "ram_total_gb": 63.71,
+  "gpu_before": {
+    "vram_used_mib": 0.0,
+    "vram_total_mib": 8188.0,
+    "temp_c": 54.0,
+    "power_w": 4.02,
+    "gpu_util": 0.0,
+    "sm_mhz": 210.0
+  },
+  "prompts": [
+    "prose",
+    "code",
+    "long3k"
+  ],
+  "max_tokens": 128,
+  "sequence": [
+    "g26u_c6144"
+  ],
+  "arms": {
+    "g26u_c6144": [
+      {
+        "arm": "g26u_c6144",
+        "model": {
+          "path": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+          "size": 14249047104,
+          "mtime": 1798142211,
+          "head_sha256": "f4043833a4ef05abb60dcbde4aa05b78"
+        },
+        "cmd": [
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\unsloth_b13656\\llama-server.exe",
+          "--model",
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\gemma4_26b\\gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8100",
+          "--no-webui",
+          "--offline",
+          "--jinja",
+          "-ngl",
+          "999",
+          "--metrics",
+          "-fa",
+          "on",
+          "-np",
+          "1",
+          "-b",
+          "2048",
+          "-ub",
+          "512",
+          "-t",
+          "8",
+          "-ot",
+          "exps=CPU",
+          "-ctk",
+          "q8_0",
+          "-ctv",
+          "q8_0",
+          "--moe-cache-mib",
+          "6144",
+          "--moe-cache-cpu-share",
+          "0.90",
+          "-md",
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\gemma4_26b\\mtp-gemma-4-26B-A4B-it-Q4_0.gguf",
+          "--spec-type",
+          "draft-mtp",
+          "--spec-draft-n-max",
+          "4",
+          "-c",
+          "16384"
+        ],
+        "extra_body": {
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          }
+        },
+        "env": {},
+        "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\p3_gemma_unsloth__02_g26u_c6144_g26u_c6144_114004.log",
+        "generations": [
+          {
+            "rep": 0,
+            "prompt": "prose",
+            "wall_s": 2.849,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 62,
+              "prompt_ms": 1056.227,
+              "prompt_per_token_ms": 17.03591935483871,
+              "prompt_per_second": 58.69950304243311,
+              "predicted_n": 128,
+              "predicted_ms": 1763.44,
+              "predicted_per_token_ms": 13.885354330708662,
+              "predicted_per_second": 72.01832781381844,
+              "draft_n": 157,
+              "draft_n_accepted": 86
+            },
+            "content_chars": 549,
+            "reasoning_chars": 0,
+            "out_hash": "60a01c770aecba22",
+            "peak_vram_mib": 6269.0,
+            "peak_ram_gb": 38.91,
+            "max_temp_c": 63.0,
+            "avg_power_w": 41.2,
+            "max_power_w": 57.16,
+            "gpu_util_avg": 68.8,
+            "sm_mhz_avg": 2448.0,
+            "cpu_busy_avg": 32.3,
+            "cpu_busy_max": 58.0
+          },
+          {
+            "rep": 0,
+            "prompt": "code",
+            "wall_s": 2.935,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 68,
+              "prompt_ms": 1228.887,
+              "prompt_per_token_ms": 18.071867647058824,
+              "prompt_per_second": 55.3346239320621,
+              "predicted_n": 128,
+              "predicted_ms": 1689.224,
+              "predicted_per_token_ms": 13.300976377952756,
+              "predicted_per_second": 75.18245064005721,
+              "draft_n": 133,
+              "draft_n_accepted": 92
+            },
+            "content_chars": 470,
+            "reasoning_chars": 0,
+            "out_hash": "8a91330ecd3a280b",
+            "peak_vram_mib": 6269.0,
+            "peak_ram_gb": 38.93,
+            "max_temp_c": 62.0,
+            "avg_power_w": 39.7,
+            "max_power_w": 56.13,
+            "gpu_util_avg": 69.8,
+            "sm_mhz_avg": 2490.0,
+            "cpu_busy_avg": 50.4,
+            "cpu_busy_max": 100.0
+          },
+          {
+            "rep": 0,
+            "prompt": "long3k",
+            "wall_s": 4.686,
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 4829,
+              "prompt_ms": 4483.986,
+              "prompt_per_token_ms": 0.92855373783392,
+              "prompt_per_second": 1076.9435943823198,
+              "predicted_n": 8,
+              "predicted_ms": 133.512,
+              "predicted_per_token_ms": 19.07314285714286,
+              "predicted_per_second": 52.42974414284858,
+              "draft_n": 8,
+              "draft_n_accepted": 5
+            },
+            "content_chars": 39,
+            "reasoning_chars": 0,
+            "out_hash": "cd93987c14e2cf60",
+            "peak_vram_mib": 6395.0,
+            "peak_ram_gb": 39.09,
+            "max_temp_c": 63.0,
+            "avg_power_w": 45.6,
+            "max_power_w": 62.38,
+            "gpu_util_avg": 83.6,
+            "sm_mhz_avg": 2277.9,
+            "cpu_busy_avg": 13.0,
+            "cpu_busy_max": 22.4
+          }
+        ],
+        "gpu_idle_before": {
+          "vram_used_mib": 0.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 53.0,
+          "power_w": 3.96,
+          "gpu_util": 0.0,
+          "sm_mhz": 210.0
+        },
+        "vram_idle_ok": true,
+        "load_s": 18.78,
+        "gpu_after_load": {
+          "vram_used_mib": 6187.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 54.0,
+          "power_w": 17.9,
+          "gpu_util": 0.0,
+          "sm_mhz": 2490.0
+        },
+        "warmup_tokens": 320,
+        "warmup_decode_tps": 72.0,
+        "watchdog_tripped": false,
+        "watchdog_peak_ram_gb": 39.2
+      }
+    ]
+  },
+  "finished": "2026-12-25 11:40:46"
+}

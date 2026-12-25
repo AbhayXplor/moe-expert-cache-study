@@ -1,0 +1,6 @@
+
+=== arm=q4_base_cpu port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0
+  [q4_base_cpu] prose rep0 decode=8.56 tok/s prefill=18.4 tok/s prompt_n=71 pred_n=128 chars=442 vram=3265.0 temp=55.0
+  [q4_base_cpu] long3k rep0 decode=14.17 tok/s prefill=304.8 tok/s prompt_n=4838 pred_n=15 chars=84 vram=3299.0 temp=60.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_clean__08_q4_base_cpu.json

@@ -1,0 +1,32 @@
+0.01.049.839 I srv  llama_server: initializing ...
+0.01.049.886 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.01.050.612 I srv  init_listene: The UI is disabled
+0.01.050.614 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.01.050.930 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.01.089.040 I srv    load_model: loading model 'C:\Users\abhay\Downloads\llm-inference\work\models\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf'
+0.07.991.903 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.09.347.055 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.43.025.750 I cmn          init: llama threadpool init, n_threads = 8
+0.45.363.654 I common_speculative_init_result: creating MTP draft context against the target model 'C:\Users\abhay\Downloads\llm-inference\work\models\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf'
+0.45.599.433 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.45.816.180 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.45.827.385 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.45.827.458 I srv  server_run_i: model loaded
+0.45.827.663 I srv  server_on_li: listening on http://localhost:8300
+0.46.188.848 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.46.188.930 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.50.733.580 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     22, progress = 0.85, t =   4.53 s / 4.85 tokens per second
+0.53.389.211 I slot print_timing: id  0 | task 0 | prompt eval time =    4899.45 ms /    26 tokens (  188.44 ms per token,     5.31 tokens per second)
+0.53.389.225 I slot print_timing: id  0 | task 0 |        eval time =    2300.77 ms /     8 tokens (  328.68 ms per token,     3.04 tokens per second)
+0.53.389.227 I slot print_timing: id  0 | task 0 |       total time =    7200.23 ms /    34 tokens
+0.53.389.229 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.53.389.230 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.53.389.246 I slot print_timing: id  0 | task 0 | draft acceptance = 0.80000 (    4 accepted /     5 generated), mean len =  2.33
+0.53.389.309 I slot      release: id  0 | task 0 | stop processing: n_tokens = 33, truncated = 0
+0.53.393.524 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.158 (> 0.100 thold), f_keep = 0.485
+0.53.446.104 I slot launch_slot_: id  0 | task 7 | processing task, is_child = 0
+1.13.093.085 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =     97, progress = 0.96, t =  19.42 s / 4.99 tokens per second
+1.26.891.136 E CUDA error: out of memory
+1.26.891.150 E   current device: 0, in function ggml_backend_cuda_synchronize at D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:2501
+1.26.891.151 E   cudaStreamSynchronize(cuda_ctx->stream())
+D:\a\llama.cpp\llama.cpp\ggml\src\ggml-cuda\ggml-cuda.cu:115: CUDA error

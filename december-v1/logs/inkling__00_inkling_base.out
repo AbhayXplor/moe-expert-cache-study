@@ -1,0 +1,7 @@
+
+=== arm=inkling_base port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 10 -cmoe -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90
+  [inkling_base] warmup 320 tok decode=28.82 tok/s
+  [inkling_base] prose rep0 decode=27.69 tok/s prefill=21.1 tok/s prompt_n=61 pred_n=128 chars=0 vram=6219.0 temp=64.0
+  [inkling_base] long3k rep0 decode=24.76 tok/s prefill=161.2 tok/s prompt_n=5129 pred_n=116 chars=84 vram=6279.0 temp=64.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\inkling__00_inkling_base.json

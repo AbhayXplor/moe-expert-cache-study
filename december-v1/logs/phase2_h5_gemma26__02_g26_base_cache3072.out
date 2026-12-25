@@ -1,0 +1,8 @@
+
+=== arm=g26_base_cache3072 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90
+  [g26_base_cache3072] warmup 320 tok decode=47.79 tok/s
+  [g26_base_cache3072] prose rep0 decode=49.26 tok/s prefill=55.3 tok/s prompt_n=62 pred_n=128 chars=549 vram=5371.0 temp=64.0
+  [g26_base_cache3072] long3k rep0 decode=35.26 tok/s prefill=449.9 tok/s prompt_n=4829 pred_n=8 chars=39 vram=5381.0 temp=62.0
+  [g26_base_cache3072] code rep0 decode=46.21 tok/s prefill=55.7 tok/s prompt_n=68 pred_n=128 chars=470 vram=5381.0 temp=64.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h5_gemma26__02_g26_base_cache3072.json

@@ -1,0 +1,1050 @@
+{
+  "tag": "quality_clean",
+  "started": "2026-12-24 21:47:45",
+  "server": {
+    "path": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+    "size": 10240,
+    "mtime": 1798117674,
+    "head_sha256": "da6030048199e330adbf4201945d6049"
+  },
+  "build": "",
+  "models": {
+    "gemma4_12b": {
+      "cmd": [
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+        "--model",
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8300",
+        "--no-webui",
+        "--offline",
+        "--jinja",
+        "-ngl",
+        "999",
+        "--metrics",
+        "-fa",
+        "on",
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-c",
+        "32768"
+      ],
+      "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\quality_clean_gemma4_12b.log",
+      "results": [],
+      "tests": {
+        "math_train": {
+          "pass": false,
+          "content": "The trains meet at 10:03 and 12.4 km from station A.",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.8503464001696557,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 93,
+            "prompt_ms": 193.64,
+            "prompt_per_token_ms": 2.0821505376344085,
+            "prompt_per_second": 480.2726709357571,
+            "predicted_n": 22,
+            "predicted_ms": 641.414,
+            "predicted_per_token_ms": 30.54352380952381,
+            "predicted_per_second": 32.74016469861899
+          }
+        },
+        "logic_boxes": {
+          "pass": true,
+          "content": "Apples box: Oranges\nOranges box: Mixed\nMixed box: Apples",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.7050491999834776,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 76,
+            "prompt_ms": 152.049,
+            "prompt_per_token_ms": 2.0006447368421054,
+            "prompt_per_second": 499.838867733428,
+            "predicted_n": 18,
+            "predicted_ms": 517.993,
+            "predicted_per_token_ms": 30.47017647058824,
+            "predicted_per_second": 32.81897631821279
+          }
+        },
+        "code_topk": {
+          "pass": true,
+          "content": "```python\nfrom collections import Counter\n\ndef top_k_frequent(words: list[str], k: int) -> list[str]:\n    counts = Counter(words)\n    # Sort by frequency descending (-x[1]) and then alphabetically ascending (x[0])\n    sorted_words = sorted(counts.items(), key=lambda x: (-x[1], x[0]))\n    return [word for word, count in sorted_words[:k]]\n```",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 3.342640900053084,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 71,
+            "prompt_ms": 147.701,
+            "prompt_per_token_ms": 2.080295774647887,
+            "prompt_per_second": 480.7008754172281,
+            "predicted_n": 105,
+            "predicted_ms": 3160.924,
+            "predicted_per_token_ms": 30.3935,
+            "predicted_per_second": 32.9017717604093
+          }
+        },
+        "code_intervals": {
+          "pass": true,
+          "content": "```python\ndef merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    if not intervals:\n        return []\n\n    # Sort intervals by start time\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    \n    merged = []\n    current_start, current_end = sorted_intervals[0]\n\n    for next_start, next_end in sorted_intervals[1:]:\n        # If the next interval overlaps or touches the current one\n        if next_start <= current_end:\n            # Update the end to the maximum of the two\n            current_end = max(current_end, next_end)\n        else:\n            # No overlap, push the finished interval and move to the next\n            merged.append((current_start, current_end))\n            current_start, current_end = next_start, next_end\n\n    # Append the last interval\n    merged.append((current_start, current_end))\n    \n    return merged\n```",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 7.355049700010568,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 84,
+            "prompt_ms": 149.082,
+            "prompt_per_token_ms": 1.7747857142857142,
+            "prompt_per_second": 563.4483036181431,
+            "predicted_n": 236,
+            "predicted_ms": 7143.033,
+            "predicted_per_token_ms": 30.39588510638298,
+            "predicted_per_second": 32.89919002194166
+          }
+        },
+        "json_format": {
+          "pass": true,
+          "content": "[\n  {\"id\": 1, \"name\": \"Alpha\", \"status\": \"ok\", \"score\": 95},\n  {\"id\": 2, \"name\": \"Beta\", \"status\": \"warn\", \"score\": 72},\n  {\"id\": 3, \"name\": \"Gamma\", \"status\": \"fail\", \"score\": 40},\n  {\"id\": 4, \"name\": \"Delta\", \"status\": \"ok\", \"score\": 88},\n  {\"id\": 5, \"name\": \"Epsilon\", \"status\": \"ok\", \"score\": 99},\n  {\"id\": 6, \"name\": \"Zeta\", \"status\": \"warn\", \"score\": 65},\n  {\"id\": 7, \"name\": \"Eta\", \"status\": \"fail\", \"score\": 12},\n  {\"id\": 8, \"name\": \"Theta\", \"status\": \"ok\", \"score\": 91}\n]",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 6.963299399940297,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 76,
+            "prompt_ms": 141.783,
+            "prompt_per_token_ms": 1.8655657894736841,
+            "prompt_per_second": 536.0304126728875,
+            "predicted_n": 222,
+            "predicted_ms": 6761.907,
+            "predicted_per_token_ms": 30.596864253393665,
+            "predicted_per_second": 32.683087773907566
+          }
+        },
+        "instruction_exact": {
+          "pass": true,
+          "content": "ALPHA\nBETA\nGAMMA",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.37952010007575154,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 30,
+            "prompt_ms": 116.814,
+            "prompt_per_token_ms": 3.8937999999999997,
+            "prompt_per_second": 256.81853202527094,
+            "predicted_n": 7,
+            "predicted_ms": 189.343,
+            "predicted_per_token_ms": 31.557166666666664,
+            "predicted_per_second": 31.688522945131325
+          }
+        },
+        "needle": {
+          "pass": true,
+          "content": "BLUE-FALCON-47",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.9707164000719786,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 1824,
+            "prompt_ms": 1683.846,
+            "prompt_per_token_ms": 0.9231611842105263,
+            "prompt_per_second": 1083.2344525568253,
+            "predicted_n": 9,
+            "predicted_ms": 265.364,
+            "predicted_per_token_ms": 33.1705,
+            "predicted_per_second": 30.147269411073093
+          }
+        },
+        "bat_ball": {
+          "pass": true,
+          "content": "5",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.35075900005176663,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 55,
+            "prompt_ms": 140.351,
+            "prompt_per_token_ms": 2.5518363636363635,
+            "prompt_per_second": 391.874657109675,
+            "predicted_n": 2,
+            "predicted_ms": 32.622,
+            "predicted_per_token_ms": 32.622,
+            "predicted_per_second": 30.654159769480717
+          }
+        },
+        "tcp_ip": {
+          "pass": true,
+          "content": "Here are the four layers of the TCP/IP model and one protocol for each:\n\n1.  **Application Layer:** HTTP\n2.  **Transport Layer:** TCP\n3.  **Internet Layer:** IP\n4.  **Network Access Layer:** Ethernet",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.7827339000068605,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 34,
+            "prompt_ms": 119.633,
+            "prompt_per_token_ms": 3.5186176470588233,
+            "prompt_per_second": 284.20251937174527,
+            "predicted_n": 55,
+            "predicted_ms": 1646.615,
+            "predicted_per_token_ms": 30.49287037037037,
+            "predicted_per_second": 32.794551246041124
+          }
+        },
+        "tool_call": {
+          "pass": true,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "5rAOEYN3sumNM1ygVeOkj8ufA6cHFDlH"
+            }
+          ],
+          "wall_s": 0.6339296998921782,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 85,
+            "prompt_ms": 173.159,
+            "prompt_per_token_ms": 2.0371647058823528,
+            "prompt_per_second": 490.87832570065666,
+            "predicted_n": 15,
+            "predicted_ms": 435.131,
+            "predicted_per_token_ms": 31.080785714285714,
+            "predicted_per_second": 32.17421879847679
+          }
+        }
+      },
+      "load_ok": true,
+      "score": "9/10",
+      "passed": 9,
+      "watchdog_tripped": false
+    },
+    "qwen35_9b": {
+      "cmd": [
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+        "--model",
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\Qwen3.5-9B-Q4_K_M.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8300",
+        "--no-webui",
+        "--offline",
+        "--jinja",
+        "-ngl",
+        "999",
+        "--metrics",
+        "-fa",
+        "on",
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-c",
+        "32768"
+      ],
+      "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\quality_clean_qwen35_9b.log",
+      "results": [],
+      "tests": {
+        "math_train": {
+          "pass": false,
+          "content": "The trains meet at 09:40, 106.67 km from station A.",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.7992771998979151,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 90,
+            "prompt_ms": 204.464,
+            "prompt_per_token_ms": 2.271822222222222,
+            "prompt_per_second": 440.1752875811879,
+            "predicted_n": 24,
+            "predicted_ms": 543.376,
+            "predicted_per_token_ms": 23.625043478260867,
+            "predicted_per_second": 42.32796442978711
+          }
+        },
+        "logic_boxes": {
+          "pass": false,
+          "content": "Apples box: Apples\nOranges box: Mixed\nMixed box: Oranges",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.5686423999723047,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 76,
+            "prompt_ms": 100.983,
+            "prompt_per_token_ms": 1.3287236842105263,
+            "prompt_per_second": 752.6019230959666,
+            "predicted_n": 19,
+            "predicted_ms": 419.056,
+            "predicted_per_token_ms": 23.28088888888889,
+            "predicted_per_second": 42.95368638081784
+          }
+        },
+        "code_topk": {
+          "pass": false,
+          "content": "from collections import Counter\n\ndef top_k_frequent(words: list[str], k: int) -> list[str]:\n    count = Counter(words)\n    return [word for word, _ in count.most_common(k)]",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.21683289995417,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 66,
+            "prompt_ms": 90.77,
+            "prompt_per_token_ms": 1.3753030303030302,
+            "prompt_per_second": 727.1124820976094,
+            "predicted_n": 47,
+            "predicted_ms": 1070.663,
+            "predicted_per_token_ms": 23.27528260869565,
+            "predicted_per_second": 42.964032566736684
+          }
+        },
+        "code_intervals": {
+          "pass": true,
+          "content": "def merge_intervals(intervals: list[tuple[int,int]]) -> list[tuple[int,int]]:\n    if not intervals:\n        return []\n    \n    intervals.sort()\n    merged = [intervals[0]]\n    \n    for current_start, current_end in intervals[1:]:\n        last_start, last_end = merged[-1]\n        if current_start <= last_end:\n            merged[-1] = (last_start, max(last_end, current_end))\n        else:\n            merged.append((current_start, current_end))\n    \n    return merged",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 2.9773476000409573,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 78,
+            "prompt_ms": 108.707,
+            "prompt_per_token_ms": 1.393679487179487,
+            "prompt_per_second": 717.5250903805644,
+            "predicted_n": 121,
+            "predicted_ms": 2820.602,
+            "predicted_per_token_ms": 23.505016666666666,
+            "predicted_per_second": 42.54410937806894
+          }
+        },
+        "json_format": {
+          "pass": true,
+          "content": "[{\"id\":1,\"name\":\"Alpha\",\"status\":\"ok\",\"score\":95},{\"id\":2,\"name\":\"Beta\",\"status\":\"warn\",\"score\":72},{\"id\":3,\"name\":\"Gamma\",\"status\":\"fail\",\"score\":45},{\"id\":4,\"name\":\"Delta\",\"status\":\"ok\",\"score\":88},{\"id\":5,\"name\":\"Epsilon\",\"status\":\"ok\",\"score\":91},{\"id\":6,\"name\":\"Zeta\",\"status\":\"warn\",\"score\":65},{\"id\":7,\"name\":\"Eta\",\"status\":\"fail\",\"score\":30},{\"id\":8,\"name\":\"Theta\",\"status\":\"ok\",\"score\":99}]",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 3.477106200065464,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 75,
+            "prompt_ms": 118.666,
+            "prompt_per_token_ms": 1.5822133333333332,
+            "prompt_per_second": 632.0260226181045,
+            "predicted_n": 141,
+            "predicted_ms": 3279.456,
+            "predicted_per_token_ms": 23.424685714285715,
+            "predicted_per_second": 42.69000712313261
+          }
+        },
+        "instruction_exact": {
+          "pass": true,
+          "content": "ALPHA\nBETA\nGAMMA",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.3405138000380248,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32,
+            "prompt_ms": 88.008,
+            "prompt_per_token_ms": 2.75025,
+            "prompt_per_second": 363.60330879011,
+            "predicted_n": 10,
+            "predicted_ms": 217.727,
+            "predicted_per_token_ms": 24.19188888888889,
+            "predicted_per_second": 41.33616868831151
+          }
+        },
+        "needle": {
+          "pass": true,
+          "content": "BLUE-FALCON-47",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.2343661000486463,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 1820,
+            "prompt_ms": 1013.154,
+            "prompt_per_token_ms": 0.556678021978022,
+            "prompt_per_second": 1796.3705418919533,
+            "predicted_n": 8,
+            "predicted_ms": 170.018,
+            "predicted_per_token_ms": 24.288285714285713,
+            "predicted_per_second": 41.17211118822713
+          }
+        },
+        "bat_ball": {
+          "pass": true,
+          "content": "5",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.24111429997719824,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 54,
+            "prompt_ms": 151.292,
+            "prompt_per_token_ms": 2.8017037037037036,
+            "prompt_per_second": 356.9256801417127,
+            "predicted_n": 2,
+            "predicted_ms": 24.604,
+            "predicted_per_token_ms": 24.604,
+            "predicted_per_second": 40.64379775646236
+          }
+        },
+        "tcp_ip": {
+          "pass": true,
+          "content": "Here are the four layers of the TCP/IP model with one example protocol for each:\n\n1.  **Application Layer**: HTTP\n2.  **Transport Layer**: TCP\n3.  **Internet Layer**: IP\n4.  **Network Access (Link) Layer**: Ethernet",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.4590308000333607,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32,
+            "prompt_ms": 84.634,
+            "prompt_per_token_ms": 2.6448125,
+            "prompt_per_second": 378.0986364817922,
+            "predicted_n": 58,
+            "predicted_ms": 1340.487,
+            "predicted_per_token_ms": 23.517315789473685,
+            "predicted_per_second": 42.52185959281962
+          }
+        },
+        "tool_call": {
+          "pass": true,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "KuBwQaVq5Vf95Kxqwoe5OS4mtk8vhvVa"
+            }
+          ],
+          "wall_s": 0.8992853001691401,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 293,
+            "prompt_ms": 246.083,
+            "prompt_per_token_ms": 0.8398737201365187,
+            "prompt_per_second": 1190.655185445561,
+            "predicted_n": 26,
+            "predicted_ms": 588.298,
+            "predicted_per_token_ms": 23.53192,
+            "predicted_per_second": 42.49546998289983
+          }
+        }
+      },
+      "load_ok": true,
+      "score": "7/10",
+      "passed": 7,
+      "watchdog_tripped": false
+    },
+    "bonsai_27b": {
+      "cmd": [
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\bonsai\\llama-server.exe",
+        "--model",
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8300",
+        "--no-webui",
+        "--offline",
+        "--jinja",
+        "-ngl",
+        "999",
+        "--metrics",
+        "-fa",
+        "on",
+        "-np",
+        "1",
+        "-b",
+        "512",
+        "-ub",
+        "128",
+        "-t",
+        "10",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-c",
+        "16384"
+      ],
+      "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\quality_clean_bonsai_27b.log",
+      "results": [],
+      "tests": {
+        "math_train": {
+          "pass": false,
+          "content": "They meet at 10:00, 80 km from station A.",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.108504100004211,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 90,
+            "prompt_ms": 319.31,
+            "prompt_per_token_ms": 3.547888888888889,
+            "prompt_per_second": 281.8577557859134,
+            "predicted_n": 19,
+            "predicted_ms": 527.785,
+            "predicted_per_token_ms": 29.321388888888887,
+            "predicted_per_second": 34.104796460680014
+          }
+        },
+        "logic_boxes": {
+          "pass": true,
+          "content": "Apples box: Oranges\nOranges box: Mixed\nMixed box: Apples",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.9387821001000702,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 76,
+            "prompt_ms": 227.387,
+            "prompt_per_token_ms": 2.9919342105263156,
+            "prompt_per_second": 334.2319481764569,
+            "predicted_n": 19,
+            "predicted_ms": 533.861,
+            "predicted_per_token_ms": 29.658944444444444,
+            "predicted_per_second": 33.71664159771926
+          }
+        },
+        "code_topk": {
+          "pass": true,
+          "content": "```python\ndef top_k_frequent(words: list[str], k: int) -> list[str]:\n    from collections import Counter\n    \n    freq = Counter(words)\n    sorted_words = sorted(freq.keys(), key=lambda w: (-freq[w], w))\n    return sorted_words[:k]\n```",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 2.1983556000050157,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 66,
+            "prompt_ms": 206.072,
+            "prompt_per_token_ms": 3.1223030303030304,
+            "prompt_per_second": 320.27640824566174,
+            "predicted_n": 64,
+            "predicted_ms": 1875.615,
+            "predicted_per_token_ms": 29.77166666666667,
+            "predicted_per_second": 33.588982813637124
+          }
+        },
+        "code_intervals": {
+          "pass": true,
+          "content": "```python\ndef merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    if not intervals:\n        return []\n    \n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [sorted_intervals[0]]\n    \n    for current in sorted_intervals[1:]:\n        last = merged[-1]\n        if current[0] <= last[1]:\n            merged[-1] = (last[0], max(last[1], current[1]))\n        else:\n            merged.append(current)\n    \n    return merged\n```",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 4.294111300026998,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 78,
+            "prompt_ms": 226.835,
+            "prompt_per_token_ms": 2.908141025641026,
+            "prompt_per_second": 343.8622787488703,
+            "predicted_n": 134,
+            "predicted_ms": 3956.03,
+            "predicted_per_token_ms": 29.744586466165416,
+            "predicted_per_second": 33.61956304679186
+          }
+        },
+        "json_format": {
+          "pass": true,
+          "content": "[\n  {\n    \"id\": 1,\n    \"name\": \"Service A\",\n    \"status\": \"ok\",\n    \"score\": 95\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Service B\",\n    \"status\": \"warn\",\n    \"score\": 72\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Service C\",\n    \"status\": \"fail\",\n    \"score\": 15\n  },\n  {\n    \"id\": 4,\n    \"name\": \"Service D\",\n    \"status\": \"ok\",\n    \"score\": 88\n  },\n  {\n    \"id\": 5,\n    \"name\": \"Service E\",\n    \"status\": \"warn\",\n    \"score\": 60\n  },\n  {\n    \"id\": 6,\n    \"name\": \"Service F\",\n    \"status\": \"ok\",\n    \"score\": 91\n  },\n  {\n    \"id\": 7,\n    \"name\": \"Service G\",\n    \"status\": \"fail\",\n    \"score\": 5\n  },\n  {\n    \"id\": 8,\n    \"name\": \"Service H\",\n    \"status\": \"ok\",\n    \"score\": 100\n  }\n]",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 9.574621299980208,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 75,
+            "prompt_ms": 232.209,
+            "prompt_per_token_ms": 3.09612,
+            "prompt_per_second": 322.9848972262057,
+            "predicted_n": 316,
+            "predicted_ms": 9196.986,
+            "predicted_per_token_ms": 29.196780952380955,
+            "predicted_per_second": 34.25035114764771
+          }
+        },
+        "instruction_exact": {
+          "pass": true,
+          "content": "ALPHA\nBETA\nGAMMA",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.6695401000324637,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32,
+            "prompt_ms": 199.765,
+            "prompt_per_token_ms": 6.24265625,
+            "prompt_per_second": 160.18822115986285,
+            "predicted_n": 10,
+            "predicted_ms": 262.444,
+            "predicted_per_token_ms": 29.160444444444447,
+            "predicted_per_second": 34.293030132142476
+          }
+        },
+        "needle": {
+          "pass": true,
+          "content": "BLUE-FALCON-47",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 3.614415599964559,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 1820,
+            "prompt_ms": 3232.178,
+            "prompt_per_token_ms": 1.775921978021978,
+            "prompt_per_second": 563.0878002387245,
+            "predicted_n": 8,
+            "predicted_ms": 230.903,
+            "predicted_per_token_ms": 32.98614285714286,
+            "predicted_per_second": 30.31576029761415
+          }
+        },
+        "bat_ball": {
+          "pass": true,
+          "content": "5",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 0.5334807001054287,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 54,
+            "prompt_ms": 247.746,
+            "prompt_per_token_ms": 4.587888888888889,
+            "prompt_per_second": 217.96517400886393,
+            "predicted_n": 2,
+            "predicted_ms": 36.097,
+            "predicted_per_token_ms": 36.097,
+            "predicted_per_second": 27.703133224367676
+          }
+        },
+        "tcp_ip": {
+          "pass": true,
+          "content": "1. **Network Access Layer**: Ethernet\n2. **Internet Layer**: IP\n3. **Transport Layer**: TCP\n4. **Application Layer**: HTTP",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.3451162001583725,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 32,
+            "prompt_ms": 245.56,
+            "prompt_per_token_ms": 7.67375,
+            "prompt_per_second": 130.3143834500733,
+            "predicted_n": 33,
+            "predicted_ms": 961.922,
+            "predicted_per_token_ms": 30.0600625,
+            "predicted_per_second": 33.266730566511626
+          }
+        },
+        "tool_call": {
+          "pass": true,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "qsHJPivnmoeZzXfdFSqwmEyMZdRgxmWo"
+            }
+          ],
+          "wall_s": 1.6516259999480098,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 293,
+            "prompt_ms": 766.631,
+            "prompt_per_token_ms": 2.616488054607508,
+            "prompt_per_second": 382.19169326573024,
+            "predicted_n": 26,
+            "predicted_ms": 752.957,
+            "predicted_per_token_ms": 30.11828,
+            "predicted_per_second": 33.20242723024024
+          }
+        }
+      },
+      "load_ok": true,
+      "score": "9/10",
+      "passed": 9,
+      "watchdog_tripped": false
+    },
+    "gptoss_20b": {
+      "cmd": [
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+        "--model",
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\gpt-oss-20b-MXFP4.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8300",
+        "--no-webui",
+        "--offline",
+        "--jinja",
+        "-ngl",
+        "999",
+        "--metrics",
+        "-fa",
+        "on",
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-t",
+        "12",
+        "-ot",
+        "exps=CPU",
+        "-c",
+        "32768"
+      ],
+      "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\quality_clean_gptoss_20b.log",
+      "results": [],
+      "tests": {
+        "math_train": {
+          "pass": true,
+          "content": "They meet at 10:15\u202fam, 100\u202fkm from station\u202fA.",
+          "reasoning_chars": 406,
+          "tool_calls": null,
+          "wall_s": 20.445255499798805,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 136,
+            "prompt_ms": 3489.25,
+            "prompt_per_token_ms": 25.65625,
+            "prompt_per_second": 38.9768574908648,
+            "predicted_n": 164,
+            "predicted_ms": 16948.278,
+            "predicted_per_token_ms": 103.97716564417176,
+            "predicted_per_second": 9.617496243571177
+          }
+        },
+        "logic_boxes": {
+          "pass": true,
+          "content": "Apples box: Oranges  \nOranges box: Mixed  \nMixed box: Apples",
+          "reasoning_chars": 1307,
+          "tool_calls": null,
+          "wall_s": 28.30082429992035,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 130,
+            "prompt_ms": 3149.792,
+            "prompt_per_token_ms": 24.22916923076923,
+            "prompt_per_second": 41.27256656947506,
+            "predicted_n": 314,
+            "predicted_ms": 25128.256,
+            "predicted_per_token_ms": 80.28196805111821,
+            "predicted_per_second": 12.45609723173785
+          }
+        },
+        "code_topk": {
+          "pass": true,
+          "content": "```python\nfrom collections import Counter\n\ndef top_k_frequent(words: list[str], k: int) -> list[str]:\n    freq = Counter(words)\n    sorted_words = sorted(freq.keys(), key=lambda w: (-freq[w], w))\n    return sorted_words[:k]\n```",
+          "reasoning_chars": 69,
+          "tool_calls": null,
+          "wall_s": 8.434338599909097,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 121,
+            "prompt_ms": 3000.018,
+            "prompt_per_token_ms": 24.793537190082645,
+            "prompt_per_second": 40.33309133478532,
+            "predicted_n": 84,
+            "predicted_ms": 5416.367,
+            "predicted_per_token_ms": 65.25743373493977,
+            "predicted_per_second": 15.323924689741295
+          }
+        },
+        "code_intervals": {
+          "pass": true,
+          "content": "```python\ndef merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    if not intervals:\n        return []\n\n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        last_start, last_end = merged[-1]\n        cur_start, cur_end = current\n\n        # If intervals overlap or touch, merge them\n        if cur_start <= last_end:\n            merged[-1] = (last_start, max(last_end, cur_end))\n        else:\n            merged.append(current)\n\n    return merged\n```",
+          "reasoning_chars": 112,
+          "tool_calls": null,
+          "wall_s": 14.435530800139531,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 134,
+            "prompt_ms": 3129.002,
+            "prompt_per_token_ms": 23.35076119402985,
+            "prompt_per_second": 42.825156391718515,
+            "predicted_n": 170,
+            "predicted_ms": 11291.062,
+            "predicted_per_token_ms": 66.81101775147928,
+            "predicted_per_second": 14.967591179642799
+          }
+        },
+        "json_format": {
+          "pass": true,
+          "content": "[{\"id\":1,\"name\":\"Alpha\",\"status\":\"ok\",\"score\":92},{\"id\":2,\"name\":\"Bravo\",\"status\":\"warn\",\"score\":78},{\"id\":3,\"name\":\"Charlie\",\"status\":\"fail\",\"score\":45},{\"id\":4,\"name\":\"Delta\",\"status\":\"ok\",\"score\":88},{\"id\":5,\"name\":\"Echo\",\"status\":\"warn\",\"score\":67},{\"id\":6,\"name\":\"Foxtrot\",\"status\":\"ok\",\"score\":95},{\"id\":7,\"name\":\"Golf\",\"status\":\"fail\",\"score\":52},{\"id\":8,\"name\":\"Hotel\",\"status\":\"ok\",\"score\":81}]",
+          "reasoning_chars": 36,
+          "tool_calls": null,
+          "wall_s": 13.65520629985258,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 128,
+            "prompt_ms": 3348.506,
+            "prompt_per_token_ms": 26.160203125,
+            "prompt_per_second": 38.226002880090405,
+            "predicted_n": 151,
+            "predicted_ms": 10289.289,
+            "predicted_per_token_ms": 68.59526000000001,
+            "predicted_per_second": 14.578266778200126
+          }
+        },
+        "instruction_exact": {
+          "pass": true,
+          "content": "ALPHA\nBETA\nGAMMA",
+          "reasoning_chars": 24,
+          "tool_calls": null,
+          "wall_s": 3.505756099941209,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 86,
+            "prompt_ms": 2117.673,
+            "prompt_per_token_ms": 24.62410465116279,
+            "prompt_per_second": 40.61061363109413,
+            "predicted_n": 24,
+            "predicted_ms": 1372.657,
+            "predicted_per_token_ms": 59.68073913043478,
+            "predicted_per_second": 16.755824652480555
+          }
+        },
+        "needle": {
+          "pass": true,
+          "content": "BLUE-FALCON-47",
+          "reasoning_chars": 17,
+          "tool_calls": null,
+          "wall_s": 8.191819399828091,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 1872,
+            "prompt_ms": 7270.948,
+            "prompt_per_token_ms": 3.884053418803419,
+            "prompt_per_second": 257.4629883200925,
+            "predicted_n": 20,
+            "predicted_ms": 897.793,
+            "predicted_per_token_ms": 47.25226315789474,
+            "predicted_per_second": 21.163007508412296
+          }
+        },
+        "bat_ball": {
+          "pass": true,
+          "content": "5",
+          "reasoning_chars": 101,
+          "tool_calls": null,
+          "wall_s": 6.167191500077024,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 107,
+            "prompt_ms": 2824.327,
+            "prompt_per_token_ms": 26.395579439252337,
+            "prompt_per_second": 37.885131572937546,
+            "predicted_n": 63,
+            "predicted_ms": 3312.579,
+            "predicted_per_token_ms": 53.4286935483871,
+            "predicted_per_second": 18.716534760378543
+          }
+        },
+        "tcp_ip": {
+          "pass": true,
+          "content": "**TCP/IP Model Layers & Example Protocols**\n\n| Layer | Example Protocol |\n|-------|------------------|\n| **Application** | HTTP (Hypertext Transfer Protocol) |\n| **Transport** | TCP (Transmission Control Protocol) |\n| **Internet** | IP (Internet Protocol) |\n| **Network Access** | Ethernet (IEEE\u202f802.3) |\n\nThese are the standard four layers of the TCP/IP model, each with a commonly used protocol.",
+          "reasoning_chars": 183,
+          "tool_calls": null,
+          "wall_s": 14.127103499835357,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 87,
+            "prompt_ms": 2671.053,
+            "prompt_per_token_ms": 30.701758620689652,
+            "prompt_per_second": 32.57142407881835,
+            "predicted_n": 142,
+            "predicted_ms": 11442.16,
+            "predicted_per_token_ms": 81.15007092198582,
+            "predicted_per_second": 12.322848133569186
+          }
+        },
+        "tool_call": {
+          "pass": true,
+          "content": "",
+          "reasoning_chars": 43,
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "SFXjTUbZEXQ4AzQZjvS4oduveFwqcDi4"
+            }
+          ],
+          "wall_s": 4.858812100021169,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 139,
+            "prompt_ms": 2350.508,
+            "prompt_per_token_ms": 16.910129496402877,
+            "prompt_per_second": 59.136152695502425,
+            "predicted_n": 34,
+            "predicted_ms": 2488.906,
+            "predicted_per_token_ms": 75.42139393939394,
+            "predicted_per_second": 13.25883741692133
+          }
+        }
+      },
+      "load_ok": true,
+      "score": "10/10",
+      "passed": 10,
+      "watchdog_tripped": false
+    },
+    "qwen4_35b": {
+      "cmd": [
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+        "--model",
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8300",
+        "--no-webui",
+        "--offline",
+        "--jinja",
+        "-ngl",
+        "999",
+        "--metrics",
+        "-fa",
+        "on",
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-t",
+        "8",
+        "-ot",
+        "exps=CPU,per_layer_token_embd=CPU",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "--moe-cache-mib",
+        "3072",
+        "--moe-cache-cpu-share",
+        "0.90",
+        "--spec-type",
+        "draft-mtp",
+        "--spec-draft-n-max",
+        "2",
+        "-c",
+        "32768"
+      ],
+      "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\quality_clean_qwen4_35b.log",
+      "results": [],
+      "tests": {
+        "math_train": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "logic_boxes": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "code_topk": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "code_intervals": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "json_format": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "instruction_exact": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "needle": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "bat_ball": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "tcp_ip": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        },
+        "tool_call": {
+          "pass": false,
+          "content": "",
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": null,
+          "timings": null
+        }
+      },
+      "load_ok": true,
+      "score": "0/10",
+      "passed": 0,
+      "watchdog_tripped": false
+    }
+  }
+}

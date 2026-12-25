@@ -1,0 +1,8 @@
+
+=== arm=g26_ref port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 4864 --moe-cache-cpu-share 0.90 -md C:\Users\abhay\Downloads\llm-inference\work\models\gemma4_26b\mtp-gemma-4-26B-A4B-it-Q4_0.gguf --spec-type draft-mtp --spec-draft-n-max 4
+  [g26_ref] warmup 320 tok decode=74.72 tok/s
+  [g26_ref] prose rep0 decode=71.14 tok/s prefill=72.4 tok/s prompt_n=62 pred_n=128 chars=571 vram=7379.0 temp=64.0
+  [g26_ref] code rep0 decode=74.63 tok/s prefill=66.4 tok/s prompt_n=68 pred_n=128 chars=470 vram=7379.0 temp=63.0
+  [g26_ref] long3k rep0 decode=59.27 tok/s prefill=483.1 tok/s prompt_n=4829 pred_n=8 chars=39 vram=7389.0 temp=62.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\p3_gemma__06_g26_ref.json

@@ -1,0 +1,22 @@
+
+### [1/5] arm=q4_ref attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2b.json --sequence q4_ref --tag phase2_h2b_hybrid_reps__00_q4_ref --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ref -> [('prose', 48.5), ('long3k', 36.5)]
+
+### [2/5] arm=q4_hybrid_ncmoe38_c2560 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2b.json --sequence q4_hybrid_ncmoe38_c2560 --tag phase2_h2b_hybrid_reps__01_q4_hybrid_ncmoe38_c2560 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_hybrid_ncmoe38_c2560 -> [('prose', 46.9), ('long3k', 44.8)]
+
+### [3/5] arm=q4_ref attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2b.json --sequence q4_ref --tag phase2_h2b_hybrid_reps__02_q4_ref --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ref -> [('prose', 53.2), ('long3k', 42.3)]
+
+### [4/5] arm=q4_hybrid_ncmoe37_c2304 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2b.json --sequence q4_hybrid_ncmoe37_c2304 --tag phase2_h2b_hybrid_reps__03_q4_hybrid_ncmoe37_c2304 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_hybrid_ncmoe37_c2304 -> [('prose', 47.8), ('long3k', 37.8)]
+
+### [5/5] arm=q4_hybrid_ncmoe36_c2304 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h2b.json --sequence q4_hybrid_ncmoe36_c2304 --tag phase2_h2b_hybrid_reps__04_q4_hybrid_ncmoe36_c2304 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_hybrid_ncmoe36_c2304 -> [('prose', 43.9), ('long3k', 43.2)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h2b_hybrid_reps_merged.json

@@ -1,0 +1,7 @@
+
+=== arm=q4_t8_s075 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.75 --spec-type draft-mtp --spec-draft-n-max 2
+  [q4_t8_s075] warmup 320 tok decode=39.32 tok/s
+  [q4_t8_s075] prose rep0 decode=41.73 tok/s prefill=44.1 tok/s prompt_n=71 pred_n=128 chars=445 vram=6651.0 temp=65.0
+  [q4_t8_s075] long3k rep0 decode=37.82 tok/s prefill=360.8 tok/s prompt_n=4838 pred_n=15 chars=84 vram=6665.0 temp=64.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_auto__02_q4_t8_s075.json

@@ -1,0 +1,47 @@
+[strata] Qwen4-35B-A3B: The engine keeps 8 GiB of RAM free for the system and your programs (STRATA_RAM_KEEP_GIB in this model's environment changes it, 0 turns it off)
+loading the model (the first start takes a minute or two) ...
+[strata] drafting: DFlash2 alone (--draft dflash2, --draft-conf 0.35)
+[strata] drafting: draft vocabulary: draft_vocab.bin (the default)
+[strata] note: config args has --spec 2, overridden to --spec 6 by drafting=dflash2 (set --spec in user_args or via `strata launch --set spec=...` to pin it)
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 15 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+Traceback (most recent call last):
+  File "C:\Users\abhay\Downloads\llm-inference\work\runtime\strata_src\Strata-main\terminal\serve\server.py", line 12580, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\abhay\Downloads\llm-inference\work\runtime\strata_src\Strata-main\terminal\serve\server.py", line 11499, in main
+    return _main(argv, lifecycle_event=lifecycle_event, interrupt_exit_code=interrupt_exit_code)
+  File "C:\Users\abhay\Downloads\llm-inference\work\runtime\strata_src\Strata-main\terminal\serve\server.py", line 12148, in _main
+    engine = start_engine_or_fallback(cfg, exe, effort_end, env, lazy, tok, offline=a.offline, batch_telemetry=a.batch_telemetry)
+  File "C:\Users\abhay\Downloads\llm-inference\work\runtime\strata_src\Strata-main\terminal\serve\server.py", line 11273, in start_engine_or_fallback
+    return StrataEngine(exe, engine_args(cfg, exe) + extra, cwd=cfg.get("cwd"), log=cfg.get("log"), env=env, lazy=lazy,
+                        retry_args=mtp_retry_args(cfg, exe, extra or None), retry_vram_args=nodraft_retry_args(cfg, exe, extra or None),
+                        inkling=inkling_kind.is_inkling(cfg), muse=muse_kind.is_muse(cfg))
+  File "C:\Users\abhay\Downloads\llm-inference\work\runtime\strata_src\Strata-main\terminal\serve\server.py", line 1230, in __init__
+    raise EngineDied(why + (f" (see {log})" if log else "") + note +
+                     start_failure_hint(log, log_start) + tail)
+serve.server_parts.engines.EngineDied: the engine exited before it was ready (see C:/Users/abhay/Downloads/llm-inference/work/logs/strata_engine_p3_p3_headalias.log)
+the engine process ended: exit code 2
+the engine log's last lines:
+  native dense: blk.23.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  native dense: blk.27.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  native dense: blk.27.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  native dense: blk.31.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  native dense: blk.31.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  native dense: blk.35.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  native dense: blk.35.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  native dense: blk.39.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  native dense: blk.39.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+  strata: STRATA_HC_Q8=1: 0.33 GiB of Q8_0 hyper-connection projections for the verify read
+  strata generate: 490 native projection matrices, 1241.47 MiB of weights, in 2.5 s
+  strata generate: PLE direct read probe: 51256 rows/s (fine)
+  strata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)
+  strata generate: profile C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/expert-profile.bin: 10240 ranked pairs, built for 10240 slots
+  strata generate: KV streaming: 20480 of 32768 cells per QSA layer in VRAM, the K/V in 0.32 GiB of pinned RAM
+  strata generate: PLE on, table 160003584 rows of C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf
+  strata: STRATA_KQP_CUDA refused on device 0 (NVIDIA GeForce RTX 4060 Laptop GPU, sm_89, 24 SMs, 8.0 GiB, 101376 B opt-in smem, discrete): requires discrete CUDA sm_86 / sm_89 / sm_120 (>=28 SMs, >=7 GiB, >=96 KiB smem)
+  strata generate: --draft dflash2: on a 12 GB NVIDIA card the MTP drafter was faster in most measurements (code prompts at a window of 6 gained 3%); continuing as asked
+  strata generate: experimental native Q6_K head, 417177600 bytes, in 0.6 s
+  strata generate: --prefill-head-alias is unavailable: it needs --short-read 0

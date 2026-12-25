@@ -1,0 +1,35 @@
+0.00.340.510 I srv  llama_server: initializing ...
+0.00.340.574 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.340.766 I srv  init_listene: The UI is disabled
+0.00.340.767 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.340.922 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.355.496 I srv    load_model: loading model 'models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf'
+0.01.578.808 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.02.414.294 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.02.414.322 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.02.414.378 W model has unused tensor blk.64.attn_q.weight (size = 35389440 bytes) -- ignoring
+0.02.414.391 W model has unused tensor blk.64.attn_k.weight (size = 2949120 bytes) -- ignoring
+0.02.414.404 W model has unused tensor blk.64.attn_v.weight (size = 2949120 bytes) -- ignoring
+0.02.414.451 W model has unused tensor blk.64.attn_output.weight (size = 17694720 bytes) -- ignoring
+0.02.414.470 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.02.414.483 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.02.414.497 W model has unused tensor blk.64.ffn_gate.weight (size = 50135040 bytes) -- ignoring
+0.02.414.513 W model has unused tensor blk.64.ffn_down.weight (size = 50135040 bytes) -- ignoring
+0.02.414.529 W model has unused tensor blk.64.ffn_up.weight (size = 50135040 bytes) -- ignoring
+0.02.414.546 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 29491200 bytes) -- ignoring
+0.02.414.560 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.02.414.574 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.02.414.613 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.09.803.347 I cmn          init: llama threadpool init, n_threads = 10
+0.10.654.232 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 4096, kv_unified = 'true'
+0.10.677.551 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.10.677.650 I srv  server_run_i: model loaded
+0.10.677.662 I srv  server_on_li: listening on http://127.0.0.1:8150
+0.12.443.256 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.12.443.345 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.19.471.333 I slot print_timing: id  0 | task 0 | prompt eval time =    1296.05 ms /    24 tokens (   54.00 ms per token,    18.52 tokens per second)
+0.19.471.563 I slot print_timing: id  0 | task 0 |        eval time =    5731.86 ms /    48 tokens (  121.95 ms per token,     8.20 tokens per second)
+0.19.471.611 I slot print_timing: id  0 | task 0 |       total time =    7027.92 ms /    72 tokens
+0.19.471.616 I slot print_timing: id  0 | task 0 |    graphs reused =         47
+0.19.471.620 I slot print_timing: id  0 | task 0 |   graph reallocs =          2    /     1        (same size) / (changed size)
+0.19.472.069 I slot      release: id  0 | task 0 | stop processing: n_tokens = 71, truncated = 0

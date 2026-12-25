@@ -1,0 +1,120 @@
+{
+  "q4_b13689": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "3072",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "2"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    },
+    "warmup_tokens": 320
+  },
+  "u_base_opt": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "3072",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "2"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    },
+    "warmup_tokens": 320,
+    "server": "runtime/unsloth_b13656/llama-server.exe",
+    "env": {
+      "LLAMA_MOE_CACHE_EARLY_RESIDENT": "1",
+      "LLAMA_MTP_VERIFY_KV": "1",
+      "LLAMA_FIT_FEWER_PASSES": "1",
+      "GGML_CPU_MMID_LOCAL": "1"
+    }
+  },
+  "u_fit_auto2": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-t",
+      "8",
+      "-ctk",
+      "q8_0",
+      "-ctv",
+      "q8_0",
+      "--moe-cache-mib",
+      "auto",
+      "--moe-cache-cpu-share",
+      "0.90",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "2"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    },
+    "warmup_tokens": 320,
+    "server": "runtime/unsloth_b13656/llama-server.exe",
+    "no_ngl": true
+  }
+}

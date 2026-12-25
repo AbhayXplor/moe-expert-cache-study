@@ -1,0 +1,2 @@
+
+=== arm=u_fit_auto port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ctk q8_0 -ctv q8_0 --moe-cache-mib auto --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2

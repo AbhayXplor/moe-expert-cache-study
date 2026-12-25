@@ -1,0 +1,9 @@
+{
+  "gemma4_26b": {
+    "model": "models/gemma4_26b/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512", "-t", "8",
+             "-ot", "exps=CPU", "-ctk", "q8_0", "-ctv", "q8_0",
+             "--moe-cache-mib", "3072", "--moe-cache-cpu-share", "0.90", "-c", "16384"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "bonsai_base_16k": {
+    "server": "runtime/bonsai/llama-server.exe",
+    "model": "models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "ctx": 16384,
+    "args": ["-fa", "on", "-np", "1", "-b", "512", "-ub", "128", "-t", "10",
+             "-ctk", "q8_0", "-ctv", "q8_0"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "bonsai_mtp3_16k": {
+    "server": "runtime/bonsai/llama-server.exe",
+    "model": "models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "ctx": 16384,
+    "args": ["-fa", "on", "-np", "1", "-b", "512", "-ub", "128", "-t", "10",
+             "-ctk", "q8_0", "-ctv", "q8_0",
+             "--spec-type", "draft-mtp", "--spec-draft-n-min", "0",
+             "--spec-draft-n-max", "3", "--spec-draft-p-min", "0.1"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "bonsai_mtp3_32k": {
+    "server": "runtime/bonsai/llama-server.exe",
+    "model": "models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "512", "-ub", "128", "-t", "10",
+             "-ctk", "q8_0", "-ctv", "q8_0",
+             "--spec-type", "draft-mtp", "--spec-draft-n-min", "0",
+             "--spec-draft-n-max", "3", "--spec-draft-p-min", "0.1"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  }
+}

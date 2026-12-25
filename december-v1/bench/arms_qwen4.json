@@ -1,0 +1,172 @@
+{
+  "qwen4_cpu": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    }
+  },
+  "qwen4_cpu_ub2048": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "2048",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    }
+  },
+  "qwen4_cache2048": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU",
+      "--moe-cache-mib",
+      "2048"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    }
+  },
+  "qwen4_cache4096": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU",
+      "--moe-cache-mib",
+      "4096"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    }
+  },
+  "qwen4_cache5120": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU",
+      "--moe-cache-mib",
+      "5120"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    }
+  },
+  "qwen4_mtp": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "2"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    }
+  },
+  "qwen4_dflash": {
+    "model": "models/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+    "ctx": 32768,
+    "args": [
+      "-fa",
+      "on",
+      "-np",
+      "1",
+      "-b",
+      "2048",
+      "-ub",
+      "512",
+      "-ot",
+      "exps=CPU,per_layer_token_embd=CPU",
+      "-md",
+      "models/dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+      "--spec-type",
+      "draft-dflash",
+      "--spec-draft-n-max",
+      "4"
+    ],
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "off"
+      }
+    }
+  }
+}

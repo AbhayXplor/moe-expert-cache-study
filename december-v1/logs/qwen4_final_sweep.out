@@ -1,0 +1,4 @@
+
+=== arm=q4_base_cpu port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0
+  [q4_base_cpu] prose rep0 decode=24.68 tok/s prefill=28.5 tok/s prompt_n=71 pred_n=128 chars=442 vram=7502.0 temp=55.0
+  [q4_base_cpu] long3k rep0 decode=18.86 tok/s prefill=314.3 tok/s prompt_n=4838 pred_n=15 chars=84 vram=7564.0 temp=61.0

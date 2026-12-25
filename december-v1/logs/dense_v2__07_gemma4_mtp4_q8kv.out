@@ -1,0 +1,6 @@
+
+=== arm=gemma4_mtp4_q8kv port=8100 args=-fa on -np 1 -b 2048 -ub 512 -md C:\Users\abhay\Downloads\llm-inference\work\models\mtp-gemma-4-12B-it.gguf --spec-type draft-mtp --spec-draft-n-max 4 -ctk q8_0 -ctv q8_0
+  [gemma4_mtp4_q8kv] prose rep0 decode=67.36 tok/s prefill=374.3 tok/s prompt_n=62 pred_n=128 chars=523 vram=7459.0 temp=61.0
+  [gemma4_mtp4_q8kv] long3k rep0 decode=67.05 tok/s prefill=1216.9 tok/s prompt_n=4829 pred_n=8 chars=39 vram=7465.0 temp=65.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\dense_v2__07_gemma4_mtp4_q8kv.json

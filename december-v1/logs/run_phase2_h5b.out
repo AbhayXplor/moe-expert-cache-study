@@ -1,0 +1,18 @@
+
+### [1/4] arm=g26_mtp4_c4096 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h5b.json --sequence g26_mtp4_c4096 --tag phase2_h5b_gemma_cache__00_g26_mtp4_c4096 --prompts prose,code,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: g26_mtp4_c4096 -> [('prose', 75.4), ('code', 73.9), ('long3k', 49.5)]
+
+### [2/4] arm=g26_mtp4_c5120 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h5b.json --sequence g26_mtp4_c5120 --tag phase2_h5b_gemma_cache__01_g26_mtp4_c5120 --prompts prose,code,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: g26_mtp4_c5120 -> [('prose', 79.8), ('code', 78.3), ('long3k', 53.8)]
+
+### [3/4] arm=g26_mtp4_c3072 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h5b.json --sequence g26_mtp4_c3072 --tag phase2_h5b_gemma_cache__02_g26_mtp4_c3072 --prompts prose,code,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: g26_mtp4_c3072 -> [('prose', 58.7), ('code', 66.7), ('long3k', 46.7)]
+
+### [4/4] arm=g26_mtp4_c4096 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h5b.json --sequence g26_mtp4_c4096 --tag phase2_h5b_gemma_cache__03_g26_mtp4_c4096 --prompts prose,code,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: g26_mtp4_c4096 -> [('prose', 67.0), ('code', 59.6), ('long3k', 43.2)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h5b_gemma_cache_merged.json

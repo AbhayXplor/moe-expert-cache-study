@@ -1,0 +1,1 @@
+unknown arm q4_mtpmin; have ['q4_base_t8', 'q4_ub1024', 'q4_ub2048', 'q4_mtppmin', 'q4_t6', 'q4_dflash2_n4', 'q4_dflash2_n2', 'q4_noopoff']

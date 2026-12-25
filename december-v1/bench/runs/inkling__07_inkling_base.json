@@ -1,0 +1,110 @@
+{
+  "tag": "inkling__07_inkling_base",
+  "started": "2026-12-24 23:16:18",
+  "host": "Abhay",
+  "server": {
+    "path": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+    "size": 10240,
+    "mtime": 1798117674,
+    "head_sha256": "da6030048199e330adbf4201945d6049"
+  },
+  "build": "",
+  "ram_before_gb": 28.01,
+  "ram_total_gb": 63.71,
+  "gpu_before": {
+    "vram_used_mib": 8.0,
+    "vram_total_mib": 8188.0,
+    "temp_c": 58.0,
+    "power_w": 12.98,
+    "gpu_util": 3.0,
+    "sm_mhz": 2010.0
+  },
+  "prompts": [
+    "prose",
+    "long3k"
+  ],
+  "max_tokens": 128,
+  "sequence": [
+    "inkling_base"
+  ],
+  "arms": {
+    "inkling_base": [
+      {
+        "arm": "inkling_base",
+        "model": {
+          "path": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models/Inkling-2-Mini-UD-Q4_K_XL.gguf",
+          "size": 17629760736,
+          "mtime": 1798136752,
+          "head_sha256": "b08d1c05c30e8bc2ce067019a067ab27"
+        },
+        "cmd": [
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+          "--model",
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\Inkling-2-Mini-UD-Q4_K_XL.gguf",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8100",
+          "--no-webui",
+          "--offline",
+          "--jinja",
+          "-ngl",
+          "999",
+          "--metrics",
+          "-fa",
+          "on",
+          "-np",
+          "1",
+          "-b",
+          "2048",
+          "-ub",
+          "512",
+          "-t",
+          "10",
+          "-cmoe",
+          "-ctk",
+          "q8_0",
+          "-ctv",
+          "q8_0",
+          "--moe-cache-mib",
+          "3072",
+          "--moe-cache-cpu-share",
+          "0.90",
+          "-c",
+          "32768"
+        ],
+        "extra_body": {
+          "chat_template_kwargs": {
+            "reasoning_effort": "none"
+          }
+        },
+        "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\inkling__07_inkling_base_inkling_base_231651.log",
+        "generations": [],
+        "gpu_idle_before": {
+          "vram_used_mib": 2149.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 63.0,
+          "power_w": 53.91,
+          "gpu_util": 71.0,
+          "sm_mhz": 2280.0
+        },
+        "vram_idle_ok": false,
+        "load_s": 14.36,
+        "gpu_after_load": {
+          "vram_used_mib": 7756.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 64.0,
+          "power_w": 26.77,
+          "gpu_util": 65.0,
+          "sm_mhz": 2250.0
+        },
+        "warmup_tokens": 320,
+        "warmup_decode_tps": 11.28,
+        "contaminated": true,
+        "watchdog_tripped": false,
+        "watchdog_peak_ram_gb": 46.79
+      }
+    ]
+  },
+  "finished": "2026-12-24 23:18:48"
+}

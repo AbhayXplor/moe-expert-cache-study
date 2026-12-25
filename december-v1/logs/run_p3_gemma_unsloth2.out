@@ -1,0 +1,11 @@
+
+### [1/2] arm=g26u_c0 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_p3_gemma_unsloth2.json --sequence g26u_c0 --tag p3_gemma_unsloth2__00_g26u_c0 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26u_c0 -> [('prose', 23.5), ('code', 32.5), ('long3k', 37.6)]
+
+### [2/2] arm=g26u_c3072 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_p3_gemma_unsloth2.json --sequence g26u_c3072 --tag p3_gemma_unsloth2__01_g26u_c3072 --prompts prose,code,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: g26u_c3072 -> [('prose', 72.5), ('code', 77.2), ('long3k', 49.2)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\p3_gemma_unsloth2_merged.json
+GU2_EXIT=0

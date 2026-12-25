@@ -1,0 +1,8 @@
+0.00.462.527 I srv  llama_server: initializing ...
+0.00.462.548 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.463.343 I srv  init_listene: The UI is disabled
+0.00.463.352 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.463.520 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.491.776 I srv    load_model: loading model 'C:\Users\abhay\Downloads\llm-inference\work\models\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf'
+0.03.617.294 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.49.023.648 I cmn          init: llama threadpool init, n_threads = 8

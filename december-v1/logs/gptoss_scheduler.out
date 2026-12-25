@@ -1,0 +1,51 @@
+
+### [1/6] arm=gptoss_cpu attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_gptoss.json --sequence gptoss_cpu --tag gptoss__00_gptoss_cpu --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gptoss_cpu -> [('prose', 20.4), ('long3k', 20.9)]
+
+### [2/6] arm=gptoss_ncmoe12 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_gptoss.json --sequence gptoss_ncmoe12 --tag gptoss__01_gptoss_ncmoe12 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gptoss_ncmoe12 -> [('prose', 32.6), ('long3k', 35.2)]
+
+### [3/6] arm=gptoss_cpu_eagle3 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_gptoss.json --sequence gptoss_cpu_eagle3 --tag gptoss__02_gptoss_cpu_eagle3 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gptoss_cpu_eagle3 -> [('prose', 13.6), ('long3k', 15.7)]
+
+### [4/6] arm=gptoss_ncmoe12_eagle3 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_gptoss.json --sequence gptoss_ncmoe12_eagle3 --tag gptoss__03_gptoss_ncmoe12_eagle3 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gptoss_ncmoe12_eagle3 -> [('prose', 25.8), ('long3k', 27.0)]
+
+### [5/6] arm=gptoss_ncmoe16 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_gptoss.json --sequence gptoss_ncmoe16 --tag gptoss__04_gptoss_ncmoe16 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  contaminated/failed result for gptoss_ncmoe16
+
+=== arm=gptoss_ncmoe16 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 --n-cpu-moe 16
+  !! external Ollama runner detected -- aborting arm
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\gptoss__04_gptoss_ncmoe16.json
+
+
+### [5/6] arm=gptoss_ncmoe16 attempt=2: waiting for clean GPU window
+  unloading idle Ollama model qwen2.5:3b
+  unloading idle Ollama model llama3.2:1b
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_gptoss.json --sequence gptoss_ncmoe16 --tag gptoss__04_gptoss_ncmoe16 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  contaminated/failed result for gptoss_ncmoe16
+
+=== arm=gptoss_ncmoe16 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 --n-cpu-moe 16
+  [gptoss_ncmoe16] prose rep0 decode=30.64 tok/s prefill=48.3 tok/s prompt_n=113 pred_n=128 chars=337 vram=5613.0 temp=56.0
+  !! external Ollama runner detected -- aborting arm
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\gptoss__04_gptoss_ncmoe16.json
+
+
+### [5/6] arm=gptoss_ncmoe16 attempt=3: waiting for clean GPU window
+  unloading idle Ollama model qwen2.5:3b
+  unloading idle Ollama model llama3.2:1b
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_gptoss.json --sequence gptoss_ncmoe16 --tag gptoss__04_gptoss_ncmoe16 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gptoss_ncmoe16 -> [('prose', 29.5), ('long3k', 28.1)]
+
+### [6/6] arm=gptoss_cpu_q8kv_eagle3 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_gptoss.json --sequence gptoss_cpu_q8kv_eagle3 --tag gptoss__05_gptoss_cpu_q8kv_eagle3 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: gptoss_cpu_q8kv_eagle3 -> [('prose', 14.3), ('long3k', 11.5)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\gptoss_merged.json

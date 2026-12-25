@@ -1,0 +1,18 @@
+
+### [1/4] arm=u_fit_auto2 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4c.json --sequence u_fit_auto2 --tag phase2_h4c_unsloth_fit__00_u_fit_auto2 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: u_fit_auto2 -> [('prose', 56.4), ('long3k', 40.3)]
+
+### [2/4] arm=q4_b13689 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4c.json --sequence q4_b13689 --tag phase2_h4c_unsloth_fit__01_q4_b13689 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_b13689 -> [('prose', 57.0), ('long3k', 46.1)]
+
+### [3/4] arm=u_base_opt attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4c.json --sequence u_base_opt --tag phase2_h4c_unsloth_fit__02_u_base_opt --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: u_base_opt -> [('prose', 58.9), ('long3k', 41.7)]
+
+### [4/4] arm=q4_b13689 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h4c.json --sequence q4_b13689 --tag phase2_h4c_unsloth_fit__03_q4_b13689 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_b13689 -> [('prose', 55.2), ('long3k', 41.6)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h4c_unsloth_fit_merged.json

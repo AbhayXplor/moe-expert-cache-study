@@ -1,0 +1,51 @@
+{
+  "qwen35_ub512": {
+    "model": "models/Qwen3.5-9B-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "qwen35_ub4096": {
+    "model": "models/Qwen3.5-9B-Q4_K_M.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "4096", "-ub", "4096"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "gemma4_base": {
+    "model": "models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "gemma4_mtp4": {
+    "model": "models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512",
+             "-md", "models/mtp-gemma-4-12B-it.gguf", "--spec-type", "draft-mtp",
+             "--spec-draft-n-max", "4"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "gemma4_mtp6": {
+    "model": "models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512",
+             "-md", "models/mtp-gemma-4-12B-it.gguf", "--spec-type", "draft-mtp",
+             "--spec-draft-n-max", "6"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "gemma4_mtp4_q8kv": {
+    "model": "models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512",
+             "-md", "models/mtp-gemma-4-12B-it.gguf", "--spec-type", "draft-mtp",
+             "--spec-draft-n-max", "4", "-ctk", "q8_0", "-ctv", "q8_0"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  },
+  "gemma4_base_q8kv": {
+    "model": "models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+    "ctx": 32768,
+    "args": ["-fa", "on", "-np", "1", "-b", "2048", "-ub", "512",
+             "-ctk", "q8_0", "-ctv", "q8_0"],
+    "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+  }
+}

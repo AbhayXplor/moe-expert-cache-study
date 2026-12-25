@@ -1,0 +1,16 @@
+
+=== quality model=gemma26_unsloth: waiting for clean GPU window
+=== quality model=gemma26_unsloth
+  math_train: FAIL (64 chars)
+  logic_boxes: PASS (56 chars)
+  code_topk: PASS (309 chars)
+  code_intervals: PASS (593 chars)
+  json_format: PASS (644 chars)
+  instruction_exact: PASS (16 chars)
+  needle: PASS (14 chars)
+  bat_ball: PASS (1 chars)
+  tcp_ip: PASS (122 chars)
+  tool_call: PASS (0 chars)
+
+wrote bench/runs/p3_quality_gemma_unsloth.json
+GQ_EXIT=0

@@ -1,0 +1,18 @@
+
+### [1/8] arm=q4_pin_c3072_s090_mtp2_t8 attempt=1: waiting for clean GPU window
+  unloading idle Ollama model qwen2.5:3b
+  unloading idle Ollama model qwen2.5:0.5b
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_pinned.json --sequence q4_pin_c3072_s090_mtp2_t8 --tag qwen4_pinned__00_q4_pin_c3072_s090_mtp2_t8 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  contaminated/failed result for q4_pin_c3072_s090_mtp2_t8
+
+=== arm=q4_pin_c3072_s090_mtp2_t8 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -lm none -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2
+  !! RAM 55.0 GB > ceiling 55 -- killing
+  LOAD FAILED
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_pinned__00_q4_pin_c3072_s090_mtp2_t8.json
+
+
+### [1/8] arm=q4_pin_c3072_s090_mtp2_t8 attempt=2: waiting for clean GPU window
+  unloading idle Ollama model qwen2.5:3b
+  unloading idle Ollama model qwen2.5:0.5b
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_pinned.json --sequence q4_pin_c3072_s090_mtp2_t8 --tag qwen4_pinned__00_q4_pin_c3072_s090_mtp2_t8 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe

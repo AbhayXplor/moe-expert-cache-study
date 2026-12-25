@@ -1,0 +1,27 @@
+
+=== arm=cache2304_share085_mtp2 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU --moe-cache-mib 2304 --moe-cache-cpu-share 0.85 --spec-type draft-mtp --spec-draft-n-max 2 -ctk q8_0 -ctv q8_0
+  [cache2304_share085_mtp2] warmup 320 tok decode=28.38 tok/s
+  [cache2304_share085_mtp2] prose rep0 decode=31.71 tok/s prefill=39.4 tok/s prompt_n=71 pred_n=128 chars=436 vram=5837.0 temp=60.0
+  [cache2304_share085_mtp2] long3k rep0 decode=25.59 tok/s prefill=352.7 tok/s prompt_n=4838 pred_n=15 chars=84 vram=5891.0 temp=61.0
+
+=== arm=cache2304_share095_mtp2 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU --moe-cache-mib 2304 --moe-cache-cpu-share 0.95 --spec-type draft-mtp --spec-draft-n-max 2 -ctk q8_0 -ctv q8_0
+  [cache2304_share095_mtp2] warmup 320 tok decode=24.69 tok/s
+  [cache2304_share095_mtp2] prose rep0 decode=26.06 tok/s prefill=39.0 tok/s prompt_n=71 pred_n=128 chars=439 vram=5833.0 temp=60.0
+  [cache2304_share095_mtp2] long3k rep0 decode=25.82 tok/s prefill=349.8 tok/s prompt_n=4838 pred_n=15 chars=84 vram=5889.0 temp=62.0
+
+=== arm=cache2304_share000_mtp2 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU --moe-cache-mib 2304 --moe-cache-cpu-share 0 --spec-type draft-mtp --spec-draft-n-max 2 -ctk q8_0 -ctv q8_0
+  [cache2304_share000_mtp2] warmup 320 tok decode=23.87 tok/s
+  [cache2304_share000_mtp2] prose rep0 decode=24.5 tok/s prefill=36.4 tok/s prompt_n=71 pred_n=128 chars=481 vram=5801.0 temp=63.0
+  [cache2304_share000_mtp2] long3k rep0 decode=18.92 tok/s prefill=352.8 tok/s prompt_n=4838 pred_n=15 chars=84 vram=5859.0 temp=63.0
+
+=== arm=cache2304_share085_mtp1 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU --moe-cache-mib 2304 --moe-cache-cpu-share 0.85 --spec-type draft-mtp --spec-draft-n-max 1 -ctk q8_0 -ctv q8_0
+  [cache2304_share085_mtp1] warmup 320 tok decode=27.58 tok/s
+  [cache2304_share085_mtp1] prose rep0 decode=29.73 tok/s prefill=39.3 tok/s prompt_n=71 pred_n=128 chars=472 vram=5817.0 temp=62.0
+  [cache2304_share085_mtp1] long3k rep0 decode=26.44 tok/s prefill=350.5 tok/s prompt_n=4838 pred_n=15 chars=84 vram=5875.0 temp=63.0
+
+=== arm=cache3072_share090_mtp2 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 12 -ot exps=CPU,per_layer_token_embd=CPU --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2 -ctk q8_0 -ctv q8_0
+  [cache3072_share090_mtp2] warmup 320 tok decode=28.31 tok/s
+  [cache3072_share090_mtp2] prose rep0 decode=36.68 tok/s prefill=40.7 tok/s prompt_n=71 pred_n=128 chars=419 vram=6601.0 temp=62.0
+  [cache3072_share090_mtp2] long3k rep0 decode=26.56 tok/s prefill=355.7 tok/s prompt_n=4838 pred_n=15 chars=84 vram=6655.0 temp=64.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_tune_smoke.json

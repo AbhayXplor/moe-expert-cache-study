@@ -1,0 +1,74 @@
+{
+  "p3_base": {
+    "config": "phase3/strata/config_p3_base.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_perlayer": {
+    "config": "phase3/strata/config_p3_perlayer.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_plemmap": {
+    "config": "phase3/strata/config_p3_plemmap.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_headalias": {
+    "config": "phase3/strata/config_p3_headalias.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_spec4": {
+    "config": "phase3/strata/config_p3_spec4.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_spec8": {
+    "config": "phase3/strata/config_p3_spec8.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_poolw9": {
+    "config": "phase3/strata/config_p3_poolw9.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_poolauto": {
+    "config": "phase3/strata/config_p3_poolauto.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "p3_speccost": {
+    "config": "phase3/strata/config_p3_speccost.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  }
+}

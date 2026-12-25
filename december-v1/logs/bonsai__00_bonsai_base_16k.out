@@ -1,0 +1,6 @@
+
+=== arm=bonsai_base_16k port=8100 args=-fa on -np 1 -b 512 -ub 128 -t 10 -ctk q8_0 -ctv q8_0
+  [bonsai_base_16k] prose rep0 decode=33.65 tok/s prefill=200.6 tok/s prompt_n=60 pred_n=128 chars=551 vram=6449.0 temp=61.0
+  [bonsai_base_16k] long3k rep0 decode=32.4 tok/s prefill=581.6 tok/s prompt_n=4827 pred_n=8 chars=39 vram=6577.0 temp=65.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\bonsai__00_bonsai_base_16k.json

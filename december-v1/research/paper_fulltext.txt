@@ -1,0 +1,1826 @@
+When Does Expert-Weight Caching Help? A
+Controlled Study of the Mixture-of-Experts Weight
+Cache in llama.cpp on Consumer Hardware
+Abhay Jithendra
+Birla Institute of Technology and Science, Pilani – Dubai Campus
+Correspondence: abhay.jithendra@proton.me. All raw measurement artifacts, derived-number verification scripts, and
+reproduction commands are available at https://github.com/AbhayXplor/moe-expert-cache-study (see Data and Code
+Availability).
+October 17, 2026
+Abstract
+Device-memory caches for mixture-of-experts (MoE) expert weights have recently landed in
+mainstream local-inference runtimes: llama.cpp now exposes a VRAM pool (--moe-cache-mib) that
+keeps the most frequently routed expert weights resident on the graphics card while the remainder
+remain in host RAM. Public reports of this feature are uniformly positive. We report a three-phase
+controlled study on a single 8 GB laptop GPU (RTX 4060) that measured the feature on five routed
+MoEs and corrected itself twice on the way. Phase I found that enabling the cache on a 35B-parameter,
+256-expert MoE reduced decode throughput by 64%, while a router-pruned 133-expert variant of the
+same model accelerated by up to 216%, and proposed that the sign is predicted by coverage - pool size
+divided by expert-weight bytes. Phase II falsified that rule with a third, unrelated model
+(granite-3.0-1B): at 37-43% coverage one model gains 104% and another loses 88%, and the negative
+result replicates at -95%. The replacement is a two-term ratio - miss cost over baseline token cost, r =
+Tx/Tbase - whose break-even coverage is predicted by c* = (r-1)/r; five models support the level of this
+prediction, though a rank inversion between two of them stops it being a law. Phase III measured full
+crossings on three small MoEs, resolved an apparent mid-range instability as a between-session effect
+(cached-arm spreads up to 6.4× across sessions against 1.01-1.06× within one), and re-measured the
+host-device link: it down-trains when idle, peaks at 6.09 GB/s under load - 2.17× the phase-I figure - and
+slows 12.6× under compute contention, so the limiter is the copy path, not link negotiation, and pinned
+memory buys only 1.2%. The robust endpoints stand on every model: small pools lose catastrophically
+(-63% 
+to 
+-94%), 
+full 
+residency 
+wins 
+large 
+(+78% 
+to 
++208%).
+https://github.com/AbhayXplor/moe-expert-cache-study hosts the full protocol, raw artifacts, and a
+machine-verified number check.
+Keywords: mixture-of-experts; expert-weight caching; VRAM offloading; local LLM inference;
+break-even analysis; llama.cpp
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 2
+1. Introduction
+Sparse mixture-of-experts (MoE) architectures have become the dominant route to large-model quality on
+hardware that cannot afford a dense model of comparable capability [1]-[4]. Sparsity buys capacity per unit of
+compute but not per unit of memory: the router activates only a few experts per token per layer, yet every expert
+must be stored, and expert tensors dominate the parameter count. In the 35B-total/3B-active model examined
+here, expert weights account for 88.5% of the model file. On the 8 GB consumer cards that define the low end of
+local inference this creates a structural mismatch: the model is far larger than VRAM, so runtimes keep most
+expert weights in system RAM and shuttle data across the PCIe host-to-device link during generation.
+Mainline llama.cpp [5] recently gained a direct attack on this bottleneck: a device-resident cache for expert
+weights, exposed as --moe-cache-mib in release b11537 (9 October 2026) [6] [7]. The design descends from a
+two-tier GPU+RAM proposal [6] and an independent community RFC [8], and its public reception has been
+uniformly positive: +26% on a Vulkan card [9], +84% on an RTX 4090 [8], roughly 2× on a workstation GPU
+[12], and 1.72-2.07× reported for Qwen3.6-35B-A3B with 8 GB of VRAM [13] - the same model class and the
+same VRAM budget examined in this study.
+We measured the feature on a single 8 GB laptop and obtained the opposite sign. On the full 256-expert model,
+enabling the cache reduced decode throughput by 64% at a 2 GiB pool, an outcome reproduced twice under
+interleaved A/B/A/B execution. On a router-pruned 133-expert variant of the same model, the same flag
+accelerated decode by up to 216%. Phase I organised this contrast with a single dimensionless quantity - pool size
+divided by expert-weight bytes, which we call coverage - and proposed break-even near one third. That proposal
+was then tested to destruction: two further phases added three unrelated models, and the coverage-only rule did
+not survive contact with them. What replaced it is a two-term ratio between the cost of a cache miss and the cost
+of a baseline token, which fits all five models at the level of the break-even point, though not yet their ordering.
+The path to these numbers is itself a contribution, because most published local-LLM speed comparisons are
+single-shot and therefore thermally confounded. We caught exactly that failure mode in our own records:
+identical binary, model, and flags measured 31.25 and 31.87 tok/s between 00:27 and 03:28, and 28.57 and 26.38
+tok/s at midday; an earlier cross-binary comparison showed a 42% "improvement" that evaporated under a
+back-to-back control. The protocol adopted here - interleaved arms, repeated generations, recorded provenance,
+a RAM watchdog, and a machine-verified number check - is described in Section 3 and released with the raw
+artifacts.
+This paper makes six contributions. First, a controlled negative result that replicates: the expert cache is strongly
+harmful on a wide-expert 35B MoE (-64%, Section 4.1) and worse (-95% at 9.2% coverage) on an unrelated 1B
+MoE whose 0.68 GB expert footprint an 8 GB card could easily have held (Section 6.2). Second, a controlled
+positive result: the cache is strongly beneficial at high coverage (+216% on the pruned 35B variant, Section 4.2;
++78% to +208% at or near full residency on three small MoEs, Section 7.2). Third, a falsification and
+replacement: the phase-I coverage-only rule is broken by design - at 37-43% coverage two models land on
+opposite signs (Section 6.3) - and the sign is better predicted by the ratio r = Tx/Tbase of miss cost to baseline
+token cost, with break-even near c* = (r-1)/r, supported at the level on five models but inverted in rank for one
+pair (Sections 6.4 and 7.4). Fourth, a corrected link measurement: the PCIe link down-trains when idle and was
+under-read by 2.17×; it spans two regimes 12.6× apart under contention, pinned memory buys only +1.2%, and
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 3
+the limiter is the copy path rather than the negotiated width (Section 5.2). Fifth, a reproducibility finding: cached
+mid-range arms reproduce to 1.01-1.06× within an interleaved session but span up to 6.4× across sessions, while
+the baseline moves 27% (Section 7.3). Sixth, evidence that an adaptive pool outperforms static layer placement
+while using less VRAM (Section 4.4), together with an output-exactness analysis (Section 4.6). Section 9
+catalogues every threat to validity we identified, and Section 10 specifies the experiments that remain.
+We emphasise scope at the outset. All measurements come from one machine, one GPU, one operating system,
+and one llama.cpp build; five models spread across three phases change the model axis but not that bound. The
+study is therefore an empirical counterexample plus a rule under calibration, not a mechanism paper - and it is
+deliberately a self-correcting one: the phase-I rule, the phase-I link figure, and the phase-II instability reading are
+each superseded by a later phase of the same protocol, and we leave the corrections visible in the text rather than
+rewriting history. We believe this is exactly the kind of evidence the public record currently lacks: to the best of
+our knowledge, no source reports a measured loss or a break-even threshold for this feature (Section 2.5), even
+though the feature now ships in official binaries that local users enable by default.
+2. Background and Related Work
+2.1 MoE inference and the consumer memory wall
+MoE transformers replace the dense feed-forward block with a router that selects k of E experts per token per
+layer [1]-[4]. At batch-one decode - the regime that matters for interactive local use - a token touches only top-8
+of 256 experts per layer, which for the full model examined here amounts to 611.5 MB of expert weights per
+token. All 256 experts must nevertheless be stored somewhere, and in quantized GGUF distributions expert
+tensors dominate the file. The result is a three-tier memory hierarchy in which each tier differs from the next by
+more than an order of magnitude in bandwidth.
+The hardware measured here illustrates the hierarchy concretely. The RTX 4060 Laptop GPU delivers
+approximately 240 GB/s of VRAM bandwidth; dual-channel DDR5-4800 delivers 21-40 GB/s effective (41.7
+GB/s fitted from a real end-to-end partial-offload run); and the host-to-device link measured 2.80 GB/s in phase
+I (Section 3.1) - a figure phase II re-measured at 6.09 GB/s after showing the phase-I probe had caught the link
+in an idle-trained state (Section 5.2). Any design that must move expert weights across that link on a per-token
+basis pays a rate at least three times below RAM bandwidth and roughly forty times below VRAM. This
+asymmetry is the background against which the expert-weight cache must be judged: the cache converts a
+fraction of per-token link traffic into pool hits, but only if the pool is large enough for the routing distribution at
+hand.
+2.2 The expert-weight cache in llama.cpp
+The feature under study descends from issue #20757, "Two-tier GPU+RAM expert cache for MoE offload",
+opened in March 2026 and completed in April 2026 [6]; the implementation landed in the CUDA backend as
+commit cd9a2bd in May 2026 [7] and ships in official prebuilt binaries as --moe-cache-mib (environment
+variable LLAMA_ARG_MOE_CACHE_MIB) as of b11537, dated 9 October 2026. The runtime keeps a device-resident
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 4
+pool of expert weights, sized in MiB, and moves individual experts between host memory and the pool as routing
+demands; the pool competes for VRAM with weights and KV cache.
+Two design notes from the upstream record matter here. First, the originator's proof of concept (RTX PRO
+2000, 8 GB, GPT-OSS-120B) reported decode rising from 1.9-2.5 to 12-14 tok/s at a 98-100% measured hit
+rate, against 0.5-1 tok/s for pure CPU offload [6]. Second, the independent RFC discussion #28248 [8] states
+explicitly that a pool the size of top-k is the worst case - every access misses, so the bookkeeping is paid and
+nothing is gained, measurably slower than no cache at all - and recommends pools of 2-4× top-k. The RFC's own
+benchmark (+84% at 64 slots on an RTX 4090 24 GB, perplexity unchanged within error: 3.3096 ± 0.053 versus
+3.3262 ± 0.053) is conditional on exactly the kind of VRAM surplus that the 8 GB laptop studied here does not
+have.
+2.3 Community reports
+Beyond the upstream threads, several independent reports describe gains, each conditional on a machine but with
+the conditions implicit rather than stated. A Vulkan user [9] reports +26% decode (27.9 to 35.1 tok/s) on an RX
+9070 XT 16 GB with Gemma 4 26B-A4B, with hit rate 47% at 100 prompt tokens rising to 67% at 500+,
+perplexity unchanged within error, and - importantly for Section 5 - traces the mechanism to the synchronous
+non-pinned upload path. An offline LFU simulation [10] found that 88 of 256 experts per layer (34% of expert
+bytes, 11.24 GiB) must be resident to reach a 98.84% hit rate on Qwen3-30B-A3B Q4_K_M, and that expert
+storage forms 3 contiguous ranges per (layer, expert), so layout is not the obstacle.
+A single-RTX-5090 report [11] documents that free VRAM is an absolute cliff (858 MiB free: -1%; 775 MiB
+free: -11% decode and 2.3× time-to-first-token) and that models with flat routing gained only +2% to +5-12%;
+the same report measures DeepSeek-V4-Flash routing entropy at 6.3-7.9 of 8.0 bits, meaning 90% of activation
+mass requires 5,854 of 11,008 experts (~72 GiB at Q4) - unreachable on one card - and observes that perplexity
+is not the acceptance test, since argmax moved on about 2% of code tokens and 6% of prose tokens. A
+second-hand summary [12] describes a host-offloaded LRU cache lifting Qwen MoE decode from roughly 8 to
+19 tok/s across two Vulkan cards. Finally, a PR in this space reports, on Qwen3.6-35B-A3B with 8 GB VRAM,
+1.72× (Q2_M) to 2.07× (Q5_K_P) [13] - the claim our negative result directly contradicts.
+2.4 Related-but-different lines
+Expert streaming from SSD rather than RAM has been explored repeatedly: discussion #27149 reports a 36×
+reduction in per-expert page faults from expert-contiguous re-layout and 4.45 tok/s at 100% expert residency on
+an M1 Pro 16 GB [14]; the Guanaco Metal LRU pager reached 13 tok/s on the same hardware class [15]; and
+two pull requests propose a GPU-resident LRU cache (#27861 [16]) and O_DIRECT streaming (#25294 [17]),
+while three earlier efforts (#21614, #21620, #24524) were closed for scope. In the research literature,
+RapidMoE splits expert weights at bit level across GPU and CPU and claims 3.5× decode and 2.1× prefill [18];
+DynaExq measures that prefill activates 47-97% of experts versus 1.9-9% at batch-one decode, and that the
+top-10 hottest experts are disjoint across text, math, and code - a direct warning for any statically tuned hot set
+[19]; REAP provides the router-guided pruning used by the pruned model here [20]; and FreeToken places
+host-RAM experts behind a VRAM LRU in a Linux/CUDA-13 stack that is not runnable on our machine [21].
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 5
+2.5 The gap
+Across all of the above, reports are conditional on a machine, but the conditions are rarely quantified, and no
+source we found reports a measured loss or a break-even threshold for the shipped feature. The public record
+therefore reads as "the cache helps", while the condition that decides when it helps is left implicit. This study
+occupies that gap with three elements: a controlled negative result on the exact model class used in a public
+1.72-2.07× claim [13], replicated on four further models; a two-term ratio rule (miss cost over baseline token
+cost) that predicts which side of break-even a given machine/model pair lands on; and a fully exposed
+measurement protocol whose every quoted number is machine-checked against raw run artifacts.
+3. Methodology
+3.1 Hardware and environment
+Table 1 summarises the hardware and software environment of the study machine; the PCIe row is the
+load-bearing entry and is discussed below.
+Table 1. Hardware and software environment of the study machine.
+Item
+Value
+GPU
+NVIDIA RTX 4060 Laptop, 8188 MiB VRAM, sm_89, 24 SMs
+Driver
+566.14 (CUDA 12.7), WDDM
+PCIe link (measured)
+2.80 GB/s phase-I single-shot reading, later shown to be an idle-trained state; re-measured 6.09
+GB/s peak (Section 5.2); chip advertises pcie.link.gen.max=4, width.max=8
+VRAM bandwidth (measured)
+~240 GB/s
+System RAM
+2×32 GB DDR5-4800, 63.71 GiB total, 25-28 GiB baseline in use
+RAM bandwidth
+~21-40 GB/s effective; 41.7 GB/s fitted from an end-to-end partial-offload run
+Disk
+NVMe, ~420 GB free
+OS / toolchain
+Windows; no Developer Mode (no symlinks); no C/C++ compiler; no CUDA toolkit
+llama.cpp builds
+Ollama-derived 0.5.0-dev (commit 6f767fe96; no cache flag); official b11537 prebuilt CUDA
+(has the flag)
+Session drift
+±10-20% between sessions on identical configurations
+The load-bearing environmental fact is the PCIe link. Phase I read it once, at what turned out to be an
+idle-trained link state, and recorded 2.80 GB/s against a Gen4 x8 chip capability - a 5-9× gap we could not
+explain and flagged as threat F3. Phase II instrumented the link properly (Section 5.2): it down-trains to Gen1 x4
+at idle and trains to Gen4 x4 under load, and its copy path delivers 6.09 GB/s in the light regime but 0.48 GB/s
+while dense matmuls saturate VRAM - a 12.6× contention penalty. The phase-I figure was thus neither wrong
+nor right but a draw from between two stable states, and the discrepancy it left behind is resolved. Section 5
+shows what this does to the mechanism arithmetic; Section 9 carries the corresponding threats (F3, N4).
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 6
+Two server binaries coexist on the machine: an Ollama-derived 0.5.0-dev build (commit 6f767fe96) without the
+cache flag, and the official b11537 prebuilt CUDA build with it. The first served as a negative control of an
+unwelcome kind: our initial sweep ran against the wrong binary, produced a null result for the flag, and had to be
+invalidated - a provenance failure we now prevent by recording the server binary, model path, flags, context,
+batch, VRAM used, peak system RAM, and output hashes inside every artifact. The operating system offers no
+Developer Mode, C/C++ compiler, or CUDA toolkit, which constrained what could be rebuilt or instrumented
+during the study.
+3.2 Models and anatomy
+Table 2 reports the anatomy of both models side by side, as read from the GGUF tensor index by a scripted pass
+whose output ships with the artifacts.
+Table 2. Model anatomy, read from the GGUF tensor index. Expert weights are the sum of tensor bytes whose name contains
+"exps"; routers, norms, and shared/dense feed-forward blocks are excluded.
+Property
+Qwen3.6-35B-A3B-UD-Q4_K_M (full)
+Qwen3.6-35B-A3B-REAP-48-v2 (pruned)
+File size
+22,123,538,944 B (20.604 GiB)
+9,415,930,368 B (8.769 GiB)
+Architecture
+qwen35moe, 40 layers, hybrid KV (10 of 40 layers
+carry KV)
+same layout, router-pruned
+Experts per layer / top-k
+256 / 8
+133 / 8 (48% pruned)
+(layer, expert) slots
+10,240
+5,320
+Expert weights
+19.569 GB = 88.5% of file
+7.552 GB = 80.2% of file
+Per expert × layer
+1.822 MiB
+1.354 MiB
+Per layer, all experts
+466.55 MiB
+180.04 MiB
+Expert bytes per token
+611.5 MB
+454.2 MB
+KV cache
+20.0 KiB/token; 32K context = 0.63 GiB
+identical
+Quantisation mix
+Q4_K 12.08 GB, Q5_K 6.83, Q8_0 2.03, Q6_K 1.08,
+F32 0.11 (5.11 bpw)
+IQ3_S 5.813 GB, Q6_K 1.144, IQ4_XS 1.111,
+Q4_K 0.914, Q5_K 0.311 (3.93 bpw)
+Parameters: 19.174 B total for the pruned variant. An earlier pass quoted the pruned model's expert bytes as 7.70 GB by summing the whole ffn
+group including the router; the exact 7.5516 GB figure is used throughout, as the 2% difference shifts every coverage value by about one point.
+Both models were read from the GGUF tensor index rather than from documentation, using a scripted anatomy
+pass whose output is reproduced in the artifacts. We define expert weights as the sum of tensor bytes whose
+name contains "exps"; routers, norms, and any shared or dense feed-forward blocks are excluded. Under this
+definition the full model carries 19.569 GB of expert weights across 10,240 (layer, expert) slots, and the pruned
+variant carries 7.552 GB across 5,320 slots. Because the router still selects 8 experts per layer, expert bytes per
+token fall only from 611.5 MB to 454.2 MB - a factor of 1.35, not the 2.6 that the slot counts alone would
+suggest.
+The two models differ in exactly two ways, and we flag the resulting confound before presenting any
+comparison: the pruned variant has fewer experts per layer (which halves the pool bytes needed for a given
+coverage) and a cheaper quantisation mix (IQ3_S-dominant at 3.93 bits per weight versus a Q4_K/Q5_K/Q8_0
+mix at 5.11). Coverage and dequantisation cost therefore move together across models; only a requantisation
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 7
+experiment (Section 10, E7) can separate them. Within the full model the same entanglement exists between
+expert bytes and quant cost (threat F6), since the file is a uniform-distribution mix rather than a single format.
+3.3 Measurement protocol
+The protocol exists because the environment punishes naive benchmarking. Identical configurations measured
+31.25 and 31.87 tok/s between 00:27 and 03:28, and 28.57 and 26.38 tok/s at midday - a session-to-session drift
+of 10-20% on the same binary, model, and flags. Worse, one earlier cross-binary comparison showed a 42%
+"regression" that was pure time-of-day and evaporated under a back-to-back control (threat R1). A single-shot
+sweep in this environment would have reported fiction in either direction, which is why the protocol below is
+treated as part of the contribution.
+Five rules govern every comparison that matters. (1) Interleave the arms: A/B/A/B, with each arm a fresh
+server process and a fresh model load; an ordered sweep is never compared against itself. (2) Repeat inside the
+arm: each arm generates for 4 prompts × 2 repetitions, so a single arm reports a mean and a spread over 6-8
+generations. (3) Record provenance in the artifact: server binary, model path, extra flags, context, batch,
+VRAM used, peak system RAM, and output hashes; the invalidated first run of this study failed exactly this rule.
+(4) Enforce a RAM watchdog: a poller kills the server past 52 GiB of 63.7 GiB, so a misconfigured pool cannot
+take the machine down, and a tripped watchdog is recorded as a result rather than an error. (5) Keep a
+machine-verified number check: scripts/verify_doc_numbers.py re-reads every quoted figure from the
+raw run JSON and fails on mismatch (25/25 checks); the derived quantities in this paper were additionally
+re-computed from the raw tables during manuscript preparation and assert-matched before plotting.
+Decode throughput is the server-reported output rate per generation; arm values are arithmetic means; and the
+speed-up ratio divides an arm mean by the interleaved no-pool control mean for the same model (22.16 tok/s for
+the full model, 12.56 for the pruned variant). One outlier (49.14 tok/s in a 5 GiB arm) is reported but excluded
+from means, per the protocol note; three independent repeats of that configuration gave 39.28, 39.40, and 40.26
+tok/s, so the reported mean of 39.65 rests on the tight triplet rather than the outlier.
+3.4 Derived quantities
+Coverage C is the pool size divided by the expert-weight bytes: for the full model, a 2,048 MiB pool covers
+11.0% of 19.569 GB; for the pruned model, a 3,072 MiB pool covers 42.7% of 7.552 GB. The miss fraction f is
+the fraction of expert bytes per token that still crosses the link under the cache; it is not observable in b11537,
+which exposes no cache metric, and is inferred from throughput plus the arithmetic of Section 5. "Speed-up"
+always means decode throughput relative to the same model without the pool at identical context, batch, and
+flags; prefill and time-to-first-token are reported separately where relevant. All derived quantities, their inputs,
+and the assertions tying them to raw artifacts are reproduced by the scripts listed in the Data and Code
+Availability section.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 8
+4. Phase I: Results on the 35B Pair
+4.1 The negative result (C1)
+Table 3 reports the interleaved A/B on the full model.
+Table 3. Full model (Qwen3.6-35B-A3B-UD-Q4_K_M), official b11537, 32K context, thinking off, temperature 0, -ub 512.
+Arms interleaved A/B/A/B; every row is a separate server process and model load.
+Arm
+Pool
+Coverage
+Decode (tok/s)
+VRAM used
+Outcome
+no-pool
+--
+0%
+22.02
+3187 MiB
+baseline
+no-pool (controls)
+--
+0%
+22.16 / 22.29
+3187 MiB
+baseline
+cache
+2048 MiB
+11.0%
+8.03 / 7.97
+5237 MiB
+-64%
+cache
+4096 MiB
+21.9%
+11.91
+7283 MiB
+-46%
+The -64% figure is the ratio of the 2,048 MiB arm mean (8.00 tok/s) to the no-pool control mean (22.16 tok/s); both cache arms and both control
+arms were interleaved in a single session (artifact moe_bench_cache_ab2.json).
+On the full 35B model, the cache is strongly negative. With a 2,048 MiB pool (11.0% coverage), decode fell
+from 22.02 tok/s - with interleaved controls at 22.16 and 22.29 - to 8.03 and 7.97 tok/s in two independent cache
+arms: a 64% loss reproduced twice, with the arms interleaved A/B/A/B so that thermal drift cannot masquerade
+as a treatment effect. A 4,096 MiB pool (21.9% coverage) recovered only part of the loss (11.91 tok/s, -46%),
+and the recovery cost 2.0-4.1 GiB of VRAM. The direction is monotone in pool size - a bigger pool is always less
+bad - but at no measured pool size does the full model reach its no-cache speed. We regard the -64% figure as
+the strongest single number in this study: it is replicated, interleaved, internally verified, and it directly
+contradicts a public 1.72× claim made on the same model class and the same VRAM size [13].
+4.2 The positive result (C2)
+Table 4 reports the pool sweep on the pruned variant, using the same binary and settings as Table 3.
+Table 4. REAP-48-v2 pool sweep, same binary and settings as Table 3. No-pool baseline mean: 12.56 tok/s (arms 12.68 / 12.44).
+Pool
+Pool (GB)
+Coverage
+Decode arms (tok/s)
+Mean
+VRAM
+Outcome
+none
+--
+0%
+12.68 / 12.44
+12.56
+2517 MiB
+baseline
+3072 MiB
+3.22
+42.7%
+25.52 / 25.82
+25.67
+5593 MiB
++104%
+4096 MiB
+4.29
+56.9%
+32.82 / 33.62 / 34.11
+33.52
+6615 MiB
++167%
+4608 MiB
+4.83
+64.0%
+36.10 / 36.68 / 41.40
+38.06
+7129 MiB
++203%
+4864 MiB
+5.10
+67.5%
+36.82 / 37.62 / 37.80 / 38.24
+37.62
+7383 MiB
++199%
+5120 MiB
+5.37
+71.1%
+39.28 / 39.40 / 40.26
+39.65
+7639 MiB
++216%
+A third observation at 3,072 MiB (30.44 tok/s, from an earlier run session than the interleaved pair) is retained in the artifact; including it would
+give 27.26 tok/s (+117%). A single outlier (49.14 tok/s) appeared in one 5,120 MiB arm and is reported but excluded from the mean; three repeats
+of that configuration gave 39.28 / 39.40 / 40.26.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 9
+On the pruned REAP-48-v2 variant, the same flag is strongly positive. The no-cache baseline is 12.56 tok/s; a
+3,072 MiB pool lifts decode to 25.67 tok/s (+104%), a 4,096 MiB pool to 33.52 tok/s (+167%), and a 5,120 MiB
+pool to 39.65 tok/s (+216%). The response rises steeply and then flattens: between 64.0% and 71.1% coverage
+the marginal gain of an extra 512 MiB of pool is only a few percent, and the 4,608 and 4,864 MiB arms overlap
+within variance (38.06 versus 37.62 tok/s). The knee of the curve is therefore bracketed between 22% and 43%
+coverage but not located within that interval; Section 10 (E2) specifies the sweep that would pin it. Each row is a
+separate server process and model load, and the repeat rows are the variance estimate rather than padding.
+4.3 Coverage predicts the sign (C3)
+Pool the two models' points onto one axis - coverage on the horizontal axis, speed-up ratio on the vertical - and
+the sign of the effect organises itself (Figure 1). Both full-model points sit far below the no-change line (0.36×
+and 0.54×); all five pruned-model points sit above it (2.04× to 3.16×). Break-even is bracketed between the last
+negative point (21.9% coverage) and the first positive point (42.7% coverage), and no configuration in the study
+falls inside the bracket.
+Figure 1. The phase-I reading: decode speed-up versus no-cache as a function of expert coverage (pool size ÷ expert-weight bytes)
+for the two 35B variants. Red squares: full 256-expert model (2 GiB and 4 GiB pools). Blue circles: pruned 133-expert
+REAP-48-v2 (3-5 GiB pools, connected as a guide). The shaded band is the break-even interval bracketed by the phase-I data alone,
+and the dotted line marks the one-third rule this phase proposed; both are falsified by phase II (Section 6.3). Point labels give pool
+sizes; the 49.14 tok/s outlier is excluded.
+Table 5 condenses the predictor across all eleven (coverage, speed) points.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 10
+Table 5. The predictor: outcome versus no-pool as a function of coverage, both models, official b11537.
+Model
+Expert bytes
+Pool
+Coverage
+Outcome vs no-pool
+full 35B
+19.569 GB
+2048 MiB (2.15 GB)
+11.0%
+-64% (8.00 vs 22.16)
+full 35B
+19.569 GB
+4096 MiB (4.29 GB)
+21.9%
+-46% (11.91 vs 22.16)
+REAP-48
+7.552 GB
+3072 MiB (3.22 GB)
+42.7%
++104% (25.67 vs 12.56)
+REAP-48
+7.552 GB
+4096 MiB (4.29 GB)
+56.9%
++167% (33.52 vs 12.56)
+REAP-48
+7.552 GB
+5120 MiB (5.37 GB)
+71.1%
++216% (39.65 vs 12.56)
+Break-even lies between 21.9% and 42.7% coverage. Two independent community results point into the same interval: the offline LFU simulation
+of [10] needed 34% of expert bytes resident for a 98.8% hit rate, and the upstream RFC [8] identifies a top-k-sized pool as the worst case.
+Two independent community results point into the same interval: the offline LFU simulation needed 88 of 256
+experts per layer (34% of expert bytes) resident to reach a 98.84% hit rate [10], and the upstream RFC states that
+a pool the size of top-k is the worst case - measurably slower than no cache at all [8]. We therefore state the
+practical rule: enable the cache only if the pool is at least roughly one third of expert-weight bytes. The rule
+has a structural corollary on this machine: one third of the full model's expert bytes is 6.5 GB, on top of the ~3.2
+GiB the model itself already occupies - beyond the reach of an 8 GB card at any useful context. No pool size can
+make the full model faster here; the technique requires a model whose experts are narrow enough. That is
+precisely what router pruning [20] provides, and it explains why the pruned variant benefits so strongly from
+pools that doom the full model.
+This rule was the phase-I headline, and it is stated here as phase I stated it. Phase II then did to it what Section 8
+does to the public claims: it attacked the rule deliberately, with a third model chosen to land inside the bracket. It
+did not survive. Sections 6 and 7 carry that story; the bracket and the one-third line above should be read as the
+phase-I reading, not as the study's conclusion.
+4.4 Adaptive pool versus static layer placement (C5)
+Table 6 compares the adaptive pool against static layer placement on the pruned model; Figure 2 visualises the
+same comparison.
+Table 6. Static layer placement versus the adaptive pool, REAP-48-v2, official b11537.
+Configuration
+Decode (tok/s)
+VRAM used
+VRAM free
+--moe-cache-mib 4096 (adaptive pool)
+33.62 / 32.82
+6615 MiB
+1573 MiB
+--n-cpu-moe 14 (26 layers' experts on GPU)
+27.45 / 29.06
+7303 MiB
+885 MiB
+--n-cpu-moe 16
+26.02 / 28.77
+6959 MiB
+1229 MiB
+--n-cpu-moe 20
+18.18 / 21.04
+6275 MiB
+1913 MiB
+--n-cpu-moe 20 + --moe-cache-mib 1024
+30.34
+7299 MiB
+889 MiB
+The pool-versus-14-layers pair was measured interleaved. The adaptive pool wins by ~17% while using 688 MiB less VRAM; stacking both
+mechanisms is worse than the pool alone because they compete for the same VRAM.
+Before the cache existed, the only lever was static: --n-cpu-moe N fixes which layers' experts live in system
+RAM for the whole run. On the pruned model, the adaptive 4,096 MiB pool beats the best static configuration
+(14 layers on GPU) by roughly 17% (33.22 versus 28.26 tok/s) while using 688 MiB less VRAM, as shown in
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 11
+Figure 2. The reason is intuitive: the pool allocates device memory to hot experts wherever they occur across
+layers, whereas a static split spends device memory on cold layers to satisfy a fixed budget. Stacking the two
+mechanisms is worse than the pool alone (30.34 versus 33.22 tok/s for --n-cpu-moe 20 plus a 1,024 MiB pool):
+they compete for the same VRAM. Deeper static splits degrade monotonically (16 layers: 27.40; 20 layers: 19.61
+tok/s) as more expert compute moves to the CPU.
+Figure 2. Adaptive pool versus static layer placement on REAP-48-v2 (decode throughput; bars annotated with VRAM used). The
+adaptive 4,096 MiB pool dominates every static split and every stacked configuration; the dashed line is the no-cache baseline of
+12.56 tok/s.
+4.5 Composition with prompt batching
+Table 7 shows that the pool composes cleanly with prompt batching.
+Table 7. Composition of the expert pool with the prompt-batch chunk (-ub), REAP-48-v2, ~3.3k-token prefill.
+Configuration
+Decode (tok/s)
+Prefill (tok/s)
+VRAM used
+pool 4096 MiB, -ub 512
+33.62
+470
+6615 MiB
+pool 4096 MiB, -ub 4096
+34.27
+1235
+7573 MiB
+Pool 4,608 MiB combined with -ub 4096 does not fit: ~8.1 GiB required against 8,188 MiB available.
+The cache also composes with an orthogonal and well-known lever: the prompt-batch chunk size. Raising -ub
+from 512 to 4,096 at a 4,096 MiB pool lifted prefill of a ~3.3k-token prompt from 470 to 1,235 tok/s (a 2.6×
+improvement) while decode improved slightly to 34.27 tok/s, at the cost of about 1 GiB of additional VRAM.
+The composition has a hard ceiling on this card: a 4,608 MiB pool with -ub 4096 requires approximately 8.1
+GiB and does not fit in the 8,188 MiB available. Practitioners should therefore treat pool size and prompt batch
+as a joint VRAM budget rather than as independent settings, and runtime guidance could reasonably say so.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 12
+4.6 Output exactness and quality
+Table 8 summarises the output-exactness findings.
+Table 8. Output exactness and quality findings (temperature 0, fixed seed, 3 prompts).
+Question
+Finding
+Does the cache change outputs?
+Yes - all 3 prompts differ from the no-cache arm at temperature 0 with the same seed.
+Why?
+A hit computes the expert on the GPU, a miss on the CPU: different kernels and accumulation
+orders; argmax flips on near-ties.
+Is that acceptable?
+For chat, yes; for byte-reproducible work (regression tests, deterministic evals), no - run with
+--moe-cache-mib 0.
+Is the pruned model as good?
+No. On the same 3 prompts the full model stays correct; REAP-48 misstates a hardware name
+and computes the median where the upper tercile was requested
+(statistics.quantiles(x, 3)[1]).
+How strong is the quality evidence?
+Weak: 3 prompts × 1 sample per model. A smoke test, not a benchmark.
+Both generated answers for all prompts are stored verbatim in the artifacts (quality_reap_vs_full.txt), released at
+https://github.com/AbhayXplor/moe-expert-cache-study.
+Enabling the cache changes generated text. At temperature 0 with a fixed seed, all three quality prompts
+produced outputs that differ from the no-cache arm. The cause is definitional rather than a bug: a hit computes
+the expert on the GPU and a miss on the CPU, so the same token can be produced by different kernels with
+different accumulation orders, and argmax flips on near-ties. This is consistent with the community observation
+that perplexity can sit within error while individual token choices move [11]. For interactive chat the effect is
+immaterial; for byte-reproducible workflows the cache must stay disabled.
+The pruned model itself, independently of the cache, failed the same quality screen: on the same three prompts
+and 400 generated tokens, the full model stayed correct while the pruned variant misstated a hardware name and
+computed a quantile incorrectly, returning the median where the upper tercile was requested. We report this as
+an observation about one third-party prune, not a verdict on router pruning in general; the evidence base is 3
+prompts × 1 sample per model, which is a smoke test rather than a benchmark (threat F5), and Section 10 (E6)
+specifies the 50-100 prompt suite that would make such a claim meaningful.
+5. Mechanism Analysis (C4)
+5.1 The hypothesis and its phase-I arithmetic
+We hypothesise that the cost of a cache miss is one synchronous host-to-device upload of that expert's weights.
+Under that assumption, the per-token miss time is t(f) = Bexp · f / L, where Bexp is the expert bytes per token, f is
+the miss fraction, and L is the link bandwidth - 2.80 GB/s as measured in phase I, a figure Section 5.2
+re-measures and re-frames. The hypothesis is stated with its arithmetic exposed so that it is falsifiable: every
+assumption is visible, and none of the quantities below was fitted beyond the implied miss fractions reported
+after the table.
+Table 9 evaluates the hypothesis arithmetic for both models at several miss fractions.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 13
+Table 9. Predicted per-token miss time and decode throughput as a function of the miss fraction f, from t(f) = Bexp · f / L with L =
+2.80 GB/s, the phase-I link reading.
+f
+Full 35B: ms/token
+Full 35B: tok/s
+REAP-48: ms/token
+REAP-48: tok/s
+1.00
+218.4
+4.58
+162.2
+6.16
+0.55
+120.1
+8.33
+89.2
+11.21
+0.37
+80.8
+12.38
+60.0
+16.66
+0.10
+21.8
+45.79
+16.2
+61.64
+Measured mapping: the full model at 8.00 tok/s implies f = 0.57 and at 11.91 tok/s implies f = 0.38; REAP-48 at 25.67 tok/s implies f = 0.24 and at
+39.65 tok/s implies f = 0.155.
+The measured speeds then imply miss fractions. The full model at 8.00 tok/s (11.0% coverage) implies f = 0.57 -
+roughly half of the expert bytes still crossing the bus - and at 11.91 tok/s (21.9% coverage) implies f = 0.38. The
+pruned model's sweep implies f falling monotonically from 0.24 at 42.7% coverage to 0.155 at 71.1%, which is
+consistent with an LRU pool absorbing an increasing share of traffic as it grows (Figure 3). The relationship is
+monotone and plausible, and it explains why a bigger pool helps the full model without ever reaching break-even:
+even at f = 0.38 the model still pays 80.8 ms per token of link time, which exceeds its entire no-cache compute
+budget.
+Figure 3. The mechanism hypothesis as phase-I arithmetic: predicted decode throughput versus the assumed miss fraction f (curves,
+log scale), with measured throughputs placed at their implied miss fractions (markers), priced at the phase-I link reading of 2.80
+GB/s. By construction the markers lie on the curves; the informative content is the implied f sequence, which falls monotonically
+with coverage for REAP-48 and remains high for the full model. Section 5.3 re-frames these fractions as conditioned on an
+effective decode-time bandwidth, since the re-measured link spans 0.48-6.09 GB/s depending on contention.
+Two observations from outside this machine support the synchrony assumption. An independent Vulkan proof of
+concept [9] found that set_tensor_async for non-pinned host data is fully synchronous in that backend - a
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 14
+staging buffer plus a synchronise per call - and that forcing experts onto the GPU without bypassing that path
+made decode slower (9 versus 28 tok/s). Mmap'd weights, which is what llama.cpp uses, are exactly the
+non-pinned case; our server also prints, on every load, "tensor overrides to CPU are used with mmap enabled -
+consider using --load-mode none for better performance." Neither observation is a measurement of our
+configuration, but both point in the same direction.
+5.2 The link, re-measured
+Phase II turned the one-shot link figure into a script with an artifact (scripts/link_bandwidth.py ->
+experiments/runs/link_bandwidth.json), and the first thing the script revealed is that the link state is not a
+fixed property of the machine. The GPU down-trains to Gen1 x4 at idle - 210 MHz, 2.20 W - and trains to Gen4
+x4 under load, settling through Gen2-3 in between. The phase-I reading of "Gen3 x4" was a transient between
+two stable states, and any single-shot measurement of this link is a coin flip between its floor and its ceiling.
+Table 10 shows the states; the chip's maxima (Gen4 x8) are unchanged.
+Table 10. PCIe link state of the study GPU under three conditions, captured during the phase-II link audit.
+State
+Generation
+Width
+SM clock
+Power
+Utilisation
+Idle
+Gen1
+x4
+210 MHz
+2.20 W
+0%
+Under load
+Gen4
+x4
+1695 MHz
+69.5 W
+100%
+3 s after load stops
+Gen2-3
+x4
+210 MHz
+5.0 W
+0%
+Chip maxima
+Gen4
+x8
+-
+-
+-
+Measured throughput splits into two regimes 12.6× apart, and the split was itself a discovery: the first version of
+the script measured one number, and it was wrong in an instructive way. With no compute load and the link
+trained up, peak pinned host-to-device copy reaches 6.09 GB/s - 2.17× the phase-I figure, reproducible to ±1%
+across 64-512 MiB payloads, and corroborated by two completely independent measurements: the previous
+phase's PyTorch copy test (5.73 pageable / 6.09 pinned) and the effective rate implied by the granite-1B sweep
+itself (182.85 MB per token against a 30.0 ms implied miss time, Section 6.4). Under a dense-matmul load that
+saturates VRAM bandwidth, the same copy manages only 0.48 GB/s (Table 11). A real decode loop sits between
+the regimes, since attention work runs on the GPU while one expert uploads - which is why the light number
+matches the independently inferred effective rate and the heavy one does not.
+Table 11. Peak host-to-device copy bandwidth in the two regimes, pinned versus pageable host memory, phase II.
+Regime
+Pinned
+Pageable
+Note
+Light (no compute load)
+6.09 GB/s
+6.01 GB/s
+the link's own capability
+Heavy (dense matmuls)
+0.48 GB/s
+0.52 GB/s
+12.6× contention penalty
+Because an expert is small - 1.822 MiB on the 35B - it was also fair to worry that per-call behaviour might not
+resemble a bulk copy at all. It mostly does, when the GPU is calm: a single expert upload already reaches 5.2-5.7
+GB/s, isolated versus pipelined calls differ by less than 5%, and a full layer's experts upload at 6.06-6.08 GB/s
+(Table 12). The same audit killed two remedies. Pinned host memory is worth +1.2% over pageable - inside
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 15
+noise - so the pinning suggestion phase I inherited from the Vulkan report is not a fix on this machine. And the
+near-absence of a per-call gap means the asynchronous-upload suggestion is not where the win lies either: the
+upload path itself has almost no headroom left.
+Table 12. Upload cost at the granularity the cache actually uses, measured in isolation (synchronise per call) and pipelined (one
+synchronise at the end), phase II.
+Payload
+Size
+Isolated
+Pipelined
+one 35B expert
+1.822 MiB
+0.345 ms (5.54 GB/s)
+0.336 ms (5.68 GB/s)
+one REAP-48 expert
+1.354 MiB
+0.261 ms (5.44 GB/s)
+0.262 ms (5.42 GB/s)
+one granite-1B expert
+0.910 MiB
+0.184 ms (5.18 GB/s)
+0.173 ms (5.52 GB/s)
+all 35B experts, one layer
+466 MiB
+80.4 ms (6.08 GB/s)
+80.3 ms (6.08 GB/s)
+all REAP-48 experts, one layer
+180 MiB
+31.1 ms (6.06 GB/s)
+31.1 ms (6.07 GB/s)
+5.3 What the re-measurement changes
+Three conclusions move. First, the phase-I "5-9× gap to the ceiling, unexplained" is resolved: it was an idle-time
+reading of a link that was never at Gen3 x4 when it mattered, and the 9.7%-of-ceiling efficiency is a property of
+the platform's copy path, not of the negotiated width - at the moment the 6.09 GB/s reading was taken the link
+sat at Gen2 x4, whose own ceiling is 16 GB/s, so forcing Gen4 x8 would not close the gap and the "negotiation"
+framing is retired entirely. Second, the phase-I implied-miss-fraction arithmetic keeps its shape but changes its
+meaning: the 2.80 GB/s it assumed sits inside the measured light/heavy envelope (0.48-6.09 GB/s), so the
+implied fractions of Figure 3 are best read as conditioned on an effective decode-time bandwidth - what they
+constrain is the product of miss rate and contention, not the miss rate alone. Third, the contended regime supplies
+the physical picture the phase-I mechanism lacked: the cost of a miss is not a constant but a load-sensitive
+quantity, variable by more than an order of magnitude, and a pool whose hit rate is already marginal amplifies
+that into exactly the kind of session-to-session scatter Section 7.3 measures.
+We are equally explicit about what this section does not establish: the actual miss rate, the actual synchronisation
+time, the per-layer cost profile, and whether the cost is the upload, the readback, or both. Everything above is
+arithmetic consistent with measurements, which is weaker than a profile. b11537 exposes no hit-rate metric
+(threat F1), no build environment existed to instrument one, and no second link speed was available to vary the
+bandwidth term (threat F3). Section 10 (E3, E4) specifies the experiments that would convert this hypothesis
+into a result or kill it.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 16
+6. Phase II: A Third Model Breaks the Rule
+Phase I's weakest point (threat R3) was that its two models differ in two ways at once: 133 versus 256 experts,
+and an IQ3_S-heavy versus a Q4_K/Q5_K/Q8_0 quantisation mix. The cheapest way to attack any rule built on
+such a pair is a third model that shares neither property, and phase II added one: granite-3.0-1b-a400m-instruct
+[22], a genuine routed MoE read from its own tensor index exactly the way the 35B was read. Two candidate
+models were rejected at zero download cost by reading GGUF headers before downloading: granite-4.0-h-350m
+and granite-4.0-h-1b are granitehybrid architectures with expert_count = 0 and no expert tensors at all -
+dense/SSM hybrids, not MoEs. A research pass had flagged both as promising; the header check killed them.
+6.1 The third testbed
+Table 13 gives the anatomy of the phase-II testbed, read from its GGUF tensor index.
+Table 13. Anatomy of granite-3.0-1b-a400m-instruct (Q4_K_M), read from the GGUF tensor index by the phase-II scripts; expert
+weights are the sum of tensor bytes whose name contains "exps".
+Property
+Value
+Architecture
+granitemoe
+File on disk
+821,845,024 B (0.765 GiB)
+Expert weights
+731,381,760 B (0.681 GiB) = 89.0% of file, 72 stacked tensors
+Experts
+32 per layer, top-8, 24 layers = 768 (layer, expert) slots
+Per expert × layer
+0.908 MiB
+Per layer (all experts)
+29.06 MiB
+Expert bytes per token
+182.85 MB (top-8 of 32)
+Quantisation
+Q4_K_M - same family as the phase-I testbed
+The model is independent of the 35B in size (0.68 versus 19.6 GB of experts), in expert count (32 versus 256), in
+layer count (24 versus 40), and in measurement cost (ten minutes per sweep, not ninety). What it shares with the
+phase-I pair is only the thing under test: routed experts offloaded to host RAM with -ot exps=CPU, with a
+VRAM pool offered by --moe-cache-mib. Any rule that survives a model this different is a rule about the
+mechanism; any rule it breaks was a rule about two particular models.
+6.2 Replication: the negative result is real, and worse
+The phase-I harness ran unchanged - same script, official b11537 binary, baseline flags (-ot exps=CPU), same
+prompt shape, 192 tokens, -ub 512, 4K context. Table 14 reports the sweep.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 17
+Table 14. granite-1B pool sweep, official b11537, one prompt, 192 tokens (phase II). Percentages are against the first baseline arm
+of the same session.
+Pool
+Coverage
+Decode (tok/s)
+vs baseline
+none (baseline)
+0%
+117.29
+-
+64 MiB
+9.2%
+6.75
+-95%
+128 MiB
+18.4%
+11.07
+-91%
+192 MiB
+27.5%
+20.42
+-84%
+256 MiB
+36.7%
+15.45
+-88%
+384 MiB
+55.1%
+11.98
+-91%
+512 MiB
+73.4%
+125.32
+-3%
+768 MiB
+100%
+229.61
++78%
+none (baseline, repeat)
+0%
+131.05
++1%
+Baseline drift, measured properly this time: across the six cpu-moe arms of this pair of runs (117.29, 131.05, 129.97, 130.58, 138.76, 127.52 tok/s)
+the mean is 129.20 tok/s and the spread 16.6% - reproducing the phase-I 10-20% drift figure on a different model, on a different day, from a
+different code path.
+This replication matters for a specific reason. The phase-I negative result could be dismissed as a statement
+about one model's size: an 8 GB card cannot hold a useful fraction of 19.6 GB of experts, so of course it loses.
+That reading does not survive here. On a 0.68 GB expert footprint in a machine with 8 GB of VRAM - the pool
+is small relative to the card, not relative to the machine's capacity - a 9.2% pool still destroys performance. The
+severity is coverage-driven, and coverage is bounded by the router, not by VRAM. Full residency (+78%) is in
+turn a clean, large win, consistent with the phase-I finding that the technique pays at the top of the curve.
+6.3 The falsification
+Table 15 places the two models' outcomes on one coverage axis; Figure 4 plots all five models the study
+eventually measured.
+Table 15. The falsification experiment: outcomes at comparable coverage across models. The granite-1B percentages are raw
+phase-2 values; the REAP-48 row is the phase-I result.
+Model
+Coverage
+Expert bytes/token
+Outcome vs its own no-pool baseline
+Qwen3.6-35B full
+11.0%
+611.5 MB
+-64%
+Qwen3.6-35B full
+21.9%
+611.5 MB
+-46%
+granite-1B
+36.7%
+182.85 MB
+-88% (also -93%, -64% in other sessions)
+REAP-48
+42.7%
+454.2 MB
++104%
+granite-1B
+55.1%
+182.85 MB
+-41% to -91% (unstable, Section 7.3)
+REAP-48
+56.9%
+454.2 MB
++167%
+granite-1B
+73.4%
+182.85 MB
+-3%
+REAP-48
+71.1%
+454.2 MB
++216%
+granite-1B
+100%
+182.85 MB
++78%
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 18
+Figure 4. Decode speed-up versus expert coverage for all five models measured across the three phases (small models:
+drift-corrected phase-III values, connected as guides; 35B pair: phase-I points). The shaded band marks the falsification region: at
+36.7-42.7% coverage granite-1B loses 88% while REAP-48 gains 104% - the same coverage, opposite signs - so no single coverage
+threshold can predict the sign.
+At 36.7-42.7% coverage the two models have opposite signs. The phase-I claim C3 - the sign is predicted by pool
+size divided by expert bytes, break-even near one third - cannot be stated as it stands. The one-third figure was
+never a threshold; it was the midpoint of a gap in the phase-I data, and the point a third model lands inside that
+gap changes the answer. This is a correction, not an addition, and it is the most valuable thing phase II produced:
+a rule that survives a deliberate attempt to break it is worth more than a rule that was never tested. The attack
+cost one ten-minute run.
+6.4 A two-term break-even model
+If coverage is not the whole story, what is? The measurements suggest the sign depends on how expensive a miss
+is relative to how slow the baseline already is. Stated once, precisely: a miss costs one upload of the token's
+expert bytes, Tx = Bexp/L; a baseline token costs Tbase = 1/rate; the predictor is their ratio r = Tx/Tbase. If a hit
+saves the whole baseline token time (an upper bound) and a miss adds one full upload, break-even solves to c* =
+Tx/(Tx + Tbase) = r/(1+r), which we call form A. A second reading - the cache pays for itself once a full miss
+costs more than a token costs today - gives c* = (r-1)/r, form B. Coverage is where a model sits on the axis; r is
+which side of break-even it is on. Both terms are measurable before any sweep: expert bytes come from the
+GGUF header, and the baseline is one benchmark.
+Table 16 evaluates both forms for the three models phase II had, using the re-measured 6.09 GB/s link.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 19
+Table 16. The two-term predictor evaluated for the three phase-II models, with the measured 6.09 GB/s link and each model's own
+baseline.
+Model
+B/token
+Tx (ms)
+T_base (ms)
+r
+Form A
+Form B
+Measured break-even
+granite-1B
+182.9 MB
+30.0
+7.7
+3.88
+79.5%
+74.3%
+55.1-73.4%
+full 35B
+611.5 MB
+100.4
+45.1
+2.23
+69.0%
+55.1%
+never (ceiling 21.9%)
+REAP-48
+454.2 MB
+74.6
+79.6
+0.94
+48.4%
+< 0%
+already positive at 42.7%
+The honest version of the fit: the ratio gets the ordering right (granite hardest, REAP easiest) and puts every
+model in the correct region of the axis, but form A does not land inside the measured bracket - it over-predicts
+by 6-15 points, one-directionally, wherever it can be checked. That bias is what one would expect if Tx is
+systematically overestimated because some real misses cost less than a full dedicated upload: they coalesce, or
+overlap with compute. At phase II the two forms could not be separated - form B fitted the granite bracket better
+but implied the cache should win at any coverage when r < 1, which the granite 9.2% point contradicted in the
+other direction. Distinguishing them was the single highest-value open experiment, and phase III ran it: Section
+7.4 resolves the question in favour of form B. Two published rules survive unchanged in spirit under either form:
+the upstream advice that a top-k-sized pool is the worst case, and the community's 2-4× top-k recommendation -
+both are consistent with the r ≈ 1 framing, because top-k-sized pools sit at trivially low coverage.
+7. Phase III: Three Small MoEs and the Middle of the Curve
+Phase III was designed to close the three worst threats phase II left open: N1 (which functional form), N3
+(whether the mid-range reproduces), and N6 (one-sample points). It put the same harness on three small routed
+MoEs spanning the bytes-per-token axis, ran every sweep ascending and then descending in pool size so a
+measurement-order effect cannot masquerade as physics, and corrected every percentage against a baseline
+interpolated at each arm's own position in the run order. It closed two of the three threats, resolved the functional
+form, and produced one result that stops the predictor being a law.
+7.1 Three testbeds
+Table 17 summarises the three phase-III testbeds; all are public GGUFs verified as routed MoEs by reading the
+tensor index, not by trusting a model card.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 20
+Table 17. The three phase-III testbeds (all Q4_K_M). granite-1B is shared with phase II; its curve is restated with drift correction in
+Table 20.
+granite-3.0-1b-a400m
+granite-3.0-3b-a800m
+OLMoE-1B-7B-0924
+Architecture
+granitemoe
+granitemoe
+olmoe
+Layers × experts (top-k)
+24 × 32 (8)
+32 × 40 (8)
+16 × 64 (8)
+(layer, expert) slots
+768
+1280
+1024
+File on disk
+821,845,024 B
+2,059,356,000 B
+4,213,512,672 B
+Expert weights
+0.681 GiB (89.0%)
+1.703 GiB (88.8%)
+3.633 GiB (92.6%)
+Per expert × layer
+0.908 MiB
+1.362 MiB
+3.633 MiB
+Expert bytes / token
+182.85 MB
+365.69 MB
+487.59 MB
+Models: IBM Granite Team [22] [23]; allenai [24] [25].
+The point of the set is the last row: 182.8, 365.7 and 487.6 MB per token - a 2.7× spread in the numerator of the
+predictor's first term, with the same harness, the same binary, and the same prompt shapes. Total extra download
+was 6.3 GB, about fourteen minutes. The set also supplied a methodological trap worth recording for anyone
+who reads GGUF headers at scale: granitemoe exposes expert_count and then expert_used_count, while olmoe
+exposes the two keys in the opposite order. Reading the first two keys that contain "expert" silently swaps them
+and produces a nonsense bytes-per-token figure; the phase-III scripts look the keys up by name.
+7.2 The measured curves
+Every arm is four prompts × 192 tokens, -ub 512, 4K context, official b11537, and each sweep ran ascending
+then descending in pool size. The percentages below are drift-corrected: each arm is compared against the
+baseline expected at its own point in the run order, linearly interpolated between measured baseline arms, rather
+than against the session mean. Tables 18, 19 and 20 give the three curves.
+Table 18. OLMoE-1B-7B-0924 sweep, drift-corrected - the cleanest dataset in the study.
+Pool
+Coverage
+Decode (tok/s)
+Drift-corrected
+Ascending / descending
+none
+0%
+45.43 (mean of 2)
+-
+46.64 / 44.22
+1024 MiB
+27.5%
+16.74
+-63%
+17.27 / 16.21
+2048 MiB
+55.1%
+40.48
+-11%
+38.33 / 42.64
+2560 MiB
+68.8%
+70.50
++55%
+68.91 / 72.10
+3072 MiB
+82.6%
+106.20
++134%
+109.37 / 103.03
+3584 MiB
+96.3%
+124.83
++175%
+127.71 / 121.96
+4096 MiB
+100%
+139.88
++208%
+139.88 / -
+The two baseline arms differ by 5.3%; ascending and descending passes agree within 5-7% at every pool; the curve is monotone across a 3.8× range
+of speeds. Break-even is bracketed between 55.1% and 68.8%.
+Table 19. granite-3.0-3b-a800m sweep, drift-corrected - the most complete curve, because this model's break-even sits inside the
+range an 8 GB card can afford.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 21
+Pool
+Coverage
+Decode (tok/s)
+Drift-corrected
+none
+0%
+56.94 (mean of 2)
+-
+192 MiB
+11.0%
+9.86
+-82%
+384 MiB
+22.0%
+17.98
+-67%
+512 MiB
+29.4%
+18.65
+-66%
+768 MiB
+44.0%
+29.17
+-48%
+1024 MiB
+58.7%
+54.73
+-3%
+1280 MiB
+73.4%
+83.87
++48%
+1536 MiB
+88.1%
+109.25
++91%
+1792 MiB
+100%
+139.90 (†)
++144%
+2048 MiB
+100%
+102.72
++81%
+(†) One outlier, reported not hidden: the ascending 1792 MiB arm gave 170.37 tok/s against 109.43 descending. The two 100%-coverage pools
+agree at ~103 and ~109, so 170.37 reads as a transient fast period, not a real benefit from a slightly larger pool. Break-even is bracketed between
+58.7% and 73.4% - the first model in the study with measured points on both sides of break-even under the same harness.
+Table 20. granite-1B restated with all ten baseline arms and drift correction (this restates the phase-II values of Table 14; the raw
+numbers are unchanged and still in the artifacts).
+Pool
+Coverage
+Arms
+Decode (tok/s)
+Drift-corrected
+64 MiB
+9.2%
+1
+6.75
+-94%
+128 MiB
+18.4%
+1
+11.07
+-91%
+192 MiB
+27.5%
+5
+35.63
+-70%
+256 MiB
+36.7%
+7
+32.30
+-73%
+320 MiB
+45.9%
+4
+48.69
+-58%
+384 MiB
+55.1%
+7
+60.50
+-50%
+512 MiB
+73.4%
+1
+125.32
+-2%
+768 MiB
+100%
+1
+229.61
++78%
+Break-even is bracketed between 73.4% and 100%. Note the shape, because it is not the shape phase II reported: 27.5% and 36.7% are statistically
+indistinguishable (-70% versus -73%, and the 27.5% arm's own five measurements span 36.4-47.6), so the curve is flat-to-descending from 9% to
+37% and then climbs. The "mid-range is noisy" reading came from averaging arms measured in different sessions; Section 7.3 measures that
+directly.
+Three facts about the family of curves matter for the predictor. First, every model now has measured points on at
+least one side of break-even, and granite-3B has them on both sides - the phase-I 35B pair never crossed, and
+REAP-48 was already positive at its lowest pool. Second, the crossing points land in a band (55-100% coverage)
+that no single-number coverage rule had predicted, while the endpoints behave identically everywhere: small
+pools lose catastrophically (-63% to -94% at 9-28% coverage), full residency wins large (+78% to +208%).
+Third, the ascending/descending agreement within each session (5-7% on OLMoE; tight repeat arms on granite)
+shows the curves themselves are stable - it is the same configuration measured in different sessions that moves,
+which is the subject of Section 7.3.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 22
+7.3 The mid-range resolved: within-session versus between-session
+Phase II reported that the same mid-range flags gave 15.45, 9.26 and 46.83 tok/s on three runs and called the
+behaviour possibly bistable. Phase III tested that directly by repeating each mid-range arm four times inside a
+single interleaved session, with baselines interleaved throughout. Table 21 and Figure 5 give the result.
+Table 21. Within-session repeats versus across-session spread for the granite-1B mid-range pools.
+Pool
+The 4 repeats (E9 run)
+Within-session
+spread
+Across all sessions
+Across-session
+spread
+192 MiB
+47.56, 36.36, 36.44, 37.35
+1.31×
++ 20.42
+2.33×
+256 MiB
+38.40, 38.74, 38.53, 38.86
+1.01×
++ 15.45, 9.26, 46.83
+5.06×
+320 MiB
+47.58, 48.34, 50.09, 48.75
+1.05×
+(this session only)
+1.05×
+384 MiB
+66.40, 65.33, 62.89, 66.85
+1.06×
++ 11.98, 76.27, 73.78
+6.37×
+Figure 5. Within-session versus across-session spread of the granite-1B mid-range pools (log scale). Inside one interleaved session
+the same configuration reproduces to 1.01-1.31× - tighter than the baseline's own 19.5% drift across the same 20 arms - while the
+same arm measured in different sessions spans up to 6.37×, against a baseline that moved only 27%.
+The instability is entirely a between-session phenomenon, and it is worse news than "noise", not better. It cannot
+be dismissed as thermal drift, because the baselines were stable while the cached arms were not. It means a
+single-session A/B on a cached configuration is not reproducible, and mid-range numbers from any single
+session - phase II's and, if they came from one session, phase I's - should be treated as one session's worth of
+evidence, not as constants. The directional results are unaffected: every session agrees that small pools lose badly
+and full residency wins; only the magnitude in the middle moves. The E9 session's values sit at the high end of
+everything measured, and the two lowest numbers in the whole study both come from the earliest runs; a
+cold-start hypothesis - the first session reading the model from disk or an un-warmed page cache - is plausible
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 23
+and untested, and Section 10 specifies the experiment that would settle it.
+7.4 The predictor across five models, and the rank inversion
+Table 22 evaluates both functional forms for all five models; Figure 6 plots the same data against the measured
+brackets.
+Table 22. The five-model predictor: both functional forms, the measured 6.09 GB/s link, and each model's own measured baseline.
+Model
+B/token
+Tx (ms)
+T_base (ms)
+r
+Form A
+Form B
+Measured break-even
+REAP-48
+454.2 MB
+74.6
+79.6
+0.94
+48.4%
+0.0%
+≤ 42.7% (already winning)
+full 35B
+611.5 MB
+100.4
+45.1
+2.23
+69.0%
+55.1%
+never (ceiling 21.9%)
+granite-3B
+365.7 MB
+60.0
+17.6
+3.42
+77.4%
+70.8%
+58.7-73.4%
+OLMoE
+487.6 MB
+80.1
+22.0
+3.64
+78.4%
+72.5%
+55.1-68.8%
+granite-1B
+182.8 MB
+30.0
+8.0
+3.77
+79.1%
+73.5%
+73.4-100%
+Table 23. The rank check on the three new models, whose r values are close enough to test ordering.
+Model
+r
+Measured break-even mid-point
+granite-3B
+3.42
+66.1%
+OLMoE
+3.64
+61.9%
+granite-1B
+3.77
+86.7%
+Form B fits better, and that resolves N1. Its prediction lands inside or within a few points of the measured
+bracket on granite-3B and OLMoE and is the nearer of the two on granite-1B, while form A sits above every one
+of the three measured brackets. Form B also has the cleaner physical reading: a pool pays for itself once a full
+miss costs more than a token costs today - once r > 1 - and below that the cache can hurt at any coverage. That
+reading explains REAP without extra machinery: its r is 0.94, a full miss is cheaper than the token it belongs to,
+and it was already winning at its very first pool, exactly as form B says it should be.
+And here is the result that stops this being a law. Rank-check the three new models, whose r values are close
+enough to test ordering: granite-3B at r = 3.42 breaks even at a mid-point of 66.1% coverage, OLMoE at r = 3.64
+breaks even at 61.9%, and granite-1B at r = 3.77 at 86.7%. Not monotone. OLMoE has a higher r than
+granite-3B and breaks even earlier. The predictor gets the level approximately right - all three land in the
+55-100% region and form B puts them at 71-74% - but the ranking is inverted for one pair, so the claim "higher r
+needs more coverage" is not established. At these three r values the two forms differ by only 2-3.5 points while
+the measured brackets span 25, so these models cannot discriminate the form either; what they do is put the
+magnitude in a defensible band. The five-model picture is still monotone in the loose sense that the two low-r
+models (0.94, 2.23) break even earliest or never while the three high-r models (3.4-3.8) all break even between
+55% and 100% - a real trend across a 4× range of r, and not yet a calibrated threshold. Figure 6 plots the
+complete picture: both forms against every measured bracket, with the rank inversion marked.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 24
+Figure 6. The two-term predictor against measurement. Curves: form A c* = r/(1+r) and form B c* = (r-1)/r. Points with error bars:
+measured break-even brackets (mid-points plotted); REAP-48 is an upper bound (already winning at its first pool) and the full 35B
+never crosses within its 21.9% coverage ceiling. The three close-r models cannot discriminate the forms, and the
+OLMoE/granite-3B pair is rank-inverted.
+8. Discussion
+8.1 Status of the claims after three phases
+Table 24 restates every claim of the study against its status after the three phases - including the claims the study
+falsified in itself.
+Table 24. Status of the study's claims after phase III. C1-C5 are the phase-I claims; C3' is the phase-II replacement; the last rows
+track the phase-II open questions.
+#
+Claim
+Status after phase III
+C1
+the cache is -64%/-95% at ~10% coverage
+strengthened: now -94% (granite-1B), -82% (granite-3B), -63% (OLMoE) at 9-28%
+coverage, on three unrelated models, one machine
+C2
+full residency is a large win
+strengthened: +78%, +144%, +208% at 100% coverage on the three new models
+C3
+coverage alone predicts the sign
+falsified (Section 6.3)
+C3'
+r = Tx/T_base predicts it
+supported on level, unsupported on rank: form B is the better form (Section 7.4); a rank
+inversion at r = 3.42 versus 3.64 prevents calling it a law
+C4
+mechanism is the host-device link under
+contention
+unchanged, still the best-supported mechanism; link re-measured and reframed (Section
+5.2)
+C5
+adaptive pool beats static placement
+unchanged; not retested
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 25
+#
+Claim
+Status after phase III
+N1
+which functional form
+resolved: form B (Section 7.4)
+N3
+mid-range does not reproduce
+resolved and re-scoped: between-session, up to 6.4×, while the baseline moves 27%
+(Section 7.3)
+N6
+one-sample points
+largely closed for the new models (4 prompts × 2 passes)
+8.2 Reconciling the public record
+Table 25 sets the public claims against the outcomes measured here.
+Table 25. Public claims for the expert-weight cache versus the outcomes measured in this study, on the same model class and (for
+the last two rows) the same VRAM budget.
+Source
+Machine / model
+Claimed outcome
+Condition stated?
+Upstream PoC [6]
+RTX PRO 2000 8 GB,
+GPT-OSS-120B
+1.9-2.5 to 12-14 tok/s
+hit rate measured, 98-100%
+RFC [8]
+RTX 4090 24 GB,
+Qwen3.8-Flash-Next
++84% at 64 slots
+pool = half of free VRAM; warns top-k pool
+is worst case
+Vulkan report [9]
+RX 9070 XT 16 GB, Gemma 4
+26B-A4B
++26% (27.9 to 35.1 tok/s)
+hit 47% to 67%; PPL within error
+LFU simulation [10]
+offline, Qwen3-30B-A3B
+98.84% hit at 34% coverage
+simulation, not measurement
+5090 report [11]
+RTX 5090, Windows
++2% to +5-12% on flat routing
+free-VRAM cliff; traffic-dependent
+PR claim [13]
+8 GB, Qwen3.6-35B-A3B
+1.72× to 2.07×
+not stated
+This study, full 35B
+8 GB laptop,
+Qwen3.6-35B-A3B-UD-Q4_K_M
+-64% / -46% at 11.0% / 21.9%
+coverage
+coverage computed; interleaved A/B
+This study,
+REAP-48
+8 GB laptop, REAP-48-v2
++104% to +216% at 42.7-71.1%
+coverage
+same protocol
+The public record and our measurements look contradictory and are not. The cache's benefit is governed by
+coverage and link bandwidth, and the positive reports were produced on machines where one or both are
+favourable. The RFC's +84% [8] used a 24 GB card whose free VRAM permits a large pool relative to a
+small-expert model; the Vulkan +26% [9] operated at 47-67% hit rates on a 16 GB card; and the 1.72-2.07× PR
+claim [13] does not state its pool size, quantisation, or coverage at all. Our counterexample shows that the same
+model class and the same VRAM size can produce -64% when the pool covers 11% of expert bytes. The two
+models measured here straddle the threshold deliberately: identical architecture, flag, and protocol; the only
+material difference is that pruning halved the expert bytes per token and thereby more than doubled the coverage
+attainable with the same VRAM. Phase II sharpened this reading: coverage alone did not survive the third model,
+and the cleaner statement is that the favourable reports ran on machines where the ratio r = Tx/T_base is low - a
+fast baseline or a narrow-expert model - or whose pools bought high coverage outright. One quantity explains
+both the public record and our counterexample; it just is not coverage alone.
+The community record contains the ingredients of the rule without assembling them. JigSawPT's cliff data [11]
+shows the VRAM side (858 to 775 MiB free costs ten points of decode), and their flat-routing models (+2%,
++5-12%) anticipate the coverage side; DynaExq's finding that hot sets are domain-disjoint [19] warns that static
+tuning is fragile; the RFC's worst-case warning [8] states the top-k pathology outright. What is missing is the
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 26
+explicit statement that the shipped flag can be a measured loss on plausible hardware, and a threshold that a user
+can evaluate before enabling it. That is the space this study fills.
+8.3 Practical guidance
+For a user of an 8-12 GB card, the guidance after three phases is a four-step check. First, read the expert-weight
+bytes from the GGUF tensor index (or take them from a published anatomy table). Second, measure your
+baseline decode rate with the cache off - one benchmark run. Third, form the ratio r = Tx/T_base: the miss cost
+(expert bytes per token divided by the effective upload bandwidth - 6.09 GB/s is the optimistic ceiling on this
+class of machine, and contention will push it lower) over the cost of a baseline token. Fourth, apply the calibrated
+reading: below r = 1 the cache wins at any coverage; between 1 and 2 it needs more coverage than an 8 GB card
+can usually afford for a wide-expert model; and in the 3.4-3.8 band the measured break-evens land between 55%
+and 100% - the right ballpark, not a formula, with the ordering inside the band not yet predictable (Section 7.4).
+Prefer models whose experts are narrow per token - fewer experts per layer, aggressive top-k, or pruned variants
+[20] - over wider ones at the same total size; the phase-I structural corollary also survives, since a 600+
+MB/token model cannot reach useful coverage on an 8 GB card at any pool. On our machine the adaptive pool
+dominated every static split we tested, and stacking the two wasted VRAM. Finally, treat "perplexity within
+error" as a statement about the average, not about your outputs: argmax flips on 2-6% of tokens were observed in
+the community record [11], and output changes at temperature 0 were observed here.
+8.4 Implications for implementers
+Three changes would have prevented the harm documented here. First, expose the hit rate: b11537 provides no
+cache metric, so users fly blind and researchers must infer behaviour from throughput (threat F1); a single
+counter would make the ratio rule directly observable instead of inferred. Second, warn or auto-disable below
+threshold: the runtime knows the pool size and the model anatomy at load time, and could estimate coverage and
+r before spending VRAM on a pool that must lose; documenting the top-k worst case in the flag's help text would
+cost nothing. Third, redirect optimisation effort from the copy path to the hit rate: the phase-II audit shows a
+single expert upload already runs at 5.2-5.7 GB/s with under 5% isolated-versus-pipelined overhead (Section
+5.2), so asynchronous-copy work has almost no headroom to find, and pinned memory buys +1.2%; the binding
+constraints are the hit rate and contention, which argues for surfacing cache telemetry - hit rate, evictions,
+effective upload bandwidth under load - rather than a faster copy. Each of these is a small change relative to the
+feature's total complexity, and each converts a known failure mode into a guard rail.
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 27
+9. Threats to Validity
+Table 26 lists the threats with severity; the paragraphs that follow expand on the most consequential ones.
+R-prefixed items concern the empirical results, F-prefixed items concern the rule and the mechanism, and
+N-prefixed items were added in phases II and III; where a later phase resolved an N-threat, the table says so.
+Table 26. Threats to validity, with severity. R-prefixed items concern the empirical results; F-prefixed items concern the rule and
+the mechanism.
+ID
+Threat
+Severity
+R1
+Session-to-session drift of 10-20% on identical configurations (16.6% re-measured on granite, Section 6.2);
+interleaving fixes within-session comparisons only, and phase III showed cached mid-range arms move up to 6.4x
+across sessions while the baseline moves 27%
+high
+R2
+One machine, one GPU, one OS (WDDM); nothing here establishes behaviour on Linux, on larger cards, or with
+real async uploads
+high
+R3
+Model comparison confounded: expert count and quantisation mix differ together across the two models
+high
+F1
+Hit rate is not observable in b11537; the miss fraction f is inferred from speed plus arithmetic
+high
+F2
+Mechanism is inferred, not profiled: no per-layer timing, no upload byte counter
+high
+F3
+No second link speed available; the link-bandwidth term of the model is untested by variation
+high
+F4
+Four prompts (3 short + 1 long-context), single temperature/seed regime, generated lengths of 8-400 tokens
+medium
+F5
+Quality evidence is 3 prompts × 1 sample per model
+medium
+F6
+Quantisation mix conflated with expert bytes within the full model (UD mix, not a single format)
+medium
+F7
+One llama.cpp build for cache tests; eviction policy, pool split, and identifier readback are undocumented from
+our side
+medium
+F8
+Thermal state interleaved, not controlled; ambient varies by ~10 °C between sessions
+medium
+F9
+One outlier (49.14 tok/s) in an otherwise tight set; reported, not explained
+low
+N1
+The predictor's functional form was not pinned: two forms fit the available points and differ by up to 48 points of
+predicted break-even on REAP - resolved by phase III in favour of form B (Section 7.4)
+resolved
+N2
+The r/(1+r) form over-predicts break-even by 6-15 points wherever it can be checked, one-directionally; form B
+inherits the same Tx caveat
+high
+N3
+Mid-range coverage results did not reproduce across sessions (5.1× and 6.4× spreads against a 6% baseline drift,
+phase II) - resolved and re-scoped by phase III: a between-session effect; within-session 1.01-1.06×
+resolved
+N4
+The heavy-regime load is not a decode loop: 0.48 GB/s was measured under dense matmuls, far more
+VRAM-hungry than attention; the 12.6× figure bounds the shape of contention, not its exact magnitude in a
+decoder
+medium
+N5
+Tx prices a miss as a full dedicated upload; the systematic over-prediction is consistent with misses coalescing or
+overlapping compute
+medium
+N6
+Phase-II granite numbers were one prompt, one sample, 192 tokens - largely closed by phase III (4 prompts × 2
+passes per sweep)
+closed
+N7
+granite is not a "small 35B": the new models span the ratio axis, which is the point, but they do not test capacity
+scaling
+low
+N8
+Still one machine, one GPU, one OS - now with five models on that one machine; nothing here generalises to
+Linux or a 24 GB card
+high
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 28
+The largest threat to the rule itself is the confounded model comparison (R3): the two models differ in expert
+count and in quantisation mix, so part of the pruned model's advantage could in principle be cheaper CPU-side
+unpacking rather than coverage. Interleaving cannot fix this, because the confound is between models rather than
+between sessions; only a requantisation sweep that holds the weights fixed and moves the quant (experiment E7)
+can. Within the full model, quantisation and expert bytes are similarly entangled (F6), since the file is a
+uniform-distribution mix rather than a single format, which is also why we quote expert bytes rather than expert
+counts throughout.
+The largest internal threat is drift (R1) - and phase III made it sharper. Interleaving neutralises drift within a
+session, which is why every load-bearing comparison in Sections 4 and 7 is interleaved, but the between-session
+behaviour of cached arms is qualitatively worse than the baseline's: the same mid-range arm spans up to 6.4×
+across sessions while the baseline in those sessions moves 27% (N3, now re-scoped as a finding rather than a
+nuisance). Absolute numbers therefore carry a 10-20% band at best outside the endpoints, thermal state was
+managed by ordering rather than controlled (F8), and the mechanism of Section 5 is inferred rather than profiled
+(F2): no hit-rate metric exists in this build (F1), no per-layer timing was possible without a toolchain, and the
+link-speed term remains untested by variation (F3) - though Section 5.2 at least bounded the link's behaviour on
+this machine.
+The external threat is generality (R2, N8): one machine, one GPU, one operating system, and one build bound
+every claim here, across all five models. The workload is four prompts in a single temperature and seed regime
+(F4); the quality evidence is three prompts by one sample per model (F5); two outliers remain unexplained (F9
+and the granite-3B dagger); and the predictor's over-prediction bias (N2) and upload-pricing assumption (N5)
+stand. We therefore present the endpoint results as controlled single-machine findings replicated across five
+models, the ratio rule as calibrated to a band rather than fitted, and the mechanism as a hypothesis stated
+precisely enough to be killed by the experiments of Section 10. Hedged as such, we believe the results are
+trustworthy exactly to the extent the protocol can demonstrate.
+10. Future Work
+Table 27 states the experiment list, updated for the end of phase III: E9 has been run and resolved three open
+threats; the remainder are re-scored accordingly.
+Table 27. The experiments that would raise this study to paper-grade, re-scored after phase III. Each row states what the
+experiment fixes.
+#
+Experiment
+Cost
+What it fixes
+E9
+Mid-range coverage on granite-1B, repeated: 8-10
+interleaved runs across 192/256/320/384 MiB with 3+
+baselines - run in phase III
+~25 min, done
+resolved N1 (form B), N3 (between-session) and N6
+(sample width) in one run
+E1
+Fill the coverage axis by requantisation: same weights,
+several storage formats, 6-8 coverage points from ~10%
+to ~85% with the router held fixed
+one download + ~20
+min per variant
+turns the ratio rule into a fitted curve; removes R3
+properly. Caveat: the phase-II header-only coverage
+figures (40.8/21.9/12.0%) were not retained as
+artifacts and must be re-fetched before publication
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 29
+#
+Experiment
+Cost
+What it fixes
+E4
+Measure the hit rate instead of inferring it: replay a
+routing trace through a simulated LRU and report the
+curve
+~2 h
+closes F1, gives the model its (1-c) term from
+measurement, and directly tests the mid-range
+thrashing hypothesis
+E5
+The same interleaved protocol in 3+ independent sessions
+on a cached arm, with a warm page cache
+~1 h
+the cheapest decisive test of the cold-start hypothesis
+behind the 6.4× between-session spread; closes R1/N3
+properly - it must run on the cached arms, not just
+baselines
+E3
+A second link speed: any other machine, or a fixed link
+negotiation
+external hardware
+the decisive test for C4 - now more valuable than in
+phase I, because Section 5.2 shows the negotiated link
+is not the limiter and E3 would confirm it
+E6
+Quality suite for the cache: 50-100 prompts, cache on
+versus off, agreement rate, not just perplexity
+~2 h
+closes F5; answers the community's "PPL moved but
+argmax didn't" question
+E2
+Fine pool sweep around break-even on REAP
+(3584/3840/4352/4608 MiB)
+~25 min
+locates the knee to ±256 MiB; deprioritised: the
+coverage-only rule it would refine was falsified in
+phase II
+E7
+Deconfound quant from coverage for REAP
+one download
+closes R3 for the phase-I pair specifically; E1 covers it
+more generally
+E8
+A second hardware tier (12-16 GB)
+external hardware
+generality
+The ordering is deliberate, and phase III proved the method: E9 - twenty-five minutes of interleaved repetition -
+resolved three threats at once and was worth more than any new model. Three experiments now lead. The
+warm-cache between-session test (E5 on one mid-range pool, three sessions) is the cheapest and would either
+produce a documented warm-up fix or attach a roughly 5× error bar to every cached-arm number in this study.
+The rank-inversion test asks for models whose r differs by more than a few tenths - which means a much faster
+baseline, since r is Tx/T_base, or a much larger expert footprint; on this laptop the second option is the REAP
+and 35B models already measured. E4 (a measured hit rate) remains the last thing standing between the ratio rule
+and a mechanism paper. E1's requantisation axis would turn the band into a curve, and E3 would upgrade the
+whole study from an empirical one to a mechanism claim. Because the measurements cannot be parallelised on a
+single GPU, the wall-clock costs are honest costs, not calendar estimates.
+11. Conclusion
+Across three phases on one 8 GB laptop, llama.cpp's MoE expert-weight cache is not a monotone improvement
+but a threshold phenomenon whose threshold is set by more than coverage. The endpoints are unambiguous and
+now replicate on five models: small pools lose catastrophically (-63% to -94%), and full residency wins large
+(+78% to +208%). The phase-I coverage-only rule did not survive its deliberate falsification: at comparable
+coverage two models land on opposite signs, and the better predictor is the ratio of miss cost to baseline token
+cost, r = Tx/Tbase, with break-even near (r-1)/r - supported at the level on five models, inverted in rank for one
+pair, and therefore a calibrated band rather than a law. The mechanism narrowed with measurement: the link that
+phase I under-read by 2.17× down-trains when idle, spans two regimes 12.6× apart under contention, and leaves
+the copy path - not link negotiation, and not pinned memory (+1.2%) - as the limiter. And the measurement
+discipline the study was built on turned on itself productively: cached mid-range arms reproduce to 1.01-1.06×
+within a session yet span up to 6.4× across sessions, a caution for every single-session A/B in the local-inference
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 30
+ecosystem. The adaptive pool dominates static layer placement while using less VRAM, and enabling the cache
+changes temperature-0 outputs, which matters for reproducible workflows.
+More broadly, the study is an argument for adversarial self-replication as a method. Every public number we
+found was true on its machine; none stated the condition that made it true. Our own first rule was exactly that
+kind of statement, and only a protocol designed to break it - a third model inside the bracket, then a fourth and
+fifth spanning the bytes-per-token axis, then a four-repeat interleaved session - produced the corrected ratio
+view, the resolved link figure, and the between-session warning. We release the raw artifacts so that both the
+negative and the positive results can be audited, and we specify the small set of experiments - a warm-cache
+between-session test, a rank-inversion test, a measured hit rate - that would turn the ratio rule into a
+mechanism-level result.
+Data and Code Availability
+All raw measurement artifacts are JSON run records with full provenance (server binary, model path, flags,
+context, batch, VRAM used, peak system RAM, and output hashes). Every derived figure in this paper was
+re-computed from the raw tables by script and assert-matched before submission, in the spirit of the study's own
+machine-verified number check. The complete repository - benchmarking scripts, verification code, and all raw
+artifacts cited in this paper - is publicly available at https://github.com/AbhayXplor/moe-expert-cache-study.
+# re-derive every number in this paper from the raw artifacts
+HF_HOME=$PWD/.hf_home HF_HUB_OFFLINE=1 .venv/Scripts/python.exe scripts/paper_data.py
+.venv/Scripts/python.exe scripts/moe_cache_summary.py     # consolidated sweep tables
+.venv/Scripts/python.exe scripts/verify_doc_numbers.py    # 25/25 number checks
+# phases 2-3: small-model anatomies, drift-corrected curves, link audit, predictor
+.venv/Scripts/python.exe scripts/paper_data_v2.py    # -> experiments/PAPER_DATA_V2.txt
+.venv/Scripts/python.exe scripts/phase3_report.py    # -> experiments/PHASE3_DATA.json
+.venv/Scripts/python.exe scripts/link_bandwidth.py   # -> experiments/runs/link_bandwidth.json
+# one interleaved A/B on the full model (example)
+.venv/Scripts/python.exe scripts/moe_bench_35b.py \
+  --server .runtime/official/cuda/llama-server.exe \
+  --model models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf \
+  --configs cpu-moe cache-2048 cpu-moe cache-2048 --reps 2 \
+  --n-predict 192 --tag cache_ab2 --num-ctx 32768 \
+  --extra-body '{"chat_template_kwargs":{"enable_thinking":false}}'
+Table 28 indexes the primary artifacts.
+Table 28. Primary artifacts. Paths are relative to the study repository.
+Artifact
+Contents
+experiments/PAPER_DATA.txt
+machine-generated dump of the anatomy, coverage, and arithmetic tables
+experiments/runs/moe_bench_cache_ab.j
+son
+invalid first attempt (wrong binary); kept because it proves the flag is absent from
+the Ollama-derived build
+experiments/runs/moe_bench_cache_ab2.
+json
+the 35B interleaved A/B: -64%
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 31
+Artifact
+Contents
+experiments/runs/moe_bench_reap{,2,3,
+4,5}.json
+REAP placement and pool sweeps, including the interleaved 5120/4864
+confirmation
+experiments/runs/moe_bench_qualreap.j
+son, moe_bench_qualfull.json
+quality runs: pool versus no-pool, and model versus model
+experiments/runs/moe_bench_probe.json
+-fa off and --perf probes (both inconclusive)
+experiments/runs/moe_bench_oldbin.jso
+n
+cross-build control that killed the 42% claim
+experiments/runs/moe_bench_granite1b_
+moesweep.json
+granite-1B pool sweep: the -95% replication and the +78% endpoint (phase II)
+experiments/runs/moe_bench_granite1b_
+dip.json
+interleaved mid-range repeat that exposed the between-session scatter (phase II)
+experiments/runs/link_bandwidth.json
+link states, two-regime transfer curve, per-upload timing (phase II)
+experiments/PAPER_DATA_V2.txt
+machine-generated: granite anatomy, measured curve, link summary, break-even
+table
+experiments/runs/moe_bench_granite3b_
+sweep.json
+granite-3B, 20 arms, ascending then descending (phase III)
+experiments/runs/moe_bench_olmoe_swee
+p.json
+OLMoE, 13 arms, ascending then descending (phase III)
+experiments/runs/moe_bench_granite1b_
+e9.json
+the four-repeat interleaved run that resolved the mid-range (phase III)
+experiments/PHASE3_DATA.json
+machine-generated: three anatomies, drift-corrected curves, spreads, brackets
+experiments/EXPERT_CACHE_AND_REAP.md
+user-facing write-up of the same study
+.runtime/quality_reap_vs_full.txt
+full generated answers for both models
+Acknowledgments
+The benchmarking code used in this study was generated with the assistance of an LLM.
+References
+[1] N. Shazeer, A. Mirhoseini, K. Maziarz, A. Davis, Q. Le, G. Hinton, and J. Dean, “Outrageously large neural networks: The
+sparsely-gated mixture-of-experts layer,” in Proc. Int. Conf. on Learning Representations (ICLR), 2017.
+https://arxiv.org/abs/1701.06538 (accessed 10 Oct 2026).
+[2] W. Fedus, B. Zoph, and W. Shazeer, “Switch Transformers: Scaling to trillion parameter models with simple and efficient
+sparsity,” Journal of Machine Learning Research, vol. 23, no. 120, pp. 1–39, 2022. https://arxiv.org/abs/2101.03961
+(accessed 10 Oct 2026).
+[3] A. Q. Jiang, A. Sablayrolles, A. Roux, et al., “Mixtral of Experts,” arXiv preprint arXiv:2401.04088, 2024.
+https://arxiv.org/abs/2401.04088 (accessed 10 Oct 2026).
+[4] D. Lepikhin, H. Lee, Y. Xu, et al., “GShard: Scaling giant models to conditional computational resources,” arXiv preprint
+arXiv:2006.16668, 2020. https://arxiv.org/abs/2006.16668 (accessed 10 Oct 2026).
+[5] G. Gerganov and contributors, “llama.cpp: LLM inference in C/C++,” GitHub repository.
+https://github.com/ggml-org/llama.cpp (accessed 10 Oct 2026).
+[6] “Two-tier GPU+RAM expert cache for MoE offload,” llama.cpp issue #20757, opened Mar. 2026, closed Apr. 2026.
+https://github.com/ggml-org/llama.cpp/issues/20757 (accessed 10 Oct 2026).
+
+Expert-Weight Caching: A Controlled Break-Even Study
+Page 32
+[7] “Merge moe-expert-cache-v2: MoE expert-weight cache for the CUDA backend,” commit cd9a2bd, llama.cpp, May 2026.
+https://github.com/ggml-org/llama.cpp/commit/cd9a2bd (accessed 10 Oct 2026).
+[8] memoriaru, “MoE expert cache: RFC and implementation sketch,” llama.cpp discussion #28248, 2026.
+https://github.com/ggml-org/llama.cpp/discussions/28248 (accessed 10 Oct 2026).
+[9] martinalderson, “Expert cache on Vulkan: RX 9070 XT with Gemma 4 26B-A4B,” llama.cpp community discussion, 2026.
+https://github.com/ggml-org/llama.cpp/discussions (accessed 10 Oct 2026).
+[10] kisasexypantera94, “Offline LFU simulation of expert caching for Qwen3-30B-A3B,” llama.cpp community discussion,
+2026. https://github.com/ggml-org/llama.cpp/discussions (accessed 10 Oct 2026).
+[11] JigSawPT, “Expert-cache behaviour on a single RTX 5090 under Windows,” llama.cpp community discussion, 2026.
+https://github.com/ggml-org/llama.cpp/discussions (accessed 10 Oct 2026).
+[12] “Host-offloaded LRU expert cache lifts Qwen MoE decode on two Vulkan cards,” freenode.net article, 2026. (accessed 10
+Oct 2026).
+[13] llama.cpp pull request (MoE expert cache), “Qwen3.6-35B-A3B with 8 GB VRAM: Q2_M 33.25→57.2 tok/s, Q5_K_P
+17.34→35.93 tok/s,” 2026. https://github.com/ggml-org/llama.cpp/pulls (accessed 10 Oct 2026).
+[14] “Expert-aware SSD streaming on Apple Silicon (M1 Pro, 16 GB),” llama.cpp discussion #27149, 2026.
+https://github.com/ggml-org/llama.cpp/discussions/27149 (accessed 10 Oct 2026).
+[15] Atomic-Germ/Guanaco, “Metal LRU expert pager,” llama.cpp discussion #23324, 2026.
+https://github.com/ggml-org/llama.cpp/discussions/23324 (accessed 10 Oct 2026).
+[16] “GPU-resident LRU expert cache (dual-chain, decode-only),” llama.cpp pull request #27861, 2026.
+https://github.com/ggml-org/llama.cpp/pull/27861 (accessed 10 Oct 2026).
+[17] “--moe-stream-cache: O_DIRECT expert streaming,” llama.cpp pull request #25294, 2026.
+https://github.com/ggml-org/llama.cpp/pull/25294 (accessed 10 Oct 2026).
+[18] “RapidMoE: bit-level expert splitting for GPU+CPU MoE inference,” arXiv preprint arXiv:2610.01265, 2026.
+https://arxiv.org/abs/2610.01265 (accessed 10 Oct 2026).
+[19] “DynaExq: dynamic expert activation analysis for MoE inference,” arXiv preprint arXiv:2511.15015, 2025.
+https://arxiv.org/abs/2511.15015 (accessed 10 Oct 2026).
+[20] “REAP: router-guided expert pruning for MoE language models,” arXiv preprint arXiv:2510.13999, 2025.
+https://arxiv.org/abs/2510.13999 (accessed 10 Oct 2026).
+[21] “FreeToken: host-RAM expert placement with VRAM LRU caching (FlashML),” arXiv preprint arXiv:2608.16157, 2026.
+https://arxiv.org/abs/2608.16157 (accessed 10 Oct 2026).
+[22] IBM Granite Team, “granite-3.0-1b-a400m-instruct,” Hugging Face model card, 2024.
+https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-instruct (accessed 17 Oct 2026).
+[23] IBM Granite Team, “granite-3.0-3b-a800m-instruct,” Hugging Face model card, 2024.
+https://huggingface.co/ibm-granite/granite-3.0-3b-a800m-instruct (accessed 17 Oct 2026).
+[24] AllenAI, “OLMoE-1B-7B-0924-Instruct,” Hugging Face model card, 2024.
+https://huggingface.co/allenai/OLMoE-1B-7B-0924-Instruct (accessed 17 Oct 2026).
+[25] Muennighoff et al., “OLMoE: Open Mixture-of-Experts Language Models,” arXiv preprint arXiv:2409.02060, 2024.
+https://arxiv.org/abs/2409.02060 (accessed 17 Oct 2026).

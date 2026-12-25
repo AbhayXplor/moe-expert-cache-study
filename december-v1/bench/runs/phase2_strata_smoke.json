@@ -1,0 +1,100 @@
+{
+  "tag": "phase2_strata_smoke",
+  "started": "2026-12-24 23:59:48",
+  "engine": "strata",
+  "prompts": [
+    "prose"
+  ],
+  "max_tokens": 32,
+  "sequence": [
+    "base"
+  ],
+  "arms": {
+    "base": [
+      {
+        "arm": "base",
+        "config": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\phase2/strata/config_ista_base.json",
+        "config_json": {
+          "exe": "C:/Users/abhay/Downloads/llm-inference/work/runtime/strata_q4lite/strata.exe",
+          "args": [
+            "--pack",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/pack",
+            "--native",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/trunk.gguf",
+            "--native-dense-gguf",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/trunk.gguf",
+            "--ple-gguf",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+            "--ple-io",
+            "direct",
+            "--expert-profile",
+            "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/expert-profile.bin",
+            "--expert-cache",
+            "auto",
+            "--prefill",
+            "4096",
+            "--max-context",
+            "32768",
+            "--kv",
+            "int8",
+            "--kv-resident",
+            "20480",
+            "--pool-workers",
+            "6",
+            "--prompt-cache",
+            "0",
+            "--conversation-cache-mib",
+            "0"
+          ],
+          "arch": "qwen4exp_q4_lite",
+          "model_name": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS",
+          "tokenizer": "C:/Users/abhay/Downloads/llm-inference/work/models/ista_qwen4_iq3xxs/strata/pack/tokenizer",
+          "cwd": "C:/Users/abhay/Downloads/llm-inference/work/runtime/strata_q4lite",
+          "env": {
+            "STRATA_NO_ARENA_THP": "1"
+          },
+          "drafting": "off",
+          "mtp": false,
+          "effort": "off",
+          "reasoning_effort": "off",
+          "backend": "cuda",
+          "host": "127.0.0.1",
+          "port": 8080,
+          "model": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS"
+        },
+        "cmd": [
+          "C:\\Users\\abhay\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "serve\\server.py",
+          "--engine",
+          "strata",
+          "--config",
+          "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\phase2/strata/config_ista_base.json",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8200",
+          "--no-api-key"
+        ],
+        "extra_body": {
+          "reasoning_effort": "off"
+        },
+        "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\phase2_strata_smoke_base_235950.strata.log",
+        "generations": [],
+        "gpu_idle_before": {
+          "vram_used_mib": 1.0,
+          "vram_total_mib": 8188.0,
+          "temp_c": 47.0,
+          "power_w": 1.62,
+          "gpu_util": 0.0,
+          "sm_mhz": 210.0
+        },
+        "vram_idle_ok": true,
+        "load_ok": false,
+        "load_error": "server failed or health timeout",
+        "watchdog_tripped": false,
+        "log_tail": "[strata] Qwen4-35B-A3B: The engine keeps 8 GiB of RAM free for the system and your programs (STRATA_RAM_KEEP_GIB in this model's environment changes it, 0 turns it off)\nloading the model (the first start takes a minute or two) ...\nTraceback (most recent call last):\n  File \"C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\strata_src\\Strata-main\\terminal\\serve\\server.py\", line 12580, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\strata_src\\Strata-main\\terminal\\serve\\server.py\", line 11499, in main\n    return _main(argv, lifecycle_event=lifecycle_event, interrupt_exit_code=interrupt_exit_code)\n  File \"C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\strata_src\\Strata-main\\terminal\\serve\\server.py\", line 12148, in _main\n    engine = start_engine_or_fallback(cfg, exe, effort_end, env, lazy, tok, offline=a.offline, batch_telemetry=a.batch_telemetry)\n  File \"C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\strata_src\\Strata-main\\terminal\\serve\\server.py\", line 11273, in start_engine_or_fallback\n    return StrataEngine(exe, engine_args(cfg, exe) + extra, cwd=cfg.get(\"cwd\"), log=cfg.get(\"log\"), env=env, lazy=lazy,\n                        retry_args=mtp_retry_args(cfg, exe, extra or None), retry_vram_args=nodraft_retry_args(cfg, exe, extra or None),\n                        inkling=inkling_kind.is_inkling(cfg), muse=muse_kind.is_muse(cfg))\n  File \"C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\strata_src\\Strata-main\\terminal\\serve\\server.py\", line 1230, in __init__\n    raise EngineDied(why + (f\" (see {log})\" if log else \"\") + note +\n                     start_failure_hint(log, log_start) + tail)\nserve.server_parts.engines.EngineDied: the engine exited before it was ready\nthe engine process ended: exit code 2\n"
+      }
+    ]
+  },
+  "finished": "2026-12-25 00:00:00"
+}

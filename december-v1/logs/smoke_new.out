@@ -1,0 +1,3 @@
+
+=== arm=bonsai_base port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 10
+  [bonsai_base] prose rep0 decode=1.05 tok/s prefill=1.3 tok/s prompt_n=60 pred_n=64 chars=307 vram=2593.0 temp=52.0

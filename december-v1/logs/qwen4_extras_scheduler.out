@@ -1,0 +1,59 @@
+
+### [1/9] arm=q4_base_t8 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_base_t8 --tag qwen4_extras__00_q4_base_t8 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_base_t8 -> [('prose', 53.7), ('long3k', 38.9)]
+
+### [2/9] arm=q4_ub1024 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_ub1024 --tag qwen4_extras__01_q4_ub1024 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ub1024 -> [('prose', 51.4), ('long3k', 40.5)]
+
+### [3/9] arm=q4_ub2048 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_ub2048 --tag qwen4_extras__02_q4_ub2048 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ub2048 -> [('prose', 45.4), ('long3k', 36.7)]
+
+### [4/9] arm=q4_mtpmin attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_mtpmin --tag qwen4_extras__03_q4_mtpmin --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  bench failed; log tail:
+unknown arm q4_mtpmin; have ['q4_base_t8', 'q4_ub1024', 'q4_ub2048', 'q4_mtppmin', 'q4_t6', 'q4_dflash2_n4', 'q4_dflash2_n2', 'q4_noopoff']
+
+
+### [4/9] arm=q4_mtpmin attempt=2: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_mtpmin --tag qwen4_extras__03_q4_mtpmin --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  bench failed; log tail:
+unknown arm q4_mtpmin; have ['q4_base_t8', 'q4_ub1024', 'q4_ub2048', 'q4_mtppmin', 'q4_t6', 'q4_dflash2_n4', 'q4_dflash2_n2', 'q4_noopoff']
+
+
+### [4/9] arm=q4_mtpmin attempt=3: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_mtpmin --tag qwen4_extras__03_q4_mtpmin --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  bench failed; log tail:
+unknown arm q4_mtpmin; have ['q4_base_t8', 'q4_ub1024', 'q4_ub2048', 'q4_mtppmin', 'q4_t6', 'q4_dflash2_n4', 'q4_dflash2_n2', 'q4_noopoff']
+
+
+### [4/9] arm=q4_mtpmin attempt=4: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_mtpmin --tag qwen4_extras__03_q4_mtpmin --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  bench failed; log tail:
+unknown arm q4_mtpmin; have ['q4_base_t8', 'q4_ub1024', 'q4_ub2048', 'q4_mtppmin', 'q4_t6', 'q4_dflash2_n4', 'q4_dflash2_n2', 'q4_noopoff']
+
+  !! could not get clean run for q4_mtpmin after 4 attempts
+
+### [5/9] arm=q4_t6 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_t6 --tag qwen4_extras__04_q4_t6 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_t6 -> [('prose', 42.9), ('long3k', 32.7)]
+
+### [6/9] arm=q4_dflash2_n4 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_dflash2_n4 --tag qwen4_extras__05_q4_dflash2_n4 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_dflash2_n4 -> [('prose', 32.7), ('long3k', 33.6)]
+
+### [7/9] arm=q4_dflash2_n2 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_dflash2_n2 --tag qwen4_extras__06_q4_dflash2_n2 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_dflash2_n2 -> [('prose', 39.6), ('long3k', 30.7)]
+
+### [8/9] arm=q4_noopoff attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_noopoff --tag qwen4_extras__07_q4_noopoff --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_noopoff -> [('prose', 40.4), ('long3k', 32.1)]
+
+### [9/9] arm=q4_base_t8 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_qwen4_extras.json --sequence q4_base_t8 --tag qwen4_extras__08_q4_base_t8 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_base_t8 -> [('prose', 51.4), ('long3k', 42.8)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_extras_merged.json

@@ -1,0 +1,285 @@
+{
+  "tag": "phase2_quality_ista_llamacpp",
+  "started": "2026-12-25 11:12:32",
+  "server": {
+    "path": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+    "size": 10240,
+    "mtime": 1798117674,
+    "head_sha256": "da6030048199e330adbf4201945d6049"
+  },
+  "build": "",
+  "models": {
+    "ista_qwen4_llamacpp": {
+      "cmd": [
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\runtime\\b13689\\llama-server.exe",
+        "--model",
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\ista_qwen4_iq3xxs\\Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8300",
+        "--no-webui",
+        "--offline",
+        "--jinja",
+        "-ngl",
+        "999",
+        "--metrics",
+        "-fa",
+        "on",
+        "-np",
+        "1",
+        "-b",
+        "2048",
+        "-ub",
+        "512",
+        "-t",
+        "8",
+        "-ot",
+        "exps=CPU,per_layer_token_embd=CPU",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "--moe-cache-mib",
+        "3072",
+        "--moe-cache-cpu-share",
+        "0.90",
+        "--ple",
+        "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\models\\ista_qwen4_iq3xxs\\ngram\\Qwen4-35B-A3B-ngram-Q8_0.gguf",
+        "--spec-type",
+        "draft-mtp",
+        "--spec-draft-n-max",
+        "2",
+        "-c",
+        "32768"
+      ],
+      "log": "C:\\Users\\abhay\\Downloads\\llm-inference\\work\\logs\\phase2_quality_ista_llamacpp_ista_qwen4_llamacpp.log",
+      "results": [],
+      "tests": {
+        "math_train": {
+          "pass": true,
+          "content": "**They meet at 9:45 2/3 (approximately 9:45), 60 km from station A.**\n\n**Work:** By 09:15, Train 1 has traveled 20 km, leaving 180 km between them. Combined speed = 180 km/h, so they meet 180/180 = 1 hour later, at 10:15\u2026 wait, let me redo.\n\nActually: 180 km \u00f7 180 km/h = 1 hour after 09:15 \u2192 **10:15**, and Train 1 has gone 20 + 80 = **100 km from A**.\n\n**They meet at 10:15, 100 km from station A.**",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 7.540025500115007,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 101,
+            "prompt_ms": 1569.698,
+            "prompt_per_token_ms": 15.541564356435645,
+            "prompt_per_second": 64.34358711038684,
+            "predicted_n": 180,
+            "predicted_ms": 5917.362,
+            "predicted_per_token_ms": 33.057888268156425,
+            "predicted_per_second": 30.249966116658065,
+            "draft_n": 142,
+            "draft_n_accepted": 109
+          }
+        },
+        "logic_boxes": {
+          "pass": false,
+          "content": "**Apples box:** Oranges\n**Oranges box:** Mixed\n**Mixed box:** Apples\n\n**Reasoning:** Since the box labeled \"Mixed\" must contain only one type of fruit (all labels are wrong), and you drew an apple, it must be the Apples box. The box labeled \"Apples\" can't contain apples (wrong label) and can't contain mixed (that's already identified), so it must be Oranges. By elimination, the box labeled \"Oranges\" must be Mixed.",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 5.303084500133991,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 87,
+            "prompt_ms": 1614.111,
+            "prompt_per_token_ms": 18.553,
+            "prompt_per_second": 53.89963887241955,
+            "predicted_n": 108,
+            "predicted_ms": 3612.137,
+            "predicted_per_token_ms": 33.75828971962617,
+            "predicted_per_second": 29.6223537479337,
+            "draft_n": 82,
+            "draft_n_accepted": 67
+          }
+        },
+        "code_topk": {
+          "pass": true,
+          "content": "```python\nfrom collections import Counter\n\ndef top_k_frequent(words: list[str], k: int) -> list[str]:\n    counter = Counter(words)\n    sorted_words = sorted(counter.items(), key=lambda x: (-x[1], x[0]))\n    return [word for word, _ in sorted_words[:k]]\n```",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 4.440688099944964,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 77,
+            "prompt_ms": 1672.837,
+            "prompt_per_token_ms": 21.725155844155843,
+            "prompt_per_second": 46.029589254661396,
+            "predicted_n": 73,
+            "predicted_ms": 2669.614,
+            "predicted_per_token_ms": 37.07797222222222,
+            "predicted_per_second": 26.97019119618042,
+            "draft_n": 50,
+            "draft_n_accepted": 48
+          }
+        },
+        "code_intervals": {
+          "pass": true,
+          "content": "```python\ndef merge_intervals(intervals: list[tuple[int,int]]) -> list[tuple[int,int]]:\n    if not intervals:\n        return []\n    sorted_intervals = sorted(intervals, key=lambda x: (x[0], x[1]))\n    merged = [sorted_intervals[0]]\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n    return merged\n```",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 5.006262500071898,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 89,
+            "prompt_ms": 1658.717,
+            "prompt_per_token_ms": 18.637269662921348,
+            "prompt_per_second": 53.655928045591864,
+            "predicted_n": 133,
+            "predicted_ms": 3287.343,
+            "predicted_per_token_ms": 24.904113636363636,
+            "predicted_per_second": 40.154008875861145,
+            "draft_n": 92,
+            "draft_n_accepted": 86
+          }
+        },
+        "json_format": {
+          "pass": true,
+          "content": "[{\"id\":1,\"name\":\"Alpha Service\",\"status\":\"ok\",\"score\":92},{\"id\":2,\"name\":\"Beta Worker\",\"status\":\"warn\",\"score\":67},{\"id\":3,\"name\":\"Gamma Cache\",\"status\":\"ok\",\"score\":88},{\"id\":4,\"name\":\"Delta Queue\",\"status\":\"fail\",\"score\":23},{\"id\":5,\"name\":\"Epsilon Gateway\",\"status\":\"ok\",\"score\":95},{\"id\":6,\"name\":\"Zeta Logger\",\"status\":\"warn\",\"score\":54},{\"id\":7,\"name\":\"Eta Scheduler\",\"status\":\"ok\",\"score\":79},{\"id\":8,\"name\":\"Theta Monitor\",\"status\":\"fail\",\"score\":12}]",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 6.37357489997521,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 86,
+            "prompt_ms": 1566.548,
+            "prompt_per_token_ms": 18.21567441860465,
+            "prompt_per_second": 54.897775235741264,
+            "predicted_n": 149,
+            "predicted_ms": 4741.685,
+            "predicted_per_token_ms": 32.03841216216217,
+            "predicted_per_second": 31.21253309741157,
+            "draft_n": 114,
+            "draft_n_accepted": 92
+          }
+        },
+        "instruction_exact": {
+          "pass": true,
+          "content": "ALPHA\nBETA\nGAMMA",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.6750316000543535,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 43,
+            "prompt_ms": 1296.643,
+            "prompt_per_token_ms": 30.154488372093024,
+            "prompt_per_second": 33.16255900814642,
+            "predicted_n": 10,
+            "predicted_ms": 290.022,
+            "predicted_per_token_ms": 32.224666666666664,
+            "predicted_per_second": 31.032128597140908,
+            "draft_n": 6,
+            "draft_n_accepted": 6
+          }
+        },
+        "needle": {
+          "pass": true,
+          "content": "BLUE-FALCON-47",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 6.367227100068703,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 1831,
+            "prompt_ms": 5996.347,
+            "prompt_per_token_ms": 3.2749027853631896,
+            "prompt_per_second": 305.35257549304606,
+            "predicted_n": 8,
+            "predicted_ms": 289.547,
+            "predicted_per_token_ms": 41.36385714285715,
+            "predicted_per_second": 24.175695137576973,
+            "draft_n": 6,
+            "draft_n_accepted": 4
+          }
+        },
+        "bat_ball": {
+          "pass": true,
+          "content": "**5**",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 1.514863400021568,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 65,
+            "prompt_ms": 1330.571,
+            "prompt_per_token_ms": 20.470323076923076,
+            "prompt_per_second": 48.85120748911558,
+            "predicted_n": 4,
+            "predicted_ms": 101.53,
+            "predicted_per_token_ms": 33.843333333333334,
+            "predicted_per_second": 29.54791687186053,
+            "draft_n": 2,
+            "draft_n_accepted": 2
+          }
+        },
+        "tcp_ip": {
+          "pass": true,
+          "content": "## Four Layers of the TCP/IP Model\n\n| Layer | Example Protocol |\n|-------|----------------|\n| **Application** | HTTP |\n| **Transport** | TCP |\n| **Internet (Network)** | IP |\n| **Link (Network Access)** | Ethernet |",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": null,
+          "wall_s": 3.3829463000874966,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 43,
+            "prompt_ms": 1304.71,
+            "prompt_per_token_ms": 30.342093023255813,
+            "prompt_per_second": 32.957515463206384,
+            "predicted_n": 59,
+            "predicted_ms": 2019.721,
+            "predicted_per_token_ms": 34.822775862068966,
+            "predicted_per_second": 28.716837622622137,
+            "draft_n": 46,
+            "draft_n_accepted": 35
+          }
+        },
+        "tool_call": {
+          "pass": true,
+          "content": "I'll check the current weather in Paris for you.",
+          "error": null,
+          "reasoning_chars": 0,
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\":\"Paris\"}"
+              },
+              "id": "AUuz5qHIeB7RQECqgEF3Okb8uB6i3M37"
+            }
+          ],
+          "wall_s": 3.3777554999105632,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 190,
+            "prompt_ms": 2028.393,
+            "prompt_per_token_ms": 10.675752631578948,
+            "prompt_per_second": 93.67021085164463,
+            "predicted_n": 37,
+            "predicted_ms": 1265.745,
+            "predicted_per_token_ms": 35.15958333333333,
+            "predicted_per_second": 28.44174774539896,
+            "draft_n": 26,
+            "draft_n_accepted": 23
+          }
+        }
+      },
+      "load_ok": true,
+      "score": "9/10",
+      "passed": 9,
+      "watchdog_tripped": false
+    }
+  }
+}

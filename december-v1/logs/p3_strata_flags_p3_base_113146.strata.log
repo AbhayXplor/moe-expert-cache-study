@@ -1,0 +1,31 @@
+[strata] Qwen4-35B-A3B: The engine keeps 8 GiB of RAM free for the system and your programs (STRATA_RAM_KEEP_GIB in this model's environment changes it, 0 turns it off)
+loading the model (the first start takes a minute or two) ...
+[strata] drafting: DFlash2 alone (--draft dflash2, --draft-conf 0.35)
+[strata] drafting: draft vocabulary: draft_vocab.bin (the default)
+[strata] note: config args has --spec 2, overridden to --spec 6 by drafting=dflash2 (set --spec in user_args or via `strata launch --set spec=...` to pin it)
+[strata] starting the engine: reading the model's weights ...
+[strata] loading the experts into RAM (about 15 GB) and locking part of them for the GPU.
+         YOUR PC CAN BE SLOW OR STOP RESPONDING FOR 1-3 MINUTES NOW - this is normal.
+         Please wait and don't close this window; the server says when it is ready.
+[strata] experts loaded: 11.28 GiB at 1.16 GiB/s (19 s so far)
+[strata] filling the GPU's expert cache (2287 experts, 2.52 GiB of VRAM) ...
+[strata] almost ready ...
+[strata] thinking level: none (reasoning_effort in the config; a request, or the Chat settings shared with other apps, can set its own)
+[strata] Monitor: watching GPU 0 (main) (as nvidia-smi numbers them)
+ready: http://127.0.0.1:8200/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 32768 tokens)
+       open http://127.0.0.1:8200/ in a browser to chat; close this window to stop the model
+[strata] done: 3 tokens in 0 s (29.9 tok/s) (stop, cancel=False), expert cache 57.0% hit (+4.4% of the routed experts over PCIe) [request 61fdf7abc700, 2026-12-25 11:32:11]
+[strata] answering: 36 of max 320 tokens, 66.9 tok/s, 1 s
+[strata] answering: 114 of max 320 tokens, 73.6 tok/s, 2 s
+[strata] answering: 224 of max 320 tokens, 86.8 tok/s, 3 s
+[strata] answering: 301 of max 320 tokens, 84.0 tok/s, 4 s
+[strata] done: 320 tokens in 4 s (83.5 tok/s) (length, cancel=False), expert cache 76.1% hit (+3.3% of the routed experts over PCIe) [request 715c904d361b, 2026-12-25 11:32:15]
+[strata] answering: 55 of max 128 tokens, 101.1 tok/s, 1 s
+[strata] done: 128 tokens in 2 s (90.3 tok/s) (length, cancel=False), expert cache 81.8% hit (+1.7% of the routed experts over PCIe) [request 8b81f0b0873f, 2026-12-25 11:32:17]
+[strata] answering: 33 of max 128 tokens, 56.8 tok/s, 1 s
+[strata] answering: 118 of max 128 tokens, 73.8 tok/s, 2 s
+[strata] done: 128 tokens in 2 s (70.6 tok/s) (length, cancel=False), expert cache 69.4% hit (+5.0% of the routed experts over PCIe) [request bdcabc3f74e3, 2026-12-25 11:32:21]
+[strata] reading the prompt: 4,837 of 4,838 tokens, 2 s so far
+[strata] done: 18 tokens in 3 s (49.2 tok/s) (stop, cancel=False), expert cache 54.9% hit (+6.8% of the routed experts over PCIe) [request 267e30cd64fd, 2026-12-25 11:32:25]
+[strata] reading the prompt: 4,837 of 4,838 tokens, 2 s so far
+[strata] done: 8 tokens in 3 s (54.9 tok/s) (stop, cancel=False), expert cache 67.7% hit (+3.8% of the routed experts over PCIe) [request 3723f12cf5b7, 2026-12-25 11:32:29]

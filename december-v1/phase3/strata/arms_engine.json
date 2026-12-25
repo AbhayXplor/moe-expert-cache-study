@@ -1,0 +1,18 @@
+{
+  "e0193": {
+    "config": "phase3/strata/config_ista_0193.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  },
+  "e0194": {
+    "config": "phase3/strata/config_ista_0194.json",
+    "extra_body": {
+      "reasoning_effort": "off"
+    },
+    "warmup_tokens": 320,
+    "reps": 1
+  }
+}

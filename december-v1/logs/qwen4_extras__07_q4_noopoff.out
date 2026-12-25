@@ -1,0 +1,7 @@
+
+=== arm=q4_noopoff port=8100 args=-fa on -np 1 -b 2048 -ub 2048 -t 8 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 --spec-type draft-mtp --spec-draft-n-max 2 --no-op-offload
+  [q4_noopoff] warmup 320 tok decode=49.94 tok/s
+  [q4_noopoff] prose rep0 decode=40.39 tok/s prefill=51.5 tok/s prompt_n=71 pred_n=128 chars=383 vram=7199.0 temp=62.0
+  [q4_noopoff] long3k rep0 decode=32.1 tok/s prefill=133.9 tok/s prompt_n=4838 pred_n=15 chars=84 vram=7277.0 temp=56.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\qwen4_extras__07_q4_noopoff.json

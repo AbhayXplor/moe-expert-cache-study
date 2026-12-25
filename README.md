@@ -7,9 +7,94 @@ Every number in this repository was produced on the machine described below and
 is reproducible from the raw artifacts in [`experiments/runs/`](experiments/runs).
 No number here is quoted from another source without saying so.
 
-**Status:** complete as a community report. Not yet publishable as a paper. The
-gap and the exact experiments that would close it are in
-[`experiments/PAPER_PACK.md`](experiments/PAPER_PACK.md) section 11.
+**Status:** October 2026 study complete (paper PDF in the repository root; full text in
+[`december-v1/research/paper_fulltext.txt`](december-v1/research/paper_fulltext.txt));
+December 2026 V1 follow-up complete. For the complete research record across both periods —
+objectives, methods, every model/runtime/technique, raw results, negatives, math, threats and
+reproduction — read **[`december-v1/RESEARCH_HANDOFF.md`](december-v1/RESEARCH_HANDOFF.md)**.
+
+---
+
+## December 2026 update — V1 continuation (Phases I–III)
+
+The October study established that llama.cpp's synchronous MoE expert cache (b11537) is a
+threshold phenomenon governed by miss cost versus token time, not by coverage alone. The
+December V1 work continued on the same RTX 4060 Laptop 8 GB / 64 GB DDR5 / i7-13620H machine
+with newer models and runtimes (llama.cpp v1.2 b13689, Unsloth b13656, Strata q4-lite 0.1.94,
+Qwen4-35B-A3B, Gemma 4 26B-A4B, Gemma 4 12B, Bonsai 2.5 27B, gpt-oss-20b, Inkling-2-Mini,
+Qwen3.5-9B, Qwen3.6-35B-A3B replication). Full details are in
+[`december-v1/RESEARCH_HANDOFF.md`](december-v1/RESEARCH_HANDOFF.md) and
+[`december-v1/V1_REPORT.md`](december-v1/V1_REPORT.md); raw JSON is in
+[`december-v1/bench/runs/`](december-v1/bench/runs), logs in [`december-v1/logs/`](december-v1/logs).
+
+**Progression of the main claims:**
+
+1. **October (b11537, synchronous misses):** full Qwen3.6-35B lost −64% at 11% coverage;
+   REAP-48 gained +216% at 71%. The one-third coverage rule was already falsified inside the
+   paper's own Phase II (granite-1B lost 88% at 36.7% while REAP gained 104% at 42.7%); the
+   paper's replacement is the miss-cost ratio r = T_x/T_base (break-even ≈ (r−1)/r as a band).
+2. **December Phase I (b13689):** new runtime features (in-graph cache lookup, CPU-share,
+   cache fit, MTP) change the cost model. On the *same* Qwen3.6 file, cache 3072 without share
+   still lost (20.7 vs 31.7 tok/s), but with `--moe-cache-cpu-share 0.85` it reached 38.2–41.9
+   tok/s (+34% over the new-runtime baseline, +52% over the old one) at only 15.7% coverage.
+   Qwen4-35B-A3B UD-Q3_K_XL with cache 3072/share 0.90/MTP2/t8 reached 51–54 tok/s at 6.67 GB
+   VRAM and 9/10 quality. A 10-task deterministic quality suite was introduced (gpt-oss-20b
+   10/10, Qwen4 9/10, Gemma 4 12B 9/10, Bonsai 27B 9/10, Qwen3.5-9B 7/10).
+3. **December Phase II:** Strata q4-lite + ISTA Qwen4 IQ3_XXS (15.54 GB trunk + shared 21.76 GB
+   Q8 n-gram table) + DFlash2 selq4 became the fastest Qwen4 engine: 79–103 tok/s prose,
+   70–96 code, 1706–1910 tok/s prefill on 4.8k, 2266–2367 on 12.8k, 2.54–2.64 s TTFT, ~6.5 GB
+   VRAM, 9/10 quality — ~4× prefill and ~4.5× lower TTFT than llama.cpp Qwen4. Gemma 4
+   26B-A4B QAT + MTP4 entered as the best llama.cpp capability model (9/10, fails only
+   `math_train`). Negative results: hybrid static placement + cache, ub2048 interactive,
+   forced Strata spec 2, ISTA IQ3_XXS under llama.cpp (slow CPU dequant).
+4. **December Phase III:** Unsloth b13656 confirmed as the best llama.cpp build: Gemma 26B
+   long3k prefill **1072–1077 tok/s (+122%)**, decode 78/84, VRAM 6.27–6.40 GB (−1.1 GB),
+   cache 4864 is the effective ceiling (0→23.5, 3072→72.5, 4864→78 prose); Qwen4 matched
+   prefill 809.7 vs 380–383 (2.13×). Strata 0.1.94 vs 0.1.93 (ABBA) showed no difference on
+   this 8 GB path, and every optional Strata flag was neutral or negative (L3 prefetch −40%
+   decode, pool-workers 9 −22%, head-alias −29% prefill/+490 MiB). Final configs were frozen
+   and all three startup scripts were verified with live inference requests.
+
+**Final V1 configurations (retained locally under `work/`):**
+
+| Use case | Configuration | Decode (prose/code) | Prefill (4.8k / 12.8k) | TTFT 4.8k | VRAM / RAM | Quality |
+|---|---|---|---:|---:|---:|---:|
+| Fastest Qwen4, long prompts | Strata q4-lite 0.1.94 + ISTA IQ3_XXS + Q8 n-gram + DFlash2 (`config_strata_final_p8192.json`) | 79–103 / 70–96 tok/s | 1706–1910 / 2266–2367 | 2.54–2.64 s | ~6.5 GB / ~42.7 GB | 9/10 |
+| Qwen4 on llama.cpp fallback | Unsloth b13656 + Qwen4 UD-Q3_K_XL, cache 3072, share 0.90, MTP n2 | ~45–58 tok/s | 810 / – | not measured | 6.47–6.79 GB / ~43 GB | 9/10 |
+| Best capability on 8 GB | Unsloth b13656 + Gemma 4 26B-A4B QAT + MTP4, cache 4864, share 0.90 | 78–84 / 79–84 tok/s | 1072–1077 / ~1.1k | not measured | 6.27–6.40 GB / ~39.5 GB | 9/10 |
+
+**Repository layout added in December:** [`december-v1/`](december-v1) contains the complete
+December record — `RESEARCH_HANDOFF.md` (primary source for paper writing),
+`V1_REPORT.md`, `PHASE2_REPORT.md`, `PHASE3_REPORT.md`, `REPORT.md` (Phase I),
+`REPRODUCE_V1.md`, plans/logs, `research/` (landscape + October paper full text), all `scripts/`,
+`bench/arms_*.json`, `bench/runs/*.json` (173 raw JSON files), `phase2/`, `phase3/`,
+`final_configs/` and `logs/` (450 files). The original October directories (`experiments/`,
+`research/`, `research-agent/`, `scripts/`) are unchanged, and the October paper PDF is at
+the repository root. Model weights, runtimes, binaries, zips and archives are excluded by
+`.gitignore`.
+
+**Reproducing V1 locally:** the retained startup scripts are in `work/scripts/` (copies are
+archived in `december-v1/scripts/` but resolve paths relative to `work/`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File work\scripts\serve_final_strata.ps1 -Port 8111
+powershell -ExecutionPolicy Bypass -File work\scripts\serve_final_gemma26.ps1 -Port 8112
+powershell -ExecutionPolicy Bypass -File work\scripts\serve_final_qwen4_llamacpp.ps1 -Port 8113
+```
+
+All three were executed with live requests answering 2+2=4 (Strata `STRATA_OK`, Gemma
+`GEMMA_OK`, Qwen4 `QWEN4_OK`) with health `status ok`; GPU memory returned to 0 MiB when
+stopped. Benchmark/quality commands and the machine-specific absolute paths are documented in
+[`december-v1/REPRODUCE_V1.md`](december-v1/REPRODUCE_V1.md) and Section 12–13 of
+`RESEARCH_HANDOFF.md`. Benchmarks use greedy temp 0, thinking off, clean GPU windows (idle
+VRAM ≤250 MiB, no Ollama runner), 55 GB RAM watchdog. Old builds/models removed in cleanup
+(b11537, b13689, Strata 0.1.93, Bonsai fork, extra models) are re-downloadable from the sources
+in `december-v1/research/CURRENT_RESEARCH_LANDSCAPE.md`; archived configs/logs remain.
+
+**Note on the October text below:** the October one-third-coverage rule stated as "The rule"
+below is the *initial* Phase I hypothesis; the October paper's Phase II and December V1 both
+supersede it (paper: ratio r; December: CPU-share lowers effective miss cost). The sections
+below are preserved verbatim as the October record.
 
 ---
 
@@ -36,7 +121,7 @@ All rows are interleaved A/B/A/B in a single session. See
 [`experiments/EXPERT_CACHE_AND_REAP.md`](experiments/EXPERT_CACHE_AND_REAP.md)
 for the per-run tables.
 
-### The rule
+### The rule (October Phase I hypothesis — superseded; see December V1 above and the October paper)
 
 **Enable the expert cache only when the pool can hold about one third or more of
 the model's expert weight bytes.**
@@ -272,6 +357,9 @@ since the documents have different scopes:
 > MoE expert-weight caching on consumer hardware: a controlled study of
 > llama.cpp `--moe-cache-mib` on an 8 GB laptop, with a break-even rule.
 > https://github.com/AbhayXplor/moe-expert-cache-study
+>
+> December 2026 V1 continuation: 8 GB laptop LLM inference with Qwen4-35B-A3B (Strata +
+> llama.cpp fallback) and Gemma 4 26B-A4B (Unsloth); see `december-v1/RESEARCH_HANDOFF.md`.
 
 ---
 

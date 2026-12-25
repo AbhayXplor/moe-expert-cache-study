@@ -1,0 +1,11 @@
+
+### [1/2] arm=ista_n2 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h6.json --sequence ista_n2 --tag phase2_h6_ista__00_ista_n2 --prompts prose,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: ista_n2 -> [('prose', 36.9), ('long3k', 20.6)]
+
+### [2/2] arm=unsloth_n2 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h6.json --sequence unsloth_n2 --tag phase2_h6_ista__01_unsloth_n2 --prompts prose,long3k --max-tokens 128 --server C:/Users/abhay/Downloads/llm-inference/work/runtime/b13689/llama-server.exe
+  CLEAN: unsloth_n2 -> [('prose', 38.2), ('long3k', 32.4)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h6_ista_merged.json
+H6_EXIT=0

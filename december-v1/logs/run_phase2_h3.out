@@ -1,0 +1,18 @@
+
+### [1/4] arm=q4_ref attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h3.json --sequence q4_ref --tag phase2_h3_ubatch__00_q4_ref --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ref -> [('prose', 53.7), ('long3k', 43.8)]
+
+### [2/4] arm=q4_ub1024 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h3.json --sequence q4_ub1024 --tag phase2_h3_ubatch__01_q4_ub1024 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ub1024 -> [('prose', 53.8), ('long3k', 42.5)]
+
+### [3/4] arm=q4_ub2048 attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h3.json --sequence q4_ub2048 --tag phase2_h3_ubatch__02_q4_ub2048 --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ub2048 -> [('prose', 42.1), ('long3k', 35.3)]
+
+### [4/4] arm=q4_ref attempt=1: waiting for clean GPU window
+  running: C:\Users\abhay\AppData\Local\Programs\Python\Python313\python.exe C:\Users\abhay\Downloads\llm-inference\work\scripts\bench.py --arms bench/arms_phase2_h3.json --sequence q4_ref --tag phase2_h3_ubatch__03_q4_ref --prompts prose,long3k --max-tokens 128 --server C:\Users\abhay\Downloads\llm-inference\work\runtime\b13689\llama-server.exe
+  CLEAN: q4_ref -> [('prose', 0.0), ('long3k', 28.3)]
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h3_ubatch_merged.json

@@ -1,0 +1,40 @@
+0.00.142.143 I srv  llama_server: initializing ...
+0.00.142.159 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.142.238 I srv  init_listene: The UI is disabled
+0.00.142.238 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.142.324 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.160.013 I srv    load_model: loading model 'C:\Users\abhay\Downloads\llm-inference\work\models\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf'
+0.00.160.589 I common_params_fit_impl: fit ladder v1 (projector/draft spill, ubatch step-down, refusal before load, host budget, iGPU reserve, draft split, context overhead)
+0.01.578.798 W operator (): failed to fit params to free device memory: n_gpu_layers already set by user to 999, abort
+0.18.684.454 I cmn          init: llama threadpool init, n_threads = 8
+0.19.555.018 I common_speculative_init_result: creating MTP draft context against the target model 'C:\Users\abhay\Downloads\llm-inference\work\models\Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf'
+0.19.767.959 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.19.971.183 I srv    load_model: prompt sharing between slots is disabled: single slot
+0.20.055.104 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 83.8 ms
+0.20.062.601 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.20.062.646 I srv  server_run_i: model loaded
+0.20.062.766 I srv  server_on_li: listening on http://localhost:8100
+0.20.644.121 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.20.644.255 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.23.331.200 W ggml_cuda_graph_oom_log: device 0 has 0 MiB free, too little for another CUDA graph: 0 unused graphs destroyed, this one runs without a capture (GGML_CUDA_GRAPH_OOM_FALLBACK=0 off)
+0.24.565.831 I slot print_timing: id  0 | task 0 | prompt eval time =    2670.34 ms /    29 tokens (   92.08 ms per token,    10.86 tokens per second)
+0.24.565.839 I slot print_timing: id  0 | task 0 |        eval time =    1251.16 ms /     3 tokens (  625.58 ms per token,     1.60 tokens per second)
+0.24.565.840 I slot print_timing: id  0 | task 0 |       total time =    3921.51 ms /    32 tokens
+0.24.565.840 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.24.565.841 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.24.565.845 I slot print_timing: id  0 | task 0 | draft acceptance = 0.00000 (    0 accepted /     4 generated), mean len =  1.00
+0.24.565.901 I slot      release: id  0 | task 0 | stop processing: n_tokens = 31, truncated = 0
+0.24.568.357 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.225 (> 0.100 thold), f_keep = 0.516
+0.24.568.467 I slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+0.28.230.137 I slot print_timing: id  0 | task 6 | prompt processing, n_tokens =     67, progress = 0.94, t =   3.66 s / 18.30 tokens per second
+0.55.131.593 I slot print_timing: id  0 | task 6 | n_gen =    102, tg =   3.86 t/s, tg_3s =   3.90 t/s
+0.58.587.178 I slot print_timing: id  0 | task 6 | n_gen =    118, tg =   3.95 t/s, tg_3s =   4.63 t/s
+1.02.067.662 I slot print_timing: id  0 | task 6 | n_gen =    131, tg =   3.93 t/s, tg_3s =   3.74 t/s
+1.05.546.257 I slot print_timing: id  0 | task 6 | n_gen =    144, tg =   3.91 t/s, tg_3s =   3.74 t/s
+1.09.072.900 I slot print_timing: id  0 | task 6 | n_gen =    160, tg =   3.97 t/s, tg_3s =   4.54 t/s
+1.12.542.213 I slot print_timing: id  0 | task 6 | n_gen =    177, tg =   4.04 t/s, tg_3s =   4.90 t/s
+1.16.174.854 I slot print_timing: id  0 | task 6 | n_gen =    190, tg =   4.01 t/s, tg_3s =   3.58 t/s
+1.19.225.945 I slot print_timing: id  0 | task 6 | n_gen =    205, tg =   4.06 t/s, tg_3s =   4.92 t/s
+1.22.236.864 I slot print_timing: id  0 | task 6 | n_gen =    219, tg =   4.09 t/s, tg_3s =   4.65 t/s
+1.25.275.607 I slot print_timing: id  0 | task 6 | n_gen =    232, tg =   4.10 t/s, tg_3s =   4.28 t/s
+1.28.757.244 I slot print_timing: id  0 | task 6 | n_gen =    242, tg =   4.03 t/s, tg_3s =   2.87 t/s

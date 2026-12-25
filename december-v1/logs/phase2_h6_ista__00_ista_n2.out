@@ -1,0 +1,7 @@
+
+=== arm=ista_n2 port=8100 args=-fa on -np 1 -b 2048 -ub 512 -t 8 -ot exps=CPU,per_layer_token_embd=CPU -ctk q8_0 -ctv q8_0 --moe-cache-mib 3072 --moe-cache-cpu-share 0.90 --ple C:\Users\abhay\Downloads\llm-inference\work\models\ista_qwen4_iq3xxs\ngram\Qwen4-35B-A3B-ngram-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 2
+  [ista_n2] warmup 320 tok decode=28.88 tok/s
+  [ista_n2] prose rep0 decode=36.91 tok/s prefill=44.8 tok/s prompt_n=71 pred_n=128 chars=356 vram=6015.0 temp=62.0
+  [ista_n2] long3k rep0 decode=20.6 tok/s prefill=402.8 tok/s prompt_n=4838 pred_n=8 chars=39 vram=6101.0 temp=63.0
+
+wrote C:\Users\abhay\Downloads\llm-inference\work\bench\runs\phase2_h6_ista__00_ista_n2.json
