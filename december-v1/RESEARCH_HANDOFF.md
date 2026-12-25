@@ -1704,14 +1704,18 @@ checks for the bibliography remain a paper-preparation task.
     TTFT not part of bench runs) — treat as unmeasured estimate; Strata TTFT measured directly.
 12. **Storage cleanup**: removed `runtime/strata_q4lite` (0.1.93) and `runtime/b13689`, etc.;
     archived configs referencing them are historical and not runnable without re-download;
-    final configs/scripts use retained runtimes only. See Section 12.3 and final environment
-    verification log (Section 17 or final message) for what was tested after cleanup.
+    final configs/scripts use retained runtimes only. See Section 12.3 and Section 17 for
+    post-cleanup verification.
+13. **Startup script paths**: the repo copies under `december-v1/scripts/` resolve `$root`
+    relative to the script's parent. Use the retained `work/scripts/` copies (or recreate the
+    `models/`, `runtime/`, `final_configs/` layout alongside the scripts) for local startup;
+    the repo copies are archival and will not find weights if run directly from the repo.
 
 ---
 
 ## 17. Final handoff checklist and verification log
 
-Completed before handoff:
+Completed before handoff cleanup:
 - All three final startup scripts fixed for Windows PowerShell JSON quoting and verified with
   live inference requests (Strata port 8111 `"STRATA_OK.\n\n2 + 2 = 4."` 14 tok in 202 ms
   (69.2 tok/s), Gemma port 8112 `"GEMMA_OK. 4"` 8 tok (41.4 tok/s), Qwen4 port 8113
@@ -1720,15 +1724,35 @@ Completed before handoff:
 - Research handoff (this document) cross-checked against reports and raw JSON with
   `audit_numbers.py`; numbers in tables above match raw artifacts except errata in Section 16.
 - December artifacts copied into public repository `december-v1/` (models/runtime weights excluded
-  by `.gitignore`), README updated, commit pushed to `https://github.com/AbhayXplor/moe-expert-cache-study`
-  (see final summary for commit; history of October preserved; original repo had one commit
-  `2b10759`; new commit adds December V1 directory and README changes).
-- Cleanup performed only after push: retained model/runtime files in Section 12.3; all other
-  models/runtimes/zips/unused IQ3_XXS GGUF/`__pycache__` deleted; storage reclaimed recorded in
-  final summary; no unrelated files/folders touched; nothing moved to `D:\AI-Storage`.
-- Post-cleanup final verification: all three `serve_final_*.ps1` scripts re-run with live
-  inference; GPU memory back to 0 MiB; both retained models (Qwen4 Strata, Qwen4 llama.cpp
-  fallback, Gemma 26B Unsloth) work; old research artifacts in repo intact (git status/tree).
+  by `.gitignore`), README updated, commit `93e9020` pushed to
+  `https://github.com/AbhayXplor/moe-expert-cache-study` (parent history preserved: October
+  commit `2b10759`; new commit adds `december-v1/`, paper PDF, README/.gitignore changes).
+- Cleanup performed only after that push: retained model/runtime files in Section 12.3; deleted
+  13 non-retained model files/dirs (Inkling, Qwen3.5-9B, Qwen3.6-35B, Bonsai, dflash Q4_K_M,
+  dspark, eagle3, Gemma 12B + 2 MTP copies, gpt-oss-20b, standalone IQ3_XXS GGUF), 12 non-retained
+  runtime entries (b11537+zips, bonsai+zip, b13689, strata_main, strata_q4lite 0.1.93, strata_dl,
+  strata_dl0194, unsloth_dl, cudart12.zip, llama-cuda12.zip) and `__pycache__`/`*.pyc`.
+  `models/` went 172,510,416,383 B → 84,295,794,687 B (reclaimed 88,214,621,696 B / 82.16 GiB);
+  `runtime/` went 14,860,069,211 B → 3,001,292,959 B (reclaimed 11,858,776,252 B / 11.04 GiB);
+  total reclaimed **100,073,397,948 B (93.20 GiB / 100.07 GB)**. Nothing was moved to
+  `D:\AI-Storage\llm-inference\` (did not exist; no valuable extra large files remained).
+  No files outside the project folder were touched; unrelated projects/caches ignored.
+- **Post-cleanup final verification (25 Dec 2026):** all three `serve_final_*.ps1` scripts
+  re-run from `work/scripts/` against retained files with live `/v1/chat/completions` requests:
+  - Strata (port 8111): health 200 `status: ok`, `"STRATA_OK.\n\n2 + 2 = 4."`, 14 tok,
+    211.4 ms decode (66.2 tok/s cold), peak sampled VRAM 6493 MiB.
+  - Gemma 26B Unsloth (port 8112): health 200 `status: ok`, `"GEMMA_OK. 4"`, 8 tok,
+    188.4 ms (37.2 tok/s cold), peak sampled VRAM 6217 MiB.
+  - Qwen4 llama.cpp Unsloth fallback (port 8113): health 200 `status: ok`,
+    `"QWEN4_OK.\n\n2 + 2 = 4."`, 16 tok, 375.5 ms (39.9 tok/s cold), peak sampled VRAM
+    6363 MiB.
+  Each server was stopped and `nvidia-smi` returned 0 MiB. Logs: `logs/verify_after_*.out`,
+  `logs/verify_after_*_resp.json`, `logs/verify_after_summary.json` (also archived in the repo).
+- Repository state: `git status` clean at the final commit; remote `main` matches local HEAD;
+  all October files and history preserved; no weights/runtimes/binaries (.gguf/.exe/.dll/.zip)
+  tracked in `december-v1/`; 173 raw JSON runs, 450 logs and all reports/configs/scripts
+  tracked. A second commit records the post-cleanup verification logs and this updated
+  handoff (final commit hash in the final summary / `git log`).
 
 **What is not included / not done:** NemoChonk 95B experiments, router pruning, pinning Qwen4
 `-lm none`, custom builds/kernels, broad quality benchmarks, long-context >12.8k, and re-fit

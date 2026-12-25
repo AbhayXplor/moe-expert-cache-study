@@ -1,0 +1,74 @@
+{
+  "strata": {
+    "ready": true,
+    "http": 200,
+    "content": "STRATA_OK.\n\n2 + 2 = 4.",
+    "vram_ready": null,
+    "timing": {
+      "cache_n": 0,
+      "prompt_n": 38,
+      "prompt_ms": 373.1,
+      "prompt_per_token_ms": 9.818,
+      "prompt_per_second": 101.8,
+      "predicted_n": 14,
+      "predicted_ms": 211.4,
+      "predicted_per_token_ms": 15.1,
+      "predicted_per_second": 66.2,
+      "draft_n": 13,
+      "draft_n_accepted": 10
+    },
+    "health": [
+      200,
+      "{\"status\": \"ok\", \"max_context\": 32768, \"model\": \"Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS\", \"family\": \"qwen4\", \"images\": false, \"api_key\": false, \"image_generation\": false, \"loaded\": true, \"service\": \"strata\"}"
+    ],
+    "vram_peak_sample": "6493 MiB"
+  },
+  "gemma": {
+    "ready": true,
+    "http": 200,
+    "content": "GEMMA_OK. 4",
+    "vram_ready": null,
+    "timing": {
+      "cache_n": 0,
+      "prompt_n": 29,
+      "prompt_ms": 1166.56,
+      "prompt_per_token_ms": 40.22620689655172,
+      "prompt_per_second": 24.859415718008506,
+      "predicted_n": 8,
+      "predicted_ms": 188.355,
+      "predicted_per_token_ms": 26.907857142857143,
+      "predicted_per_second": 37.16386610389955,
+      "draft_n": 8,
+      "draft_n_accepted": 5
+    },
+    "health": [
+      200,
+      "{\"status\":\"ok\"}"
+    ],
+    "vram_peak_sample": "6217 MiB"
+  },
+  "qwen4": {
+    "ready": true,
+    "http": 200,
+    "content": "QWEN4_OK.\n\n2 + 2 = 4.",
+    "vram_ready": null,
+    "timing": {
+      "cache_n": 0,
+      "prompt_n": 40,
+      "prompt_ms": 817.635,
+      "prompt_per_token_ms": 20.440875,
+      "prompt_per_second": 48.92158481474007,
+      "predicted_n": 16,
+      "predicted_ms": 375.504,
+      "predicted_per_token_ms": 25.0336,
+      "predicted_per_second": 39.946312156461715,
+      "draft_n": 12,
+      "draft_n_accepted": 9
+    },
+    "health": [
+      200,
+      "{\"status\":\"ok\"}"
+    ],
+    "vram_peak_sample": "6363 MiB"
+  }
+}
